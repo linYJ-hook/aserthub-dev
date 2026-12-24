@@ -1,0 +1,26 @@
+[Unit]
+Description=AssetHub Celery %i
+After=mariadb.service assethub-broker.service assethub-qdrant.service
+Wants=assethub-broker.service mariadb.service assethub-qdrant.service
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/assethub/studioLab-ai
+EnvironmentFile=-/etc/studiolab-ai.env
+EnvironmentFile=/etc/assethub-bailian.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=AH_CONCURRENCY=1
+EnvironmentFile=-/etc/assethub-queue-%i.conf
+Environment=HOME=/var/lib/assethub-ingest/ai
+ExecStart=/srv/assethub/studioLab-ai/.venv-python29/bin/python -m celery -A celery_tasks:app worker -n %i@%%h -Q %i --pool=prefork --concurrency=${AH_CONCURRENCY} --without-mingle --without-gossip --loglevel=WARNING
+Restart=always
+RestartSec=4
+TimeoutStopSec=200
+UMask=0077
+ProtectSystem=strict
+ReadWritePaths=/var/lib/assethub-ingest/ai /var/lib/assethub-ingest/images /var/lib/assethub-native/media
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target

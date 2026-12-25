@@ -1,0 +1,19 @@
+[Unit]
+Description=AssetHub Celery Beat
+After=assethub-broker.service
+Wants=assethub-broker.service
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/assethub
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/assethub/.venv/bin/python -m celery -A assethub_backend.queue.celery_tasks:app beat --schedule /var/lib/assethub-ingest/ai/beat.db --loglevel=WARNING
+Restart=always
+RestartSec=3
+ProtectSystem=strict
+ReadWritePaths=/var/lib/assethub-ingest/ai
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+5000 unchanged files False 0 dirs skipped 0.59 seconds
+5000 unchanged files True 50 dirs skipped 0.37 seconds
+new batch first OK
+mixed 1 workers 40 requests median 35.8 P95 64.6 ms
+mixed 5 workers 40 requests median 110.1 P95 175.4 ms
+mixed 10 workers 40 requests median 243.1 P95 457.6 ms

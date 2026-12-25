@@ -1,0 +1,23 @@
+[Unit]
+Description=AssetHub Python web
+After=mariadb.service
+Wants=mariadb.service
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/assethub
+EnvironmentFile=-/etc/studiolab-ai.env
+EnvironmentFile=-/etc/assethub-bailian.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/assethub/.venv/bin/python -m uvicorn assethub_backend.http.app:api --host 127.0.0.1 --port 8282 --no-proxy-headers --no-access-log
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/assethub-native/media /var/lib/assethub-ingest/ai
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

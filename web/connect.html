@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开发者接入 · AssetHub</title><link rel="stylesheet" href="/ui/connect.css?v=29"><script defer src="/ui/connect.js?v=29"></script></head>
+<body data-user="native">
+<header><nav><a class="brand" href="/library">Asset<span>Hub</span></a><a href="/library">素材库</a><strong>开发者接入</strong></nav></header>
+<main>
+<h1>开发者接入</h1><p>连接本机素材库，让 Codex 和 WorkBuddy 搜索素材、查看预览和获取共享原件路径。</p>
+<section><div class="row"><h2>本机 API</h2><span id="status" role="status">正在检测…</span><button id="check">重新检测</button></div>
+<p>只读服务 · 仅限本机 · 无需 API Key</p>
+<div class="code"><code id="api">http://127.0.0.1:8788</code><button data-copy="api">复制地址</button></div>
+<div class="links"><a href="http://127.0.0.1:8788/health" target="_blank" rel="noreferrer">健康检查 ↗</a><a href="http://127.0.0.1:8788/openapi.json" target="_blank" rel="noreferrer">OpenAPI 定义 ↗</a><a href="http://127.0.0.1:8788/api/v1/tags" target="_blank" rel="noreferrer">标签字典 JSON ↗</a></div>
+</section>
+<section><div class="row"><h2>本机数据库</h2><small>仅限本机</small></div>
+<p>MariaDB 保留原有账户验证。Qdrant 管理界面可修改数据，请勿转发到外网。</p>
+<div class="code"><code id="mdb">127.0.0.1:13306</code><button data-copy="mdb">复制 MariaDB 地址</button></div>
+<div class="code"><code id="qrest">http://127.0.0.1:6333</code><button data-copy="qrest">复制 Qdrant REST 地址</button></div>
+<div class="code"><code id="qgrpc">127.0.0.1:6334</code><button data-copy="qgrpc">复制 Qdrant gRPC 地址</button></div>
+<div class="links"><a target="_blank" rel="noreferrer" href="http://127.0.0.1:6333/dashboard">打开 Qdrant Dashboard ↗</a><a target="_blank" rel="noreferrer" href="http://127.0.0.1:6333/collections/assethub_native_v1">查看百炼向量集合 ↗</a></div>
+</section>
+<div class="cards">
+<section><div class="row"><i>&gt;_</i><h2>AssetHub CLI</h2><small>Windows x64</small></div>
+<p>下载后双击安装，可同时安装 Codex Skill。无需 Python 或管理员权限。</p>
+<div class="settings"><label>每次返回条数<input type="number" id="limit" min="1" max="100" required value="10"></label>
+<label>默认保存位置<select id="output"><option value=".">当前目录</option><option value="assets">./assets</option><option value="downloads">./downloads</option></select></label></div>
+<div class="row"><button class="primary" id="cli">↓ 下载 Windows 安装程序</button><button id="reset">恢复默认</button></div>
+<p id="hint">v1.2.0 · 默认参数可在安装时调整。</p>
+</section>
+<section><div class="row"><i>✦</i><h2>单独安装 Skill</h2><small>Windows x64</small></div>
+<p>已经安装 CLI？选择要接入的工具，将素材检索和下载规则添加到当前用户。</p>
+<div class="targets"><button id="codex" aria-haspopup="dialog"><b>Codex</b><span>选择并下载 →</span></button><button id="workbuddy" aria-haspopup="dialog"><b>WorkBuddy</b><span>选择并下载 →</span></button></div>
+<p>安装后重启所选客户端，在新会话中使用。</p>
+</section></div>
+<section><h2>安装后试一试</h2>
+<p>打开新终端，检查 CLI 是否已连接到本机素材库。</p>
+<div class="code"><code id="test">assethub health --json</code><button data-copy="test">复制命令</button></div>
+<p>文搜图会把未缓存的查询文字发送至北京百炼并按量计费。加上标签条件即可限定候选范围。</p>
+<div class="code"><code id="semantic">assethub search --semantic "运动鞋旁有玩偶，侧面特写" --subject 运动鞋 --json</code><button data-copy="semantic">复制混合检索</button></div>
+<p>将 161 替换成库内的参考素材编号。以图搜图直接使用已保存的图像向量。</p>
+<div class="code"><code id="similar">assethub search --similar 161 --json</code><button data-copy="similar">复制以图搜图</button></div>
+<div class="code"><code id="indexState">assethub vector 161 --json</code><button data-copy="indexState">复制状态查询</button></div>
+<p>外部参考图支持 JPEG、PNG、WebP，最大 16 MiB。图片不入库，未命中缓存时仅将压缩预览发送至北京百炼。请将示例路径替换为本地图片。</p>
+<div class="code"><code id="external">assethub search --image "./参考鞋子.jpg" --subject 运动鞋 --angle 侧面 --json</code><button data-copy="external">复制图片混合检索</button></div>
+<p>在 Codex 或 WorkBuddy 新会话里试试这条指令。</p>
+<div class="code"><span class="sample">“从素材库找侧面展示运动鞋的特写，优先选旁边有玩偶的图片，先给我看预览。”</span><button data-copy="prompt">复制示例</button></div>
+<details><summary>其他下载与安装说明</summary>
+<p>安装程序仅适用于 Windows x64，依赖系统的 .NET Framework 4.x。安装包暂未签名，请确认下载来源。CLI 默认连接本机 AssetHub 服务。若希望手动安装，可下载 ZIP，解压后在 PowerShell 中运行对应脚本。</p>
+<div class="links"><a id="legacy" download href="?package=cli">Python 版 CLI ZIP</a><a href="?package=skill" download>Codex Skill ZIP</a><a href="?package=workbuddy" download>WorkBuddy Skill ZIP</a></div>
+<p>解压后在 PowerShell 中运行安装脚本。Python 版依赖 Python 3.13，执行 <code>.\install.ps1</code>。WorkBuddy Skill 执行 <code>.\install-skill.ps1 -WorkBuddy</code>，Codex Skill 执行 <code>.\install-skill.ps1</code>。</p>
+</details></section>
+<dialog id="confirm" aria-labelledby="title"><div class="row"><i>✦</i><h2 id="title">下载 Codex Skill</h2><button id="close" aria-label="关闭">×</button></div>
+<p>下载后打开安装程序，点击「安装」。仅安装当前用户的 AssetHub 技能，已有不同内容会先备份。</p>
+<div class="file"><strong id="setupfile">AssetHub-Codex-Setup.exe</strong><small>Windows x64</small></div>
+<p id="instructions">请先安装 CLI。若已在 CLI 安装器中勾选 Codex Skill，无需重复安装。</p>
+<div class="row"><a class="primary" id="download" href="?package=skill&amp;setup=1" download>↓ 下载安装程序</a><a id="skillzip" href="?package=skill" download>下载 ZIP</a></div></dialog>
+</main></body></html>

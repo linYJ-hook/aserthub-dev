@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素材目录 · AssetHub</title>
+<link rel="stylesheet" href="/ui/settings.css?v=2">
+<script defer src="/ui/settings.js?v=2"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="/library">Asset<span>Hub</span></a>
+<a href="/library">素材库</a><a href="/directories">素材目录</a><a href="/imports">入库任务</a><a href="/settings">系统设置</a>
+</nav></header>
+<main>
+<p id="message" role="status"></p>
+<div id="folders" hidden>
+<div class="row"><h1>素材目录</h1><button id="check">检查连接</button></div>
+<p>每个素材来源只需添加一个长期使用的上级目录。新增批次可在入库任务里指定子目录，无需逐个添加。定时扫描会递归访问整个目录。</p>
+<section>
+<form class="row" id="add">
+<label class="grow">本机或共享目录<input id="path" placeholder="D:\拍摄素材 或 \\服务器\共享名\素材" required maxlength="1024"></label>
+<label>扫描频率<select id="frequency"></select></label>
+<button class="primary">添加目录</button>
+</form>
+</section>
+<section class="list">
+<div class="row"><h2>已连接的目录</h2><a href="/imports">查看入库任务 →</a></div>
+<div id="rows"></div>
+</section>
+<p>手动模式仅在你发起任务时扫描。自动扫描每批最多处理 10,000 份新增或变更文件。停用目录后保留已有素材和原件链接。</p>
+</div>
+<div id="analysis" hidden>
+<h1>系统设置</h1>
+<p>选择新素材的分析方式。已入库素材保留现有标签。</p>
+<form id="settings">
+<section>
+<h2>分析模式</h2>
+<label class="choice"><input type="radio" name="mode" value="local" checked><span>本地分析<small>生成预览、方向、亮度和主色调。无模型费用。未通过单品预检的新图片暂不入库。</small></span></label>
+<label class="choice"><input type="radio" name="mode" value="bailian"><span>阿里云百炼<small>商品预检、服饰与场景标签、语义向量。按实际用量计费。</small></span></label>
+</section>
+<section>
+<h2>任务并发与限流</h2>
+<p>保存后自动生效。降低并发时，正在处理的文件会继续完成。</p>
+<div class="limits">
+<label>文件导入<input type="number" id="importer" required min="1" max="8"></label>
+<label>素材分析<input type="number" id="analysisLimit" required min="1" max="8"></label>
+<label>向量索引<input type="number" id="index" required min="1" max="8"></label>
+<label>百炼请求 / 分钟<input type="number" id="rpm" required min="1" max="600"></label>
+</div>
+<p>每个阶段可同时处理 1–8 份。所有百炼请求共享每分钟上限，包括预检、分析、向量和搜索。预算限制仍有效。</p>
+<a href="/imports">查看实时队列 →</a>
+</section>
+<section>
+<h2>百炼连接与预算</h2>
+<div class="row">
+<label>服务地域<select id="region"><option value="cn-beijing">北京</option><option value="ap-southeast-1">新加坡</option></select></label>
+<label class="grow">API Key<input id="key" type="password" autocomplete="new-password" maxlength="512"></label></div>
+<div class="row">
+<label class="grow">每日预算（元）<input type="number" id="day" required min="1" max="100000"></label>
+<label class="grow">每月预算（元）<input type="number" id="month" required min="1" max="100000"></label></div>
+<p>密钥留空沿用当前配置。Windows 使用当前账户加密保存新密钥。预算按预估费用控制，实际费用以百炼账单为准。</p>
+<label id="consentRow" class="choice" hidden><input type="checkbox" id="consent">允许发送预览、视频关键帧和检索内容至所选地域，并接受模型费用。</label>
+</section>
+<button id="save" class="primary" disabled>保存设置</button>
+</form>
+</div>
+</main>
+</body></html>

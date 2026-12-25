@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素材入库 · AssetHub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f7;color:#203334;font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif}header{background:white;border-bottom:1px solid #dde4e3}
+main,nav{max-width:1200px;margin:auto;padding:20px 28px}nav,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav b{font-size:18px}a{color:#286659;text-decoration:none}
+h1{font-size:26px;margin:8px 0}h2{font-size:17px;margin:0}small,label,.muted{color:#5e7374;font-size:13px}.grow{flex:1}section{background:white;border:1px solid #dce4e2;border-radius:15px;padding:20px;margin:16px 0}button,select,input{background:white;color:inherit;font:inherit;border:1px solid #cedbd7;border-radius:8px;padding:7px 13px;max-width:100%}select{max-width:min(100%,480px)}button,select{cursor:pointer}button:hover{border-color:#438172}button:disabled{opacity:.46;cursor:default}.primary{background:#215f51;color:white;border-color:#215f51}form.row{align-items:end}form label>*{display:block;width:100%;margin-top:4px}form .grow{min-width:210px}input[type=number]{width:108px}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:18px 0}#stats div{padding:12px 16px;background:#f5f8f7;border-radius:10px}#stats b{display:block;font-size:23px;font-variant-numeric:tabular-nums}progress{width:100%;height:9px;accent-color:#247962}#error,.warn{color:#a14927}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:13px}th,td{padding:11px 9px;border-bottom:1px solid #e5ebea}th{color:#647275;font-weight:500;background:#f7f9f9}td:first-child{white-space:normal;overflow-wrap:anywhere;min-width:235px;max-width:390px}td small{display:block;font-size:11px}td:last-child{white-space:normal;min-width:100px}.tag{color:#206451;background:#e5f4ef;border-radius:6px;padding:3px 8px}.warn{background:#fff3eb;padding:3px 8px;border-radius:6px}.scroll{overflow:auto;margin:16px 0}#hint{margin-top:10px}#state{font-weight:600}#cost{margin:10px 0 0}#error:empty{display:none}summary{cursor:pointer}@media(max-width:660px){main,nav{padding:12px}section{padding:14px}button{padding:6px 9px}h1{font-size:22px}}
+</style></head><body>
+<header><nav><b>AssetHub</b><a href="/library">素材库</a><a href="/directories">素材目录</a><span>入库任务</span><a href="/settings">系统设置</a><span class="grow"></span><small id="clock"></small></nav></header>
+<main>
+<h1>素材入库</h1>
+<div class="muted">只读访问来源目录 · 图片按 768px 预览去重，视频按原件去重 · 跳过路径、大小和修改时间均未变化的已处理文件</div>
+<section><form class="row" id="create">
+<label style="width:100%">素材目录<select id="storage" style="max-width:100%" required></select></label>
+<label class="grow">子目录（选填）<input id="path" placeholder="如 weidian_batch_12001_15000，留空递归扫描全部"></label>
+<label>本次上限<input type="number" id="cap" value="100" min="1" max="10000" required></label>
+<label>本次导入并发<select id="workers"><option value="0">跟随系统</option></select></label>
+<label>扫描方式<select id="scanMode"><option value="quick">快速增量</option><option value="full">逐文件核对</option></select></label>
+<button id="preview" disabled>扫描预检</button>
+<button class="primary" id="start" disabled>开始入库</button></form>
+<div class="muted">快速增量检查所选目录下的新批次，并接着处理上次的待办。旧批次有新增或替换时，请选中该子目录并使用逐文件核对。扫描预检按逐文件核对查重，独立于入库进度。</div>
+<div class="muted" id="hint">预检只读取文件、计算哈希，不调用模型。完成后可点击开始入库。</div></section>
+<section id="live" hidden>
+<div class="row"><h2>实时队列</h2><span id="scheduler" class="tag"></span><span id="rate" class="muted grow"></span><a href="/settings">调整并发 →</a></div>
+<div class="scroll"><table><thead><tr><th>处理阶段</th><th>等待</th><th>执行中 / 上限</th><th>等候重试</th><th>近 1 分钟完成</th></tr></thead><tbody id="queues"></tbody></table></div>
+<div class="muted">统计所有任务的素材处理量。文件导入包含预检和拦截，目录遍历单独运行。</div>
+</section>
+<p id="error" role="alert"></p><div class="row"><h2>任务记录</h2><select id="runs" aria-label="选择任务"></select><span class="grow"></span><button id="refresh">刷新</button></div>
+<section id="board" hidden>
+<div class="row"><span id="state"></span><span id="note" class="muted grow"></span>
+<button data-op="pause">暂停</button><button data-op="resume">继续</button><button data-op="retry">重试失败项</button><button data-op="cancel">结束任务</button></div>
+<div id="stats"></div><progress id="bar" max="100" value="0"></progress>
+<div id="summary"></div><div class="muted" id="cost"></div></section>
+<section id="details" hidden><div class="row"><h2 class="grow">文件明细</h2><label><input type="checkbox" id="errors"> 只看异常及拦截</label></div>
+<div class="scroll"><table><thead><tr><th>文件及目录</th><th>大小</th><th>进度</th><th>素材编号</th><th>导入 / 打标 / 索引次数</th><th>向量点</th><th>最近更新</th><th>原因</th></tr></thead><tbody id="files"></tbody></table></div>
+<div class="row"><span class="grow muted" id="page"></span><button id="prev">上一页</button><button id="next">下一页</button></div></section>
+</main><script>
+const $=id=>document.getElementById(id), txt=(id,v)=>$(id).textContent=v, labels={reviewed:'已预检',running:'进行中',paused:'已暂停',cancelled:'已结束',done:'已完成',ready:'入库成功',reading:'读取与预检',analysis:'等待打标',index:'向量化',pending:'排队中',duplicate:'重复关联',rejected:'已拦截',failed:'失败',retry:'等待重试'};
+let id=0,offset=0,busy=false,cloud=false;
+function draw(d){
+ const m=d.monitor;
+ if(m){
+  $('live').hidden=false;
+  const names={control:'调度',beat:'定时器',importer:'文件导入',analysis:'分析',index:'索引'};
+  const missing=Object.keys(names).filter(k=>!m.workers?.[k]);
+  $('scheduler').className=missing.length?'warn':'tag';
+  txt('scheduler',missing.length?'未收到心跳 · '+missing.map(k=>names[k]).join('、'):'调度正常');
+  txt('rate','百炼近 1 分钟 '+m.calls+' / '+m.rpm+' 次'+(m.cooldown?' · 限流冷却 '+m.cooldown+' 秒':''));
+  $('queues').replaceChildren(...Object.entries({importer:'文件导入',analysis:'素材分析',index:'向量索引'}).map(([k,name])=>{
+    const q=m.queues[k],row=document.createElement('tr');
+    for(const v of [name,q.waiting,q.running+' / '+q.limit,q.retry,q.speed+' 份'])row.insertCell().textContent=v;
+    return row;
+  }));
+ }
+ const locked=d.runs.some(r=>['running','paused'].includes(r.status));
+ $('preview').disabled=$('start').disabled=locked||!$('storage').value;
+ if(!d.run){$('runs').replaceChildren(new Option('暂无任务'));return}
+ const r=d.run,c=d.counts;
+ id=r.id;$('runs').replaceChildren(...d.runs.map(x=>new Option('#'+x.id+(x.preview?' 预检 ':' 入库 ')+'目录 '+x.storage+' / '+x.folder+' · '+new Date(x.started*1000).toLocaleString(),x.id,false,x.id===id)));
+
+ $('details').hidden=$('board').hidden=false;
+ document.querySelectorAll('[data-op]').forEach(b=>b.hidden=!({pause:r.status==='running',resume:r.status==='paused',retry:c.failed>0&&r.status==='done',cancel:['running','paused'].includes(r.status)})[b.dataset.op]);
+ txt('state',labels[r.status]);txt('note',r.error||((r.quick?'快速增量 · 跳过 '+r.cached_dirs+' 个已记录子目录 · ':'逐文件核对 · ')+'本次并发 '+(r.workers||'跟随系统')+' · 待扫描目录 '+d.dirs+' · 批次上限 '+r.cap+(r.cut?' · 达到上限，下一批可继续扫描':'')));
+ const n=Object.values(c).reduce((a,b)=>a+b,0),end=(c.reviewed||0)+(c.ready||0)+(c.rejected||0)+(c.failed||0)+(c.duplicate||0)+(c.cancelled||0);
+ const secs=Math.round((r.ended||Date.now()/1000)-r.started);
+ $('stats').replaceChildren(...Object.entries({'已发现':n,'入库成功':c.ready,'重复关联':c.duplicate,'已拦截':c.rejected,'失败':c.failed,'等待重试':c.retry,'增量跳过':r.skips}).map(([k,v])=>{let a=document.createElement('div');a.innerHTML='<small>'+k+'</small><b>'+(v||0)+'</b>';return a}));
+ $('bar').max=n||1;$('bar').value=end;
+ txt('summary','已处理 '+end+' / '+n+' 份 · 总耗时 '+Math.floor(secs/60)+' 分 '+secs%60+' 秒'+(r.status==='running'?' · '+(d.dirs?'扫描中，完成遍历后估算剩余时间':d.eta?'预计剩余 '+Math.ceil(d.eta/60)+' 分钟':'正在估算剩余时间'):''));
+ if(r.preview){
+   const fresh=Math.max(0,n-r.duplicates-(c.failed||0));
+   const estimate=d.mode==='local'?0:0.02*(fresh*3+Math.min(fresh,d.videos)*6);
+   txt('cost','图片 '+(n-d.videos)+' · 视频 '+d.videos+' · 相同原件 '+r.duplicates+' · 预计新增 '+fresh+' · 模型费用粗估 ¥'+estimate.toFixed(2)+'（按每次调用预留 ¥0.02，图片按 3 次、视频按 9 次估算，实际以账单为准）');
+ }
+ const cost=d.calls.filter(x=>x.state==='estimated').reduce((a,x)=>a+x.micros,0)/1e6;
+ if(d.usage_error)txt('cost','费用统计暂不可用，任务进度可正常查看。');
+ else if(!r.preview)txt('cost',d.mode==='local'&&!d.calls.length?'本地分析 · 无模型费用':'模型估算 ¥'+cost.toFixed(5)+' · '+d.calls.map(x=>x.model+' '+x.n+' 次'+(x.state==='reserved'?'（用量未确认）':'')).join(' · ')+'  以百炼账单为准');
+ $('files').replaceChildren(...d.items.map(x=>{
+  let row=document.createElement('tr'),parts=x.path.split('/'),name=parts.pop();
+  for(const value of [name,(x.size/1048576).toFixed(2)+' MB',labels[x.state],x.ref?'#'+x.ref:'—',[x.tries,x.analyses||0,x.indexes||0].join(' / '),x.points||'—',new Date(x.updated*1000).toLocaleTimeString(),x.error||''])row.insertCell().textContent=value;
+  let sub=document.createElement('small');sub.textContent=parts.join('/');row.cells[0].append(sub);
+  row.cells[2].className=x.error?'warn':'tag';return row;
+ }));
+ $('prev').disabled=!offset;$('next').disabled=!d.more;txt('page','第 '+(offset/50+1)+' 页，每页最多 50 份')
+}
+async function refresh(op='list',params={}){
+ if(busy&&op==='list')return;
+ busy=true;
+ try{
+ const res=await fetch('/imports',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op,id,offset,errors:$('errors').checked,...params})});
+ if(!res.ok)throw Error(res.status===403?'请从本机素材库打开入库任务':'任务服务暂不可用');
+ const d=await res.json();if(d.error)throw Error(d.error);
+ if(op!=='list'||$('error').textContent==='任务服务暂不可用')txt('error','');draw(d);txt('clock','更新于 '+new Date().toLocaleTimeString())
+ }catch(e){txt('error',e.message)}finally{busy=false}
+}
+async function setup(){
+  async function read(op){
+    const r=await fetch('/imports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op})});
+    if(!r.ok)throw Error('目录服务暂不可用');
+    return r.json();
+  }
+  const [{directories},settings]=await Promise.all([read('directories'),read('settings')]);
+  cloud=settings.mode==='bailian';
+  for(let i=1;i<=settings.importer;i++)$('workers').add(new Option(i,i));
+  $('workers').options[0].text='跟随系统（'+settings.importer+'）';
+  const active=directories.filter(d=>d.enabled);
+  const selected=new URLSearchParams(location.search).get('storage');
+  for(const d of active)$('storage').add(new Option(d.path,d.id,false,String(d.id)===selected));
+  if(!active.length)txt('error','请先在素材目录中添加或启用目录。');
+  txt('hint',(cloud?'百炼分析 · 正式入库会发送预览及关键帧并计费。':'本地分析 · 未经单品审核的新图片暂不入库。')+'扫描预检只查重复。正式入库排除尺码表、穿搭和多商品图，允许少量陪衬。');
+  await refresh();
+}
+$('create').onsubmit=e=>{
+  e.preventDefault();
+  const folder=$('path').value.trim().replaceAll(String.fromCharCode(92),'/');
+  const limit=Number($('cap').value),storage=Number($('storage').value);
+  const preview=e.submitter.id==='preview';
+  if(!preview&&!confirm('确认递归扫描「'+$('storage').selectedOptions[0].text+'/'+folder+'」并处理最多 '+limit+' 份素材？'+(cloud?'预览和关键帧会发送至百炼并计费。':'使用本地分析。')))return;
+  offset=0;$('errors').checked=false;
+  refresh(preview?'preview':'create',{storage,folder,limit,quick:$('scanMode').value==='quick',workers:Number($('workers').value),confirmed:!preview});
+};
+$('runs').onchange=()=>{id=Number($('runs').value);offset=0;refresh()};
+$('errors').onchange=()=>{offset=0;refresh()};$('prev').onclick=()=>{offset-=50;refresh()};$('next').onclick=()=>{offset+=50;refresh()};$('refresh').onclick=()=>refresh();
+document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{const op=b.dataset.op;if(['retry','cancel'].includes(op)&&!confirm(op==='retry'?'重新处理失败项可能产生模型费用，确认重试？':'结束后将跳过未开始的文件，已开始的处理会继续。确认结束？'))return;refresh(op)});
+setup().catch(e=>txt('error',e.message));setInterval(()=>{if(!document.hidden&&document.activeElement!==$('runs'))refresh()},4500)
+</script></body></html>

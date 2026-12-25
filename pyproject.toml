@@ -1,0 +1,28 @@
+[project]
+name = "assethub"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "celery[redis]>=5.5,<6",
+    "fastapi>=0.115,<1",
+    "filelock>=3.18,<4",
+    "pillow>=11",
+    "pymysql>=1.1,<2",
+    "python-multipart>=0.0.20",
+    "sqlalchemy>=2.0,<2.1",
+    "urllib3>=2.5,<3",
+    "uvicorn>=0.34,<1",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["assethub_backend*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"assethub_backend.media" = ["wardrobe.json"]
+"assethub_backend.maintenance" = ["*.sql"]

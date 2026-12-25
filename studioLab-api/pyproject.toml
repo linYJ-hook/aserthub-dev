@@ -1,5 +1,0 @@
-[project]
-name = "studiolab-api"
-version = "1.0.0"
-requires-python = ">=3.12,<3.13"
-dependencies = ["python-multipart>=0.0.20", "pymysql>=1.1,<2", "pillow>=11", "fastapi>=0.115,<1", "uvicorn>=0.34,<1"]

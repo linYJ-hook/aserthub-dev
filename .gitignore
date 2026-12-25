@@ -17,5 +17,8 @@ __pycache__/
 media/
 previews/
 backups/
-deploy/
+deploy/*
+!deploy/linux/
+!deploy/mysql-task-state.md
+*.egg-info/
 *.php

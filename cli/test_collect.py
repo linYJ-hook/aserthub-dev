@@ -21,12 +21,12 @@ class CollectTest(unittest.TestCase):
         self.assertIn('0s',blocks[0])
         self.assertIn('no_shared_source',blocks[1])
     def test_original_uses_registered_root(self):
-        item=dict(root=r'\\192.168.110.24\E\素材',path=r'\\192.168.110.24\e\素材\batch\item.jpg')
+        item=dict(root=r'\\192.0.2.10\E\素材',path=r'\\192.0.2.10\e\素材\batch\item.jpg')
         with patch.dict(os.environ,{},clear=True):
             self.assertEqual(assethub.original_path(item),item['path'])
-            for path in (r'\\192.168.110.24\e\素材-bad\item.jpg',
-                         r'\\192.168.110.24\e\素材\..\item.jpg',
-                         r'\\192.168.110.24\e\素材\CON.jpg'):
+            for path in (r'\\192.0.2.10\e\素材-bad\item.jpg',
+                         r'\\192.0.2.10\e\素材\..\item.jpg',
+                         r'\\192.0.2.10\e\素材\CON.jpg'):
                 with self.assertRaises(ValueError):
                     assethub.original_path(dict(item,path=path))
         with patch.dict(os.environ,{'ASSETHUB_SHARE_ROOT':r'\\other\assets'}):

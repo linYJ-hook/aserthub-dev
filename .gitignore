@@ -14,7 +14,7 @@ __pycache__/
 *.zip
 *.rar
 *.csv
-media/
+/media/
 previews/
 backups/
 deploy/*
@@ -22,3 +22,4 @@ deploy/*
 !deploy/mysql-task-state.md
 *.egg-info/
 *.php
+/.idea/

@@ -26,6 +26,14 @@ uv run --frozen python -m unittest discover -s tests/ai
 uv run --frozen python -m unittest discover -s cli
 ```
 
+## Windows 本机配置
+
+首次运行可复制 `.env.example` 为根目录 `.env`，执行 `.\windows.ps1 start`。启动脚本只读取列出的变量，已设置的进程环境变量优先。网页保存的模型设置优先于启动默认值。建议通过系统设置保存密钥。修改后在任务空闲时重启服务。
+
+`AH_HEIC_CACHE_MIB` 为单次 HEIC 解码的像素缓存上限，默认 512 MiB。其他格式为 256 MiB。`AH_REDIS_PORT` 须与本机 AssetHub Redis 实例一致，默认 16379。
+
+新视频默认启用 PySceneDetect 场景检测，最多选择 8 帧。检测失败时回退到 FFmpeg 抽帧。设置 `AH_SCENE_DETECT=0` 可恢复原采样方式，已有视频重建索引时沿用记录的采样版本和时间点。
+
 ## 部署约定
 
 本仓库只包含源码和服务模板。运行数据、模型缓存、共享盘凭据、Windows 二进制文件及主机私有配置均未纳入版本控制。服务单元采用现有主机的路径，部署到其他主机时需相应调整。

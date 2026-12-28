@@ -4,6 +4,7 @@ from PIL import Image
 import json,hashlib,re,subprocess
 from assethub_backend.catalog import native
 from assethub_backend.providers import bailian
+from assethub_backend.taxonomy import normalize as norm
 
 def composition(f):
     fields=f.get('fields',{})
@@ -11,6 +12,8 @@ def composition(f):
     products=f.get('products') or []
     if '穿搭展示' in uses and '无人物' in fields.get('人物出现',[]) and not products:return '未确认'
     if uses&{'上脚展示','穿搭展示'} or set(fields.get('展示方式',[]))&{'上身','上脚'}:return '人物穿搭'
+    if f.get('observations') and not products:
+        return '非商品主体' if '开箱' in uses else '未确认'
     if f.get('composition'):return f['composition']
     if products and '有人物' in fields.get('人物出现',[]):return '人物商品展示'
     if products:return '多个独立商品' if len(products)>1 else '单品'
@@ -30,7 +33,7 @@ def caption(shots,tags):
     products=shots[0].get('products') or []
     if len(products)==1:
         p=products[0]
-        parts=[p.get('label_brand'),'配'.join(filter(None,[p.get('color'),p.get('accent')])),p.get('upper_height'),p.get('shoe_type') or p.get('item')]
+        parts=[p.get('label_brand'),'配'.join(filter(None,[p.get('color'),p.get('accent')])),p.get('upper_height'),p.get('shoe_type') or p.get('item') or p.get('raw_item')]
         keys=('拍摄类型','展示方式','拍摄角度')
     else:parts=[];keys=('画面主体','素材用途','拍摄角度','景别')
     parts.extend((f.get(k) or [''])[0] for k in keys)
@@ -38,6 +41,12 @@ def caption(shots,tags):
 
 def process_record(job):
     ref=job['ref']
+    obj=job.get('objects') or {}
+    if 'tags' in job:
+        norm.check_version(job)
+        if obj:
+            norm.check_version(obj,required=True)
+            norm.validate_labels(obj)
     with native.db() as c:
         c.execute('SELECT * FROM asset WHERE id=%s AND deleted IS NULL FOR UPDATE',(ref,))
         row=c.fetchone()
@@ -57,13 +66,19 @@ def process_record(job):
         doc=json.loads(row['doc'])
         if doc['source']=='人工校对':return dict(status='protected')
         with Image.open(paths['preview']) as img:w,h=img.size
-        tags=['视频' if row['kind']=='video' else '图片',row['ext'].upper(),'方形' if w==h else ('横屏' if w>h else '竖屏'),*job['tags'],*job.get('semantic',[])]
-        obj=job.get('objects') or {}
+        tags=['视频' if row['kind']=='video' else '图片',row['ext'].upper(),'方形' if w==h else ('横屏' if w>h else '竖屏'),*job['tags'],*obj.get('tags',[])]
         shots=obj.get('shots') or [dict(n=1,fields={})]
         for shot in shots:
             shot['fields']['商品构成']=[composition(shot)]
         live=job.get('live') if job.get('shared') else live_key(paths['original'])
         if live:shots[0]['live_key']=live
+        if doc.get('shots') and doc.get('shots')!=shots:
+            history=doc.setdefault('classification_history',[])
+            history.append(dict(
+                revision=row['revision'],dictionary_version=doc.get('dictionary_version'),
+                rule_version=doc.get('rule_version'),shots=doc['shots'],links=doc.get('links',[])))
+            del history[:-8]
+        if obj:doc.update({k:obj[k] for k in norm.stamp()})
         doc.update(tags=list(dict.fromkeys(tags)),title=caption(shots,tags)+' #'+str(ref),
                    shots=shots,links=obj.get('rows',[]),source='本地分析' if bailian.ENGINE=='local' else 'AI 识别')
         c.execute("UPDATE asset SET doc=%s,state='ready',pending=NULL WHERE id=%s",(native.dump(doc),ref))

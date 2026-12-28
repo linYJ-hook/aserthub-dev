@@ -62,7 +62,8 @@ def reconcile(product,stats):
     return p
 
 def evaluate(items,purpose,raw):
-    if len(items)!=1 or purpose!='商品展示':return items,{}
+    if len(items)!=1 or purpose!='商品展示' or items[0].get('category') not in ('上装','裤装','裙装','外套','鞋履'):
+        return items,{}
     try:
         stats=sample(raw)
     except (ValueError,subprocess.SubprocessError,OSError):

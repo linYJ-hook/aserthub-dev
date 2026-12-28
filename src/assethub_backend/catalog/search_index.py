@@ -90,7 +90,8 @@ def update(c, ref):
             label={'画面主体':'主体','服装':'单品','配饰':'单品','服装颜色':'颜色'}.get(k,k)
             for v in values:
                 add(label,TAX['aliases'].get(k,{}).get(v,v))
-        for ordinal,it in enumerate(f['outfit']+f['products']):
+        main=f['outfit']+mc.searchable_products(f['products'])
+        for ordinal,it in enumerate(main+f.get('observations',[])):
             words.extend(v for v in it.values() if isinstance(v,str))
             attrs={OBJECT[k]:v for k,v in it.items() if k in OBJECT and v}
             if ordinal>=len(f['outfit']):
@@ -99,11 +100,15 @@ def update(c, ref):
                     attrs['款式组']=family
                     add('款式',family)
                 if it.get('cut'):web.append(it['cut'])
-            objects.append((ref,n,ordinal,it.get('person') if ordinal<len(f['outfit']) else None,json.dumps(attrs)))
+            extra={k:it[k] for k in ('category_gid','ancestor_gids','attributes','classification_status',
+                   'dictionary_version','source_namespace','trusted','style_id','product_id','variant_id','sku') if it.get(k)}
+            # Person 0 represents a non-worn partial observation, never an outfit or standalone item.
+            person=0 if ordinal>=len(main) else it.get('person')
+            objects.append((ref,n,ordinal,person,json.dumps(attrs|extra)))
             for k,v in attrs.items():
                 if k=='款式组':continue
                 if k!='款式':add(k,v)
-                if ordinal>=len(f['outfit']):
+                if len(f['outfit'])<=ordinal<len(main):
                     add(k,v,'product')
     web.extend(v for _,_,scope,_,v in tags if scope=='web')
     c.execute('INSERT INTO asset_search VALUES(%s,%s,%s,%s,%s,%s,%s)',
@@ -128,7 +133,7 @@ def backfill():
                 update(c,row['id'])
 
 
-def object_match(rows, product, params):
+def object_match(rows, product, params, partial=False):
     # Each alias selects a different garment of one person in this frame.
     aliases=[]
     tests=[]
@@ -137,9 +142,9 @@ def object_match(rows, product, params):
         aliases.append('asset_object '+name)
         tests.extend([f'{name}.asset_id=f.asset_id',f'{name}.frame_no=f.frame_no'])
         if product:
-            tests.append(f'{name}.person IS NULL')
+            tests.append(f'({name}.person IS NULL OR {name}.person=0)' if partial else f'{name}.person IS NULL')
         elif not i:
-            tests.append('o0.person IS NOT NULL')
+            tests.append('o0.person>0')
         else:
             tests.append(f'{name}.person=o0.person')
             tests.extend(f'{name}.ordinal<>o{j}.ordinal' for j in range(i))
@@ -149,7 +154,7 @@ def object_match(rows, product, params):
     return 'EXISTS (SELECT 1 FROM '+','.join(aliases)+' WHERE '+' AND '.join(tests)+')'
 
 
-def conditions(filters, rows, query, params, web=True, scope='any', facet=False):
+def conditions(filters, rows, query, params, web=True, scope='any', facet=False, partial=False):
     clauses=[]
     exact=re.fullmatch(r'(?:!list|#)(\d+)',query,re.I) if web else None
     if exact:
@@ -176,7 +181,7 @@ def conditions(filters, rows, query, params, web=True, scope='any', facet=False)
                 for k,values in rows[0].items():
                     attrs[k]=[v for v in values if k not in product or v in product[k]]
             if all(attrs.values()):
-                choices.append(object_match([attrs],True,params))
+                choices.append(object_match([attrs],True,params,partial=partial and scope=='any'))
         if scope!='product':
             outfit=object_match(rows,False,params) if rows or not web else '1'
             choices.append('(f.products=0 AND '+outfit+')' if web else outfit)
@@ -230,7 +235,25 @@ def api_filter(q,rows):
     args=[]
     filters={label:[mc.normalize(TAX,label,getattr(q,k))] for k,label in mc.FRAME.items() if getattr(q,k)}
     attrs=[{OBJECT[k]:[v] for k,v in row.items()} for row in rows]
-    where=conditions(filters,attrs,q.query,args,False,'outfit' if q.wear else q.scope)
+    required={}
+    if getattr(q,'category_gid',''):
+        if q.descendants:required['ancestor_gids']=[[q.category_gid]]
+        else:required['category_gid']=[q.category_gid]
+    if getattr(q,'sku',''):
+        required.update(trusted=[True],sku=[q.sku])
+    if getattr(q,'attributes',None):
+        required['attributes']=[[dict(attribute_gid=k,value_gid=v) for k,v in
+                                 (pair.split('=',1) for pair in q.attributes)]]
+    if required:
+        if not attrs:attrs.append({})
+        attrs[0].update(required)
+    scope='product' if getattr(q,'sku','') else ('outfit' if q.wear else q.scope)
+    where=conditions(filters,attrs,q.query,args,False,scope,partial=getattr(q,'mode','legacy')!='legacy')
+    if getattr(q,'mode','legacy')!='legacy':
+        where+=" AND EXISTS (SELECT 1 FROM asset a WHERE a.id=s.asset_id AND a.deleted IS NULL AND a.state='ready')"
+    if getattr(q,'asset_id',None):
+        where+=' AND s.asset_id=%s'
+        args.append(q.asset_id)
     for field in ('type','orientation'):
         value=getattr(q,field)
         if value:
@@ -259,8 +282,19 @@ def filtered_documents(c,q,rows,keys):
         before=batch[-1]['id']
 
 
-def api_page(c,q,rows,excluded=()):
+def api_page(c,q,rows,excluded=(),seed=None,keys=()):
     where,args=api_filter(q,rows)
+    if seed is not None:
+        matches=[]
+        if keys:
+            matches.append("EXISTS (SELECT 1 FROM asset_tag t WHERE t.asset_id=s.asset_id AND t.scope='clue' AND t.label='key' AND t.val IN %s)")
+            args.append(tuple(keys))
+        if seed.get('trusted') is True and seed.get('source_namespace'):
+            for k in ('style_id','product_id','variant_id'):
+                if seed.get(k):
+                    matches.append("EXISTS (SELECT 1 FROM asset_object o WHERE o.asset_id=s.asset_id AND JSON_CONTAINS(o.attrs,%s))")
+                    args.append(json.dumps({j:seed[j] for j in ('trusted','source_namespace',k)}))
+        where+=' AND ('+' OR '.join(matches or ['0'])+')'
     filtered=0
     if excluded:
         c.execute('SELECT COUNT(*) AS n FROM asset_search s WHERE '+where+' AND s.asset_id IN %s',
@@ -270,11 +304,15 @@ def api_page(c,q,rows,excluded=()):
         args.append(tuple(excluded))
     c.execute('SELECT COUNT(*) AS n FROM asset_search s WHERE '+where,args)
     total=c.fetchone()['n']
+    before=getattr(q,'_before_id',None)
+    if before is not None:
+        where+=' AND s.asset_id<%s'
+        args.append(before)
     c.execute('SELECT asset_id FROM asset_search s WHERE '+where+' ORDER BY asset_id DESC LIMIT %s OFFSET %s',
-              [*args,q.limit,q.offset])
+              [*args,q.limit,0 if before is not None else q.offset])
     ids=[r['asset_id'] for r in c.fetchall()]
     pairs={}
-    if ids:
+    if ids and getattr(q,'mode','legacy')=='legacy':
         c.execute("""SELECT live_key,MIN(asset_id) AS low,MAX(asset_id) AS high
             FROM asset_search WHERE live_key IN
                 (SELECT live_key FROM asset_search WHERE asset_id IN %s AND live_key IS NOT NULL)

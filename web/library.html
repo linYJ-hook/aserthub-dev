@@ -1,13 +1,24 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>素材库 · AssetHub</title><link rel="stylesheet" href="/ui/library.css?v=32"><script defer src="/ui/library.js?v=37"></script><style>@media(max-width:650px){header{gap:6px}header b{font-size:17px}}.style-match{margin:10px 0 18px;border-left:3px solid #517f70;padding:4px 12px}.style-match summary{font-weight:600;cursor:pointer}.style-match small{display:block;margin:6px 0;color:#60676b}.style-match .pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.style-match .pieces button{display:grid;gap:4px;padding:6px;background:#fff;color:#253333;border:1px solid #d7dfda;border-radius:8px;font-size:12px}.style-match img{display:block;width:100%;height:84px;object-fit:contain}.style-match .pieces button:hover{border-color:#517f70}</style></head>
+<title>素材库 · AssetHub</title><link rel="stylesheet" href="/ui/library.css?v=33"><script defer src="/ui/library.js?v=41"></script><style>@media(max-width:650px){header{gap:6px}header b{font-size:17px}}.style-match{margin:10px 0 18px;border-left:3px solid #517f70;padding:4px 12px}.style-match summary{font-weight:600;cursor:pointer}.style-match small{display:block;margin:6px 0;color:#60676b}.style-match .pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.style-match .pieces button{display:grid;gap:4px;padding:6px;background:#fff;color:#253333;border:1px solid #d7dfda;border-radius:8px;font-size:12px}.style-match img{display:block;width:100%;height:84px;object-fit:contain}.style-match .pieces button:hover{border-color:#517f70}</style></head>
 <body data-account="native">
 <script type="application/json" id="wardrobe">@@DICT@@</script>
-<header><b>Asset<i>Hub</i></b><span>穿搭素材库</span><label><svg width="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="搜索标题、标签或素材编号" aria-label="搜索素材"></label>
+<header><b>Asset<i>Hub</i></b><span>穿搭素材库</span><label><svg width="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="输入关键词，按回车检索" aria-label="搜索素材"></label>
 <nav aria-label="素材库操作"><a class="link" href="/directories">素材目录</a><a class="link" href="/settings">系统设置</a><a class="link" href="/connect">开发者接入</a>
 <a class="link" href="/imports" id="importsLink">入库任务</a><button id="uploadBtn">上传素材</button><button id="recycle">回收站</button></nav></header>
 <div class="wrap"><aside id="aside"><div class="row"><h2>筛选条件</h2><button class="link" onclick="reset()">全部重置</button></div><button class="mobile dark" onclick="$('aside').classList.remove('open')">查看结果</button><div id="facets"></div></aside>
 <main><div class="row"><h1>穿搭素材</h1><div class="flex"><button class="mobile dark" onclick="$('aside').classList.toggle('open')">筛选</button></div></div>
+<section class="panel" aria-label="素材检索">
+<div class="flex"><button class="dark" id="discover">检索素材</button>
+<select id="route" aria-label="检索方式"><option value="auto">结构化 + 多模态</option><option value="exact">仅结构化</option></select>
+<label><input id="onlyVerified" type="checkbox">仅明确匹配</label>
+<label><input id="external" type="checkbox">本次允许外发检索词生成向量（可能计费）</label></div>
+<details id="official"><summary>Shopify 商品分类与属性</summary>
+<div class="flex"><input id="taxWord" placeholder="完整分类名或别名" aria-label="分类名"><button id="loadTax">查分类</button>
+<select id="taxCategory" aria-label="选择商品分类"><option value="">不限分类</option></select>
+<label><input id="descend" type="checkbox">包含子类</label><select id="taxAttr" aria-label="选择商品属性"><option value="">不限属性</option></select></div>
+<small id="taxNote" role="status"></small></details>
+<small class="muted" id="discoverNote" role="status">检索使用上方关键词与下方筛选条件。浏览列表仅使用本地筛选。</small></section>
 <div class="flex bar"><small>快捷筛选</small><button onclick="preset(1)">黑色牛仔裤</button><button onclick="preset(2)">白衬衫配蓝色牛仔裤</button><button onclick="preset(3)">全身行走镜头</button><button onclick="preset(4)">室内鞋履特写</button></div>
 <section class="panel garment-panel" aria-label="服饰筛选">
 <div class="garment-title"><h3>服饰筛选</h3><button class="link" onclick="dictionary()">标签字典 ↗</button></div>

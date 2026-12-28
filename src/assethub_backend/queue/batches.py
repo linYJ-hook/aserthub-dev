@@ -1,5 +1,5 @@
 """Resumable directory scans. The broker carries only durable item IDs."""
-import json,os,time,stat
+import errno,json,os,time,stat
 from datetime import datetime
 from assethub_backend.catalog import native
 from assethub_backend.storage import task_store
@@ -223,8 +223,7 @@ def perform(row):
         if not stat.S_ISREG(before.st_mode) or (before.st_size,before.st_mtime_ns)!=(row['size'],row['mtime']):
             raise HTTPException(409,'Source changed')
         if row['preview']:
-            import hashlib
-            digest=hashlib.file_digest(file,'sha256').hexdigest()
+            digest=ingress.preflight(file,Path(p).suffix[1:].lower(),row['size'],row['mtime'])
             with native.db() as cursor:
                 cursor.execute("SELECT id FROM asset WHERE digest=%s AND deleted IS NULL LIMIT 1",(digest,))
                 duplicate=bool(cursor.fetchone())
@@ -262,12 +261,20 @@ def handle(i):
         retry=n<=3
         due=time.time()+(5,20,60)[min(n-1,2)]
         state='failed'
+        if isinstance(exc,OSError):
+            reason={
+                errno.ENOENT:'找不到源文件或临时目录',
+                errno.EACCES:'没有读取源文件或写入临时目录的权限',
+                errno.ENOSPC:'本机临时目录所在磁盘空间不足',
+                errno.EIO:'文件读写失败，请检查来源磁盘或网络连接',
+            }.get(exc.errno,reason)
         if isinstance(exc,s.billing.BudgetLimit):
             retry=True;due=s.billing.next_day()
         if isinstance(exc,HTTPException):
             reason=str(exc.detail)[:120]
             if '预检未通过' in reason:state='rejected'
             if exc.status_code in (413,415,422) or reason=='Source changed':retry=False
+            if reason=='Source changed':reason='扫描后源文件的大小、修改时间或内容已变化，请重新扫描'
         with db() as c:
             if isinstance(exc,s.billing.BudgetLimit):c.execute('UPDATE items SET tries=tries-1 WHERE id=?',(i,))
             mark(c,i,'retry' if retry else state,reason,due=due if retry else 0)

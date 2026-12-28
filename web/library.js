@@ -25,7 +25,7 @@ for(const [k,values] of Object.entries({...tax.facets,...extra,单品:[...catego
   for(const v of [...values,...Object.keys(tax.aliases[k]||{})])dict.set(v,k);
 }
 const design=tax.design;
-const extraProduct={"label_brand":"单品品牌","accent":"辅色","palette":"配色","shoe_type":"鞋款","upper_height":"鞋帮高度","fastening":"闭合方式","toe":"鞋头","outsole":"鞋底颜色","upper":"鞋面主色","logo_at":"标识位置","quantity":"展示数量","usage":"适用场景"};
+const extraProduct={model_number:"商品型号","label_brand":"单品品牌","accent":"辅色","palette":"配色","shoe_type":"鞋款","upper_height":"鞋帮高度","fastening":"闭合方式","toe":"鞋头","outsole":"鞋底颜色","upper":"鞋面主色","logo_at":"标识位置","quantity":"展示数量","usage":"适用场景"};
 const productMap={...extraProduct,...design.fields,item:'单品',color:'颜色',shade:'细分色',category:'品类',style_family:'款式',print_type:'印花类型',print_text:'印花文字',placement:'印花位置',pattern:'图案',neckline:'领型',sleeve:'袖长',fit:'版型',material:'材质',waist:'腰型',length:'裤长'};
 const data=[], fields=['商品构成','素材用途','镜头用途','包装状态','包装品牌','商品品牌','全片品牌',"拍摄类型","展示方式","背景类型","辅助道具","商品完整度","人物出现","水印","可见文字","标签校验",...Object.values(extraProduct),'细节部位',...Object.values(design.fields),'款式','印花类型','印花文字','印花位置','品类','单品','颜色',...Object.keys(extra),'风格','季节','方向','场景','景别','拍摄角度','动作','画面色调','主体','适用场合','格式','其他'];
 let filters={},clauses=[['','']],media='',query='',pending=true,failed=false;
@@ -65,13 +65,16 @@ function prepare(x){
       people.get(p).push(item);
       add('单品',kind);add('颜色',color);
     }
-    const merchandise=(s.products||[]).map(p=>{
+    const attributes=p=>{
       const attrs={};
       for(const [k,name] of Object.entries(productMap))if(p[k]){attrs[name]=p[k];add(name,p[k]);}
       return attrs;
-    });
+    };
+    const merchandise=(s.products||[]).map(attributes);
+    const components=(s.products||[]).map(p=>(p.components||[]).map(attributes));
+    const searchable=[...merchandise,...components.flat()];
     if(!groups.商品构成.length)add('商品构成','未确认');
-    return {...s,groups,people,merchandise};
+    return {...s,groups,people,merchandise,components,searchable};
   });
   return x;
 }
@@ -86,10 +89,10 @@ function matches(x,f=filters,m=media,cs=conditions()){
   const idQuery=query.match(/^(?:!list|#)(\d+)$/i);
   if(idQuery&&Number(idQuery[1])!==x.id)return [];
   const words=idQuery?[]:query.toLowerCase().split(/\s+/).map(w=>synonyms.get(w)||w);
-  if(!words.every(w=>['#'+x.id,x.title,x.type,x.ext,...x.tags,...x.frames.flatMap(s=>Object.values(s.groups).flat()),...x.shots.flatMap(s=>(s.products||[]).map(p=>p.cut)),...x.links.map(([k,c])=>c+k)].join(' ').toLowerCase().includes(w)))return [];
+  if(!words.every(w=>['#'+x.id,x.title,x.type,x.ext,...x.tags,...x.frames.flatMap(s=>Object.values(s.groups).flat()),...x.shots.flatMap(s=>(s.products||[]).flatMap(p=>[p,...(p.components||[])]).map(p=>p.cut)),...x.links.map(([k,c])=>c+k)].join(' ').toLowerCase().includes(w)))return [];
   return x.frames.filter(s=>Object.entries(f).every(([k,vs])=>!vs.length||vs.some(v=>s.groups[k]?.includes(v)))
     &&(s.merchandise.length
-       ? s.merchandise.some(it=>Object.values(productMap).every(k=>!f[k]?.length||f[k].includes(it[k]))&&dress([it],cs))
+       ? s.searchable.some(it=>Object.values(productMap).every(k=>!f[k]?.length||f[k].includes(it[k]))&&dress([it],cs))
        : (!cs.length||[...s.people.values()].some(items=>dress(items,cs)))));
 }
 function select(i,j,list,all){
@@ -124,7 +127,7 @@ function expand(i){
   $('pairs').querySelectorAll('.detail-toggle')[i].focus({preventScroll:true});
 }
 function toggle(k,v){let a=filters[k]||[];filters[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v];render()}
-function reset(draw=true){expanded.clear();filters={};media='';clauses=[['','']];query=$('q').value='';$('order').selectedIndex=0;if(draw)render()}
+function reset(draw=true){clearTax();expanded.clear();filters={};media='';clauses=[['','']];query=$('q').value='';$('order').selectedIndex=0;if(draw)render()}
 function preset(n){reset(false)
  if(n===1)clauses=[['牛仔裤','黑色']]
  if(n===2)clauses=[['衬衫','白色'],['牛仔裤','蓝色']]
@@ -297,6 +300,48 @@ function strictPieces(x,n,index){
   return '<details class="style-match" '+(index===0?'open':'')+'><summary>同款图片 · '+hits.length+' 张</summary><div class="pieces">'+hits.map(({y,colors,multi})=>
     '<button type="button" onclick="show('+Number(y.id)+')"><img loading="lazy" src="'+esc(y.thumb)+'" alt="">#'+Number(y.id)+' '+esc(colors.join('、'))+(multi?' · 合照':'')+'</button>').join('')+'</div></details>';
 }
+const reasonLabels={
+  invalid_enum:'未匹配到字典选项',invalid_text:'格式不符合要求',not_applicable:'不适用于该品类',
+  not_visible:'未见清晰证据',unrecognized:'已露出但无法辨认',conflict:'属性互相冲突'
+};
+function qualityNotes(reasons,record={}){
+  const issues=Object.entries(reasons||{}).filter(([key])=>!record[key]);
+  if(!issues.length)return '';
+  return '<div class="missing"><strong>待核对</strong>'+issues.map(([k,r])=>
+    '<span>'+esc(productMap[k]||k)+' · '+esc(reasonLabels[r]||r)+(record.rejected_values?.[k]?'（原值 '+esc(record.rejected_values[k])+'）':'')+'</span>').join('')+'</div>';
+}
+function productDetails(p,heading){
+  const detail=p.taxonomy_detail||{},values=detail.values||[];
+  const status=p.classification_status;
+  const badge={classified:'已匹配细类',parent:'仅匹配父级',pending:'待分类'}[status]||'历史记录';
+  const explanations={
+    ambiguous:'候选分类不唯一或缺少区分依据',conflict:'分类依据有冲突，未强行细分',
+    snapshot_unavailable:'未加载官方字典',unmapped:'没有匹配的受控分类',local_parent:'仅确认本地品类',
+    non_apparel_or_unknown_set:'套装整体未分类，请查看组件',parent:'缺少区分子类的依据'
+  };
+  const evidence=(detail.evidence||[]).map(k=>{
+    const option=values.find(v=>v.field===k);
+    return (productMap[k]||option?.name||'款式')+' · '+(p[k]||option?.value||p.raw_item);
+  });
+  const hint=evidence.length?'判断依据　'+evidence.join('、'):
+    (p.reason==='parent'&&status==='classified'?'':explanations[p.reason])||(status==='parent'?'尚无充分依据细分':!status?'保留原有标签，尚未进行官方分类':'');
+  const title=unique([p.label_brand,p.shade||p.color,p.item||p.raw_item||p.category]).join(' · ');
+  const pairs=rows=>'<dl class="factGrid">'+rows.map(([k,v])=>
+    '<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>';
+  const local=Object.entries({...productMap,cut:'款式细节'}).filter(([k])=>p[k]).map(([k,v])=>[v,p[k]]);
+  if(p.raw_item&&p.item&&p.raw_item!==p.item)local.push(['原始单品名',p.raw_item]);
+  const path=detail.path||p.category_gid?.split('/').pop()||'暂未关联官方分类';
+  const tech=[p.category_gid,p.dictionary_version,p.rule_version,...values.map(v=>v.name+' · '+v.official+' / '+v.handle)].filter(Boolean);
+  return '<section class="productSheet"><div class="sheetTitle"><strong>'+esc(heading+title)+'</strong><span class="'+(status==='classified'?'matched':'partial')+'">'+badge+'</span></div>'+
+    '<div class="official"><h4>Shopify 官方分类</h4><b>'+esc(path.replaceAll(' > ',' › '))+'</b>'+
+    (detail.name_en?' <small>'+esc(detail.name_en)+'</small>':'')+
+    (hint?'<p>'+esc(hint)+'</p>':'')+
+    (values.length?'<h4>官方属性 · '+values.length+'</h4>'+pairs(values.map(v=>[v.name,v.value])):
+     p.attributes?.length?'<p>已映射 '+p.attributes.length+' 项，历史记录未保存名称</p>':'')+'</div>'+
+    '<h4>AssetHub 商品属性</h4>'+pairs(local)+qualityNotes(p.field_reasons,p)+
+    (tech.length?'<details><summary>分类编号、字典版本与官方原值</summary>'+tech.map(t=>'<div>'+esc(t)+'</div>').join('')+'</details>':'')+'</section>';
+}
+
 async function show(id,n){
   const x=data.find(d=>d.id===id)||[...relatedItems.values()].flat().find(d=>d.id===id);
   if(!x)return;
@@ -324,9 +369,18 @@ async function show(id,n){
   }
   if(s.merchandise.length){
     info+='<h3>独立商品 · '+s.merchandise.length+' 件</h3>';
-    for(const [idx,it] of s.merchandise.entries())info+='<div class="line"><span>'+esc([it.细分色||it.颜色,it.单品].filter(Boolean).join(' '))+'</span><b>'+esc([...Object.values(extraProduct).map(k=>it[k]),s.products[idx].cut||it.款式,...Object.values(design.fields).map(k=>it[k]),it.印花类型,it.印花文字,it.印花位置].filter(Boolean).join(' · '))+'</b></div>'+strictPieces(x,s.n,idx);
+    for(const [idx,it] of s.merchandise.entries()){
+      info+=productDetails(s.products[idx],'')+strictPieces(x,s.n,idx);
+      info+='<button onclick="findAssets({same_style:'+id+',frame:'+s.n+',product_index:'+(idx+1)+'})">找同款与相似素材</button>';
+      for(const [j,part] of (s.products[idx].components||[]).entries()){
+        info+=productDetails(part,'组件 '+(j+1)+' · ');
+      }
+    }
   }
-  if(!s.people.size&&!s.merchandise.length)info+='<p class="muted">该画面未提取单品或穿搭对象。</p>';
+  for(const p of s.observations||[])info+=productDetails(p,'局部观察 · ');
+  for(const p of s.wearables||[])if(p.classification_status)info+=productDetails(p,'人物 '+p.person+' · ');
+  if(!s.people.size&&!s.merchandise.length&&!s.observations?.length)info+='<p class="muted">该画面未提取单品或穿搭对象。</p>';
+  info+='<h3>素材标签与筛选</h3>'+qualityNotes(s.field_reasons);
   info+=fields.filter(k=>s.groups[k].length).map(k=>'<div class="line"><span>'+k+'</span><div>'+s.groups[k].map(v=>button(k,v,'↗')).join('')+'</div></div>').join('');
   if(x.edit)info+='<details id="ingest-history"><summary>入库日志</summary><div class="muted">加载中…</div></details>';
   modal('#'+id+'　'+x.title,index+art(x,s,true)+info+(x.state==='failed'&&x.edit?'<button onclick="retryAsset('+id+')">重试分析</button>':'')+'<p><a class="link" href="/api/v1/assets/'+id+'/path" target="_blank">共享原件地址 ↗</a> · <a class="link" href="/api/v1/assets/'+id+'/download" download>下载原件</a></p>');
@@ -356,3 +410,108 @@ $('more').onclick=()=>render(true);
 let debounce;
 $('q').oninput=e=>{query=e.target.value.trim();clearTimeout(debounce);debounce=setTimeout(render,200)};$('order').onchange=render
 render();
+
+// Explicit discovery is separate from the editable SQL browser.
+let taxRequest=0, lookupRequest=0, nextSearch;
+function clearTax(){
+  taxRequest++;
+  $('taxWord').value=$('taxNote').textContent='';
+  $('discoverNote').textContent='';
+  $('taxCategory').replaceChildren(new Option('不限分类',''));
+  $('taxAttr').replaceChildren(new Option('不限属性',''));
+  $('descend').checked=$('external').checked=$('onlyVerified').checked=false;
+}
+async function lookupTax(attributes=false){
+  const id=++taxRequest, gid=$('taxCategory').value;
+  $('taxAttr').replaceChildren(new Option('不限属性',''));
+  if(!attributes)$('taxCategory').replaceChildren(new Option('不限分类',''));
+  $('taxNote').textContent='';
+  if(attributes&&!gid)return;
+  const params=attributes?{category_gid:gid}:{q:$('taxWord').value.trim()};
+  try{
+    const response=await fetch('/api/v1/taxonomy/'+(attributes?'attributes':'categories')+'?'+new URLSearchParams({...params,limit:24}));
+    if(!response.ok)throw Error();
+    const result=await response.json();
+    if(id!==taxRequest)return;
+    for(const row of result.items){
+      if(!attributes)$('taxCategory').add(new Option(row.path||row.name,row.gid));
+      else if(row.enabled)for(const v of row.values)$('taxAttr').add(new Option(row.name+' · '+v.name,row.gid+'='+v.gid));
+    }
+    $('taxNote').textContent=!result.total?'暂无匹配或未加载字典':result.truncated||result.items.some(r=>r.values_truncated)?'仅显示部分候选，可用 CLI 分页查询':'已加载 '+result.items.length+' 项，仅展示已启用属性的值';
+  }catch{if(id===taxRequest)$('taxNote').textContent='字典读取失败'}
+}
+$('loadTax').onclick=()=>lookupTax();
+$('taxCategory').onchange=()=>lookupTax(true);
+function discoveryInput(){
+  const request={query:$('q').value.trim(),mode:$('route').value,strict:$('onlyVerified').checked};
+  if(media)request.type=({'图片':'image','视频':'video','其他':'other'})[media];
+  if(/^#\d+$/.test(request.query)){request.asset_id=Number(request.query.slice(1));request.query=''}
+  if($('taxCategory').value){
+    request.category_gid=$('taxCategory').value;
+    request.descendants=$('descend').checked;
+    if($('taxAttr').value)request.attributes=[$('taxAttr').value];
+  }
+  const labels={...productMap,
+    composition:'商品构成',purpose:'素材用途',intent:'镜头用途',packaging:'包装状态',packaging_brand:'包装品牌',product_brand:'商品品牌',
+    clip_brand:'全片品牌',shoot:'拍摄类型',display:'展示方式',background:'背景类型',prop:'辅助道具',visibility:'商品完整度',human:'人物出现',
+    watermark:'水印',lettering:'可见文字',quality:'标签校验',detail:'细节部位',style:'风格',season:'季节',orientation:'方向',
+    scene:'场景',shot:'景别',angle:'拍摄角度',action:'动作',subject:'主体',occasion:'适用场合',
+    fit:'版型',material:'材质',neckline:'领型',sleeve:'袖长',waist:'腰型',length:'裤长',pattern:'图案'};
+  delete labels.style_family;
+  const keys=Object.fromEntries(Object.entries(labels).map(([k,v])=>[v,k]));
+  const put=(target,k,v)=>{
+    const key=keys[k];
+    if(!key||target[key]&&target[key]!==v)throw Error('请在下方浏览列表使用该筛选组合，或调整「'+k+'」条件');
+    target[key]=v;
+  };
+  for(const [k,values] of Object.entries(filters)){
+    if(values.length>1)throw Error('多选条件可在浏览列表使用，检索时请为「'+k+'」选择一个值');
+    if(values.length)put(request,k,values[0]);
+  }
+  conditions().forEach((row,i)=>{
+    const target=i?{}:request;
+    row.forEach((v,n)=>{if(v)put(target,dimensions[n],v)});
+    if(i)(request.wear??=[]).push(Object.entries(target).map(([k,v])=>k+'='+v).join(','));
+  });
+  if(!request.query&&!Object.keys(request).some(k=>!['query','mode','strict','type'].includes(k)))throw Error('请先输入关键词或选择检索条件');
+  return request;
+}
+async function findAssets(seed){
+  const current=++lookupRequest;
+  const note=$('discoverNote');
+  try{
+    const req=seed||discoveryInput();
+    if(!seed&&req.mode==='auto')req.allow_external=$('external').checked;
+    $('external').checked=false;
+    note.textContent='正在检索…';
+    const response=await fetch('/api/v1/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(req)});
+    const result=await response.json();
+    if(current!==lookupRequest)return;
+    if(!response.ok)throw Error(typeof result.detail==='string'?result.detail:'请检查检索条件');
+    const reasons={cache_miss:'向量未缓存，未调用外部模型',vector_unavailable:'向量服务不可用',no_safe_target:'未生成安全检索词',unindexed:'参考图尚未索引',budget:'预算限制'};
+    note.textContent=[result.status==='empty_scope'?'范围内暂无可用素材':'本页明确匹配 '+result.items.length+' 份',
+      ...result.degraded.map(k=>reasons[k]||k),result.truncated?'仅显示部分候选':''].filter(Boolean).join(' · ');
+    let html='<p>'+esc(note.textContent)+'</p>';
+    for(const [key,title] of [['items','明确匹配'],['suspected','疑似同款'],['references','相似或信息不全，仅供参考']]){
+      if(!result[key].length)continue;
+      html+='<h3>'+title+'</h3><div class="flex">';
+      for(const row of result[key]){
+        const frame=row.frames[0];
+        const preview='/api/v1/assets/'+row.id+'/preview'+(row.type==='video'?'?frame='+frame.n:'');
+        html+='<div style="width:146px"><a target="_blank" rel="noopener" href="'+preview+'"><img loading="lazy" alt="#'+row.id+'" width="140" height="145" style="object-fit:contain" src="'+preview+'"></a><br><a href="/api/v1/assets/'+row.id+'/download" download>#'+row.id+' 下载</a> '+(frame.seconds!=null?esc(frame.seconds)+' 秒':'')+'<br><small>'+esc(row.sources.join(' + '))+(row.missing.length?' · 缺 '+esc(row.missing.join('、')):'')+'</small></div>';
+      }
+      html+='</div>';
+    }
+    if(result.next_cursor){
+      nextSearch={...req,cursor:result.next_cursor};
+      html+='<button onclick="findAssets(nextSearch)">下一页</button>';
+    }
+    modal('素材检索',html);
+  }catch(e){
+    if(current!==lookupRequest)return;
+    note.textContent='检索失败 · '+e.message;
+    if($('dlg').open)modal('素材检索',esc(note.textContent));
+  }
+}
+$('discover').onclick=()=>findAssets();
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();findAssets()}};

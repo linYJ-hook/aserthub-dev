@@ -13,7 +13,15 @@ class Source(unittest.TestCase):
         self.row=dict(relative_path='鞋子/正面.jpg',storage_id=1,asset_key='x',current_key='x',status='available',file_size=4,sha256=hashlib.sha256(b'test').hexdigest())
         self.meta=dict(ext='jpg',binding=self.row)
     def test_paths(self):
-        (self.root/'link').symlink_to(self.root/'鞋子')
+        link=self.root/'link'
+        try:
+            link.symlink_to(self.root/'鞋子',target_is_directory=True)
+        except OSError as exc:
+            if getattr(exc,'winerror',None)!=1314:raise
+            # A directory junction exercises the same reparse-point guard without elevation.
+            import _winapi
+            _winapi.CreateJunction(str(self.root/'鞋子'),str(link))
+            self.assertTrue(link.is_junction())
         for f in ['../file','/etc/passwd','link/正面.jpg','C:/file','a/b:stream','a/../b']:
             with self.assertRaises((ValueError,OSError)): s.read_verified(self.root,f)
     def test_response(self):

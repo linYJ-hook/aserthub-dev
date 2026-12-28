@@ -10,10 +10,10 @@ using System.Security.Cryptography;
 using System.Web.Script.Serialization;
 using System.Reflection;
 [assembly: AssemblyTitle("AssetHub CLI")]
-[assembly: AssemblyVersion("1.8.0.0")]
+[assembly: AssemblyVersion("2.2.0.0")]
 class Cli {
     static JavaScriptSerializer json = new JavaScriptSerializer {MaxJsonLength=33554432};
-    const string Keys="exclude distinct composition image query semantic similar frame type orientation category item color shade fit material neckline sleeve waist length pattern scene shot action style angle season purpose label-brand accent palette shoe-type upper-height fastening toe outsole upper logo-at quantity usage shoot display background prop visibility human watermark lettering quality packaging intent brand packaging-brand product-brand clip-brand live-photo live-pair related same-style product-index scope cut strap depth closure shaping lacing tails waistband detail print-type print-text placement subject occasion wear limit offset";
+    const string Keys="mode min-score sku asset-id category-gid cursor attributes prefer exclude distinct composition image query semantic similar frame type orientation category item color shade fit material neckline sleeve waist length pattern scene shot action style angle season purpose model-number label-brand accent palette shoe-type upper-height fastening toe outsole upper logo-at quantity usage shoot display background prop visibility human watermark lettering quality packaging intent brand packaging-brand product-brand clip-brand live-photo live-pair related same-style product-index scope cut strap depth closure shaping lacing tails waistband detail print-type print-text placement subject occasion wear limit offset";
     static string Hash(string path) {
         using(var hash=SHA256.Create())
         using(var f=File.OpenRead(path)) return BitConverter.ToString(hash.ComputeHash(f)).Replace("-","").ToLowerInvariant();
@@ -194,7 +194,7 @@ static void Collect(List<string> args){
             a.RemoveAll(s=>s=="--json");
             if(a.Contains("--version")){Console.WriteLine("AssetHub CLI 1.8.0");return 0;}
             if(a.Count==0||a.Contains("--help")||a.Contains("-h")){
-                Console.WriteLine("assethub health | cache clean | tags list | collect ID [ID ...] [--format markdown|json] [--check] | search [filters] [--exclude ID,ID] [--distinct file|product|style] [--board|--full] | path ID [ID ...] | open ID | reveal ID [--dry-run] | group ID | get ID | sources ID | logs ID | vector ID | preview ID [--at seconds|--frame N|--cover] | download ID [--source N]\n--output DIR (-o) for files. Previews default to a 7-day cache. JSON output by default.\n--image FILE sends a stripped preview to Bailian on cache miss.\nFilters: --"+Keys.Replace(" "," --")+"\nExample: assethub search --item 牛仔裤 --color 蓝色 --json");return 0;
+                Console.WriteLine("assethub health | cache clean | tags list|summary | categories | attributes | observed | collect ID [ID ...] [--format markdown|json] [--check] | search [filters] [--strict] [--allow-external] [--descendants] [--exclude ID,ID] [--distinct file|product|style] [--board|--full] | path ID [ID ...] | open ID | reveal ID [--dry-run] | group ID | get ID | sources ID | logs ID | vector ID | preview ID [--at seconds|--frame N|--cover] | download ID [--source N]\n--output DIR (-o) for files. Previews default to a 7-day cache. JSON output by default.\nAuto uses cached embeddings unless --allow-external is supplied.\nFilters: --"+Keys.Replace(" "," --")+"\nExample: assethub search --item 牛仔裤 --color 蓝色 --json");return 0;
             }
             if(a.Count==2&&a[0]=="cache"&&a[1]=="clean"){Clean(true);return 0;}
             try{Clean(false);}catch(IOException){}catch(UnauthorizedAccessException){}
@@ -210,6 +210,15 @@ static void Collect(List<string> args){
             bool dry=false,board=false;byte[] image=null; string cmd=a[0],url="/api/v1/assets";int id=0;
             if(cmd=="health"&&a.Count==1)url="/health";
             else if(cmd=="tags"&&a.Count==2&&a[1]=="list")url="/api/v1/tags";
+            else if(cmd=="tags"&&a.Count==2&&a[1]=="summary")url="/api/v1/tags/summary";
+            else if(cmd=="categories"||cmd=="attributes"||cmd=="observed"){
+                var query=new List<string>();
+                for(int i=1;i<a.Count;i+=2){
+                    if(i+1>=a.Count||!a[i].StartsWith("--"))throw new Exception("Missing dictionary option");
+                    query.Add(Uri.EscapeDataString(a[i].Substring(2).Replace("-","_"))+"="+Uri.EscapeDataString(a[i+1]));
+                }
+                url=(cmd=="observed"?"/api/v1/tags/":"/api/v1/taxonomy/")+cmd+"?"+String.Join("&",query);
+            }
             else if(cmd=="path"||cmd=="open"||cmd=="reveal"){
                 if(cmd!="path")dry=a.Remove("--dry-run");
                 long source=0;
@@ -227,6 +236,8 @@ static void Collect(List<string> args){
             }
             else if(cmd=="search"){
                 var query=new List<string>();
+                foreach(var flag in new[]{"strict","allow-external","descendants"})
+                    if(a.Remove("--"+flag))query.Add(flag.Replace("-","_")+"=true");
                 board=a.Remove("--board");
                 if(board)query.Add("board=true");
                 if(a.Remove("--full"))query.Add("full=true");
@@ -235,7 +246,7 @@ static void Collect(List<string> args){
                     if(board&&(a[i]=="-o"||a[i]=="--output")&&i+1<a.Count){folder=a[i+1];continue;}
                     if(i+1>=a.Count||!a[i].StartsWith("--")||!keys.Contains(a[i].Substring(2)))throw new Exception("Invalid search option: "+a[i]);
                     var k=a[i].Substring(2);
-                    if(k!="wear")keys.Remove(k);
+                    if(k!="wear"&&k!="attributes"&&k!="prefer")keys.Remove(k);
                     if(k=="image"){
                         using(var file=File.OpenRead(a[i+1])){
                             if(file.Length<1||file.Length>16777216)throw new Exception("Expected a local image up to 16 MiB");
@@ -246,6 +257,7 @@ static void Collect(List<string> args){
                     }
                     query.Add(k.Replace("-","_")+"="+Uri.EscapeDataString(a[i+1]));
                 }
+                if(keys.Contains("mode"))query.Add("mode=auto");
                 if(keys.Contains("limit"))query.Add("limit="+limit);
                 url+="?"+String.Join("&",query);
             }else if((cmd=="group"||cmd=="get"||cmd=="sources"||cmd=="logs"||cmd=="vector"||cmd=="preview"||cmd=="download")&&a.Count>=2&&Int32.TryParse(a[1],out id)&&id>0){

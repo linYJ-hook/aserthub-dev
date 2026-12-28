@@ -132,3 +132,18 @@ header nav>:focus-visible{outline:2px solid #818cf8;outline-offset:1px}
 .upload-footer .dark{padding:8px 18px}
 #operations button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:480px){#operations{padding:16px}.upload-footer{flex-wrap:wrap}}
+
+#dlg .productSheet{border:1px solid #d9e2e5;border-radius:14px;padding:16px;margin:14px 0 10px;background:white;overflow-wrap:anywhere}
+.productSheet .sheetTitle{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;flex-wrap:wrap}
+.sheetTitle span{border-radius:20px;padding:3px 10px;font-size:12px;background:#fff4d9;color:#80490e}
+.sheetTitle .matched{background:#dcf4eb;color:#146550}
+.productSheet .official{background:#f1f8f6;border-radius:10px;padding:12px;margin:14px 0;color:#164e42}
+.productSheet h4{font-size:12px;letter-spacing:.04em;color:#576575;margin:14px 0 5px}
+.productSheet .official h4:first-child{margin-top:0}
+.productSheet p,.productSheet small,.productSheet details{color:#506269;font-size:12px;margin:5px 0 0}
+.productSheet details{margin-top:14px;line-height:1.8}
+.productSheet summary{cursor:pointer}
+.factGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:10px 15px;margin:9px 0 3px}
+.factGrid dt{color:#536573;font-size:12px}
+.factGrid dd{margin:1px 0 0;font-weight:600}
+#dlg .missing{display:flex;flex-wrap:wrap;gap:5px 14px;background:#fff7e7;border-radius:8px;padding:10px;color:#814505;margin-top:12px;font-size:13px}

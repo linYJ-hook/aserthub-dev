@@ -224,3 +224,41 @@ def related(seed,catalog,compact):
                 for role in cached['roles'][str(f['n'])]:
                     out[kind].setdefault(role,[]).append(compact(dict(asset,frames=[f])))
     return out
+
+
+def registered_keys(product):
+    """Only object-bound, namespaced IDs can prove a relationship."""
+    namespace = product.get('source_namespace')
+    if not namespace or product.get('trusted') is not True:
+        return set()
+    return {(namespace, field, product[field]) for field in ('style_id', 'product_id', 'variant_id')
+            if product.get(field)}
+
+
+def relationship(seed, product, shared, visual):
+    keys = registered_keys(seed) & registered_keys(product)
+    if keys:
+        return 'confirmed', sorted(field for _,field,_ in keys)
+    if not visual:
+        return None, []
+    reasons = []
+    design = ('item', 'category', 'cut', 'print_type', 'print_text', 'placement',
+              'neckline', 'sleeve', 'pattern', 'length', 'closure', 'strap', 'shoe_type')
+    conflict = any(seed.get(k) and product.get(k) and seed[k] != product[k] for k in design)
+    model=seed.get('model_number')
+    if model and product.get('model_number') and model!=product['model_number']:
+        conflict=True
+    if seed.get('label_brand') and product.get('label_brand') and seed['label_brand']!=product['label_brand']:
+        conflict=True
+    if not conflict:
+        if model and model==product.get('model_number') and (
+                seed.get('label_brand') and seed['label_brand']==product.get('label_brand') or
+                seed.get('item') and seed['item']==product.get('item')):
+            reasons.append('visible_model')
+        if shared:
+            reasons.append('source_hint')
+        if same_design(seed, product):
+            reasons.append('structure')
+        elif seed.get('print_text') and seed['print_text'] == product.get('print_text'):
+            reasons.append('lettering')
+    return ('suspected' if reasons else 'similar'), reasons

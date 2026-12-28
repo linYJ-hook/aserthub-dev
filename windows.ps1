@@ -1,5 +1,5 @@
 # Windows PowerShell 5.1 or PowerShell 7
-param([ValidateSet('start','stop')][string]$Action = 'start')
+param([ValidateSet('start','stop')][string]$Action = 'start', [switch]$AppOnly)
 $ErrorActionPreference = 'Stop'
 $data = Join-Path $env:LOCALAPPDATA 'AssetHub'
 $state = "$data\assethub-ingest\ai"
@@ -31,13 +31,22 @@ function Wait-AssetEndpoint($url) {
 
 $queues = 'control','analysis','index','importer'
 if ($Action -eq 'stop') {
-    foreach ($name in @('beat','web','api','gateway') + $queues + @('qdrant','redis')) {
+    $targets = @('beat','web','api','gateway') + $queues
+    if (!$AppOnly) { $targets += @('qdrant','redis') }
+    foreach ($name in $targets) {
         $process = Get-AssetProcess $name
         if ($process) {
             taskkill.exe /PID $process.Id /T /F | Out-Null
             if ($LASTEXITCODE) { throw "Failed to stop $name" }
             $process.WaitForExit()
         }
+    }
+    if ($AppOnly) { return }
+    $mysqlProcess = Get-AssetProcess mysql
+    if ($mysqlProcess -and (Test-Path "$data\mysql\admin.ini")) {
+        & mysqladmin.exe "--defaults-file=$data\mysql\admin.ini" shutdown
+        if ($LASTEXITCODE) { throw 'Local AssetHub MySQL shutdown failed' }
+        if (!$mysqlProcess.WaitForExit(30000)) { throw 'Local AssetHub MySQL still stopping' }
     }
     return
 }
@@ -74,7 +83,7 @@ $redis = Find-AssetTool redis redis-server.exe
 $qdrant = Find-AssetTool qdrant qdrant.exe
 $magick = Split-Path (Find-AssetTool magick magick.exe)
 $exif = Split-Path (Find-AssetTool exiftool exiftool.exe)
-$env:PATH = "$magick;$exif;$env:PATH"
+$env:PATH = "$magick;$exif;$data\ffmpeg;$env:PATH"
 $env:PYTHONUTF8 = '1'
 Get-Command ffmpeg.exe,ffprobe.exe | Out-Null
 if (!(Get-AssetProcess web) -and !(Get-AssetProcess api) -and !(Get-AssetProcess gateway)) {
@@ -82,9 +91,32 @@ if (!(Get-AssetProcess web) -and !(Get-AssetProcess api) -and !(Get-AssetProcess
     if ($LASTEXITCODE) { throw 'Shared Python environment sync failed' }
 }
 if (!(Test-Path $python)) { throw "Missing shared interpreter $python" }
+if ((Test-Path "$data\mysql\my.ini") -and (Test-Path "$data\mysql\admin.ini")) {
+    Start-AssetProcess mysql "$data\mysql" (Get-Command mysqld.exe).Source "--defaults-file=`"$data\mysql\my.ini`""
+    & mysqladmin.exe "--defaults-file=$data\mysql\admin.ini" --wait=15 --silent ping
+    if ($LASTEXITCODE) { throw 'Local AssetHub MySQL startup failed' }
+}
+# Read only AssetHub defaults. Never execute .env or override inherited settings.
+$envFile = Join-Path $PSScriptRoot '.env'
+if (Test-Path -LiteralPath $envFile -PathType Leaf) {
+    foreach ($line in (Get-Content -LiteralPath $envFile -Encoding UTF8)) {
+        if ($line -cmatch '^\s*(BAILIAN_REGION|BAILIAN_WORKSPACE|STUDIOLAB_VISION|STUDIOLAB_SEND_PREVIEWS|AH_DAY_CNY|AH_MONTH_CNY|AH_AFTER_REF|AH_SCENE_DETECT|AH_VIDEO_FRAME_SIDE|AH_QUERY_INSTRUCTION|AH_HEIC_CACHE_MIB|AH_REDIS_PORT|DASHSCOPE_API_KEY|ASSETHUB_SHARE_ROOT)\s*=\s*(.+?)\s*$') {
+            $key = $Matches[1]
+            $value = $Matches[2].Trim('"', "'")
+            if ($value -and $null -eq [Environment]::GetEnvironmentVariable($key)) {
+                [Environment]::SetEnvironmentVariable($key, $value, 'Process')
+            }
+        }
+    }
+}
+if ($env:AH_VIDEO_FRAME_SIDE -and $env:AH_VIDEO_FRAME_SIDE -notin @('768','1024')) { throw 'Invalid AH_VIDEO_FRAME_SIDE' }
+if ($env:AH_QUERY_INSTRUCTION -and $env:AH_QUERY_INSTRUCTION -notin @('0','1')) { throw 'Invalid AH_QUERY_INSTRUCTION' }
+if ($env:AH_HEIC_CACHE_MIB -and $env:AH_HEIC_CACHE_MIB -notmatch '^[1-9][0-9]*$') { throw 'Invalid AH_HEIC_CACHE_MIB' }
+$redisPort = if ($env:AH_REDIS_PORT) { [int]$env:AH_REDIS_PORT } else { 16379 }
+if ($redisPort -lt 1 -or $redisPort -gt 65535) { throw 'Invalid AH_REDIS_PORT' }
 if (!(Get-AssetProcess redis)) {
     $password = Get-Content "$state\redis-password"
-    "bind 127.0.0.1","port 16379","appendonly yes","requirepass $password" | Set-Content "$data\broker\redis.conf" -Encoding ascii
+    "bind 127.0.0.1","port $redisPort","appendonly yes","requirepass $password" | Set-Content "$data\broker\redis.conf" -Encoding ascii
     Start-AssetProcess redis "$data\broker" $redis 'redis.conf'
 }
 $env:QDRANT__SERVICE__HOST = '127.0.0.1'

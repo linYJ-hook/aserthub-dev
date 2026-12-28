@@ -1,0 +1,34 @@
+{
+  "chart": "testsrc2 mirrored/inverted cuts 1920x1080 24fps 4s H.264 CRF12 → proxy 768x432 CRF25",
+  "ticks_8hz": [
+    0,
+    8,
+    24
+  ],
+  "metric": "Mean BGR PSNR (dB) vs original decoded ticks, Lanczos4 upsample to 1080p",
+  "timing": "Median ms, 3 runs after warmup. Render + two preview calls per frame. Includes local original SHA256, excludes common scene detection and inference.",
+  "before": {
+    "psnr_db": 23.19,
+    "ms": 300.6,
+    "bytes": 29560,
+    "unchanged_jpeg": false
+  },
+  "proxy768": {
+    "psnr_db": 26.27,
+    "ms": 82.7,
+    "bytes": 77540,
+    "unchanged_jpeg": true
+  },
+  "original768": {
+    "psnr_db": 26.5,
+    "ms": 250.1,
+    "bytes": 85951,
+    "unchanged_jpeg": true
+  },
+  "original1024": {
+    "psnr_db": 27.29,
+    "ms": 258.3,
+    "bytes": 141974,
+    "unchanged_jpeg": true
+  }
+}

@@ -20,7 +20,7 @@ def admit(raw: bytes):
         with ingest_events.trace(runtime_paths.AI, 0, 'admission', hashlib.sha256(raw).hexdigest()):
             result = merch.review(runtime_paths.AI, raw)
             ingest_events.event('decision', result['decision'])
-        return {'decision': result['decision'], 'reason': result.get('reason')}
+        return result
     except billing.BudgetLimit:
         raise
     except Exception as exc:
@@ -32,7 +32,7 @@ def rank(request: dict):
     try:
         preferences.reload()
         return vectors.rank(runtime_paths.AI, request)
-    except (billing.BudgetLimit, LookupError):
+    except (billing.BudgetLimit, LookupError, PermissionError):
         raise
     except Exception as exc:
         log.warning('Vector query unavailable: %s', type(exc).__name__)

@@ -8,7 +8,8 @@ class External(unittest.TestCase):
         for fmt in ('png','jpeg','webp'):
             raw=subprocess.check_output([runtime.CONVERT,'-size','1024x512','xc:red',fmt+':-'])
             normalized=app.base64.b64decode(app.normalize_reference(raw))
-            self.assertEqual(subprocess.check_output(['identify','-format','%wx%h','jpg:-'],input=normalized),b'768x384')
+            identify=[runtime.CONVERT,'identify'] if runtime.WINDOWS else ['identify']
+            self.assertEqual(subprocess.check_output(identify+['-format','%wx%h','jpg:-'],input=normalized),b'768x384')
         for data in (b'',b'/etc/passwd',b'\xff\xd8\xffcorrupt'):
             with self.assertRaises(app.HTTPException):app.normalize_reference(data)
 

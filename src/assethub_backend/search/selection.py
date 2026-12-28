@@ -103,3 +103,33 @@ def original_link(item):
     url=quote(item['path'].replace('\\','/'),safe='/._-')
     label=re.sub(r'([\\\[\]*_\x60<>|&])',r'\\\1',item['filename'])
     return f"[{label}](<{url}>)"
+
+
+def discovery_keys(product, level):
+    """Unknown IDs or unknown colorways remain separate, without another vector query."""
+    from assethub_backend.search.grouping import registered_keys
+    if level not in ('product', 'style'):
+        return set()
+    keys = registered_keys(product)
+    if level == 'style':
+        return keys
+    colors = tuple(product.get(k) for k in ('color','shade','accent','upper','outsole'))
+    return {key if key[1] == 'variant_id' else (*key, colors)
+            for key in keys if key[1] == 'variant_id' or colors[0]}
+
+
+def distinct_discovery(ranked, level, history):
+    seen = set()
+    for row in history:
+        for frame in row['shots']:
+            for key in ('products','observations','wearables'):
+                for product in frame.get(key) or []:
+                    seen.update(discovery_keys(product, level))
+    for item in ranked:
+        frame = item['frames'][0]
+        matches = frame.get('matched_products') or frame.get('matched_wearables') or frame.get('matched_observations') or []
+        keys = discovery_keys(matches[0], level) if len(matches) == 1 else set()
+        if keys & seen:
+            continue
+        seen.update(keys)
+        yield item

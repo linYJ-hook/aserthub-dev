@@ -38,7 +38,8 @@ def grab(a,second,width=768):
 
 def save(a,frames=()):
     folder(a).mkdir(parents=True,exist_ok=True)
-    by_ms={int(p.stem)*500:p for p in frames if p.stem.isdigit()}
+    from assethub_backend.analysis.scenes import seconds
+    by_ms={round(t*1000):p for p in frames if (t:=seconds(p)) is not None}
     for f in sampled(a):
         path=point(a,f)
         if path.is_file():continue

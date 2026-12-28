@@ -59,7 +59,38 @@ def records(root,a):
             from assethub_backend.analysis.frame_stage import reuse
             frames=reuse(root,a)
             if not frames:
-                frames=keyframes.extract(*args,legacy=False) if any(s.get('sampling')==2 for s in a['shots']) else keyframes.extract(*args)
+                version=max((s.get('sampling') or 1 for s in a['shots']),default=1)
+                pinned=all(s.get('frame_side') for s in a['shots'])
+                if version==4 or (version in (2,3) and pinned):
+                    from assethub_backend.analysis import scenes
+                    rate=scenes.RATE if version==4 else 2
+                    ticks=[s['seconds']*rate for s in sorted(a['shots'],key=lambda s:s['n'])]
+                    if any(t!=int(t) for t in ticks):raise ValueError('invalid scene timestamp')
+                    digest=a['shots'][0].get('frame_source_digest')
+                    original=scenes.local_original(args[0],STORE,ref,digest) if digest else None
+                    def replay(source):
+                        return scenes.render(*args,[int(t) for t in ticks],original=source,
+                                             side=a['shots'][0].get('frame_side',512),rate=rate)
+                    frames=replay(original)
+                    # The first render may have fallen back to the proxy even with a valid original.
+                    if original and any(hashlib.sha256(p.read_bytes()).hexdigest()!=s.get('frame_sha256')
+                                        for p,s in zip(frames,sorted(a['shots'],key=lambda s:s['n']))):
+                        frames=replay(None)
+                elif version==3:
+                    frames=keyframes.extract(*args,legacy=False,motion=True)
+                    if [int(f.stem)/2 for f in frames]!=[s.get('seconds') for s in a['shots']]:
+                        raise ValueError('video sampling mismatch')
+                elif version==2:frames=keyframes.extract(*args,legacy=False)
+                else:frames=keyframes.extract(*args)
+        shots={s['n']:s for s in a['shots']}
+        inputs=[]
+        if any(s.get('frame_sha256') for s in shots.values()):
+            if len(frames)!=len(shots):raise ValueError('missing video frames')
+            for n,path in enumerate(frames,1):
+                img=base64.b64decode(sf.preview(path,generated=True))
+                if hashlib.sha256(img).hexdigest()!=shots[n].get('frame_sha256'):
+                    raise ValueError('video frame digest mismatch')
+                inputs.append(img)
         if frames and a.get('video') and filmstrip.sampled(a):
             try:
                 filmstrip.save(a,frames)
@@ -69,15 +100,15 @@ def records(root,a):
                 log.warning('review ref=%s error=%s',ref,type(exc).__name__)
         if not frames:
             frames=[media(a['preview'],'.jpg')]
-        shots={s['n']:s for s in a['shots']}
         for n,path in enumerate(frames,1):
             shot=shots.get(n,{})
-            img=base64.b64decode(sf.preview(path))
+            img=inputs[n-1] if inputs else base64.b64decode(sf.preview(path))
             visual,_=sf.embed(root,img,'image',ref)
             payload=dict(asset_id=ref,frame=n,seconds=shot.get('seconds'),type=a['type'],model=sf.EMBED,
                          revision=a['revision'],trashed=False,**metadata.get(n,{}))
-            if a.get('video') and path.stem.isdigit():
-                payload['seconds']=int(path.stem)/2
+            if a.get('video'):
+                from assethub_backend.analysis.scenes import seconds
+                if (t:=seconds(path)) is not None:payload['seconds']=t
             result.append(dict(id=ref*1000+n,payload=payload,vector=dict(visual=visual)))
     return result
 
@@ -160,9 +191,23 @@ def sync_payload(db,row,a):
     digest=mc.metadata_digest(frames)
     if digest==row['metadata_hash']:return
     for n in range(1,row['points']+1):
-        data=frames.get(n,dict(tags=a['tags'],orientation=None,garments=[],people=[],**{k:[] for k in mc.FRAME}))
-        qdrant('/payload?wait=true',dict(points=[row['ref']*1000+n],payload=data))
-    with db: db.execute('UPDATE vectors SET metadata_hash=? WHERE ref=?',(digest,row['ref']))
+        data=frames.get(n,dict(tags=a['tags'],orientation=None,garments=[],people=[],products=[],observations=[],has_products=False,has_outfit=False,**{k:[] for k in mc.FRAME}))
+        # Clear obsolete observations on an actual metadata change only. Avoid
+        # invalidating every historical payload just to add an empty list.
+        data=dict(data)
+        data.setdefault('observations',[])
+        pid=row['ref']*1000+n
+        where=dict(must=[{'has_id':[pid]},mc.match_term('revision',row['revision']),
+                         mc.match_term('model',sf.EMBED),mc.match_term('asset_id',row['ref']),mc.match_term('frame',n)])
+        qdrant('/payload?wait=true',dict(filter=where,payload=dict(data,projection_hash=digest)))
+    ids=[row['ref']*1000+n for n in range(1,row['points']+1)]
+    if not ids:return
+    current=qdrant('',dict(ids=ids,with_vector=False,with_payload=['revision','projection_hash']))
+    if {hit['id'] for hit in current if hit['payload'].get('revision')==row['revision']
+        and hit['payload'].get('projection_hash')==digest}!=set(ids):return
+    with db:
+        db.execute("UPDATE vectors SET metadata_hash=? WHERE ref=? AND revision=? AND status='ready' AND metadata_hash=?",
+                   (digest,row['ref'],row['revision'],row['metadata_hash']))
 
 def rank(root,request):
     filters=request['filter']
@@ -180,15 +225,17 @@ def rank(root,request):
         # A cold query without candidates must not incur a cloud charge.
         if not sf.embedding_file(root,value,kind).exists() and not qdrant('/count',dict(filter=filters,exact=True))['count']:
             return dict(points=[],cache_hit=None)
-        vector,usage=sf.embed(root,value,kind)
+        vector,usage=sf.embed(root,value,kind,**({'cache_only':True} if request.get('cache_only') else {}))
     body=dict(query=vector,using='visual',limit=request['limit'],offset=request['offset'],
               with_payload=['asset_id','frame','revision','trashed','model'],filter=filters)
     points=[]
     raw=qdrant('/query',body)['points']
-    for hit in raw:
-        p=hit['payload']
+    for position,hit in enumerate(raw,request['offset']+1):
+        p=hit.get('payload') or {}
+        if type(p.get('asset_id')) is not int or type(p.get('frame')) is not int or not 1<=p['frame']<=8:
+            continue
         if valid(hit,{str(p['asset_id']):p.get('revision')}):
-            points.append(dict(id=p['asset_id'],frame=p['frame'],revision=p['revision'],score=round(hit['score'],6)))
+            points.append(dict(rank=position,id=p['asset_id'],frame=p['frame'],revision=p['revision'],score=round(hit['score'],6)))
     return dict(points=points,cache_hit=usage is None,has_more=len(raw)==request["limit"])
 
 def valid(hit,revisions):

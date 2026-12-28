@@ -1,0 +1,74 @@
+"""Deterministic Chinese phrase binding. Keep unknown text local and literal."""
+from functools import lru_cache
+from assethub_backend.media.media_contract import BRANDS, CLOTH, FRAME, PRODUCT
+from assethub_backend.taxonomy.normalize import OPTIONS, TAX, text
+from assethub_backend.taxonomy.resolve import ITEM_ALIASES
+
+
+def vocabulary():
+    terms = {}
+    keys = ('color','shade','item','category','material','pattern','fit','sleeve','neckline',
+            'waist','length','upper_height','shoe_type','fastening','toe','print_type',
+            'background','display','shoot','angle','shot','action','scene','style','season',
+            'visibility','detail','purpose','human','prop')
+    labels = CLOTH | PRODUCT | FRAME
+    for key in keys:
+        label = labels[key]
+        for value in OPTIONS.get(label,()):
+            terms.setdefault(value.casefold(), {key:value})
+        for word,value in TAX['aliases'].get(label,{}).items():
+            if value in OPTIONS.get(label,()):
+                terms.setdefault(word.casefold(),{key:value})
+    for category in TAX['categories']:terms[category.casefold()]={'category':category}
+    for alias,item in ITEM_ALIASES.items():
+        facts = {'item':item}
+        if alias in OPTIONS['鞋款']:facts['shoe_type']=alias
+        if alias=='牛仔外套':facts['material']='牛仔布'
+        terms[alias.casefold()] = facts
+    for brand in (*BRANDS,*BRANDS.values()):
+        if brand.isdecimal():continue
+        terms[brand.casefold()] = {'label_brand':BRANDS.get(brand,brand)}
+    return terms
+
+
+TERMS = vocabulary()
+LONGEST = max(map(len,TERMS))
+
+
+def parse_word(value):
+    word = text(value).casefold()
+    if len(word)>64:return None
+
+    @lru_cache(None)
+    def parse(start):
+        if start==len(word):return ()
+        if start and word[start]=='的' and start+1<len(word) and word[start+1]!='的':
+            return parse(start+1)
+        for end in range(min(start+LONGEST,len(word)),start,-1):
+            facts=TERMS.get(word[start:end])
+            if facts:
+                rest=parse(end)
+                if rest is not None:return (facts,*rest)
+        return None
+    return parse(0)
+
+
+def bind(q,rows):
+    if not q.query or q.wear:return q,rows
+    row=dict(rows[0]) if rows else {}
+    fields={}
+    literal=[]
+    for token in q.query.split():
+        parts=parse_word(token)
+        if not parts:
+            literal.append(token)
+            continue
+        for facts in parts:
+            for key,value in facts.items():
+                target=fields if key in FRAME else row
+                current=target.get(key) or (getattr(q,key,'') if key in FRAME else '')
+                if current and current!=value:return q,None
+                target[key]=value
+    if row.get('shade') and row.get('color') and row['shade'] not in TAX['colors'].get(row['color'],()):
+        return q,None
+    return q.model_copy(update=dict(fields,query=' '.join(literal))),[row] if row else []

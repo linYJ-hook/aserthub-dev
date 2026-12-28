@@ -14,7 +14,7 @@ import tempfile
 from urllib.parse import urlencode
 
 BASE='/api/v1/assets'
-FILTERS='exclude distinct composition query semantic similar frame type orientation category item color shade fit material neckline sleeve waist length pattern scene shot action style angle season purpose label-brand accent palette shoe-type upper-height fastening toe outsole upper logo-at quantity usage shoot display background prop visibility human watermark lettering quality packaging intent brand packaging-brand product-brand clip-brand live-photo live-pair related same-style product-index scope cut strap depth closure shaping lacing tails waistband detail print-type print-text placement subject occasion'.split()
+FILTERS='exclude distinct composition query semantic similar frame type orientation category item color shade fit material neckline sleeve waist length pattern scene shot action style angle season purpose model-number label-brand accent palette shoe-type upper-height fastening toe outsole upper logo-at quantity usage shoot display background prop visibility human watermark lettering quality packaging intent brand packaging-brand product-brand clip-brand live-photo live-pair related same-style product-index scope cut strap depth closure shaping lacing tails waistband detail print-type print-text placement subject occasion'.split()
 
 
 def cache_dir():
@@ -71,11 +71,24 @@ def parse():
     commands=parser.add_subparsers(dest='command',required=True)
     commands.add_parser('health')
     commands.add_parser('cache').add_argument('operation',choices=['clean'])
-    commands.add_parser('tags').add_argument('operation',choices=['list'])
+    commands.add_parser('tags').add_argument('operation',choices=['list','summary'])
+    for name in ('categories','attributes','observed'):
+        cmd=commands.add_parser(name)
+        for flag in {'categories':['q','parent-gid','version'],'attributes':['category-gid','version'],'observed':['label']}[name]:
+            cmd.add_argument('--'+flag,required=flag=='category-gid')
+        cmd.add_argument('--limit',type=int,default=8)
+        cmd.add_argument('--cursor',type=int,default=0)
     search=commands.add_parser('search',description='--same-style ID [--product-index N] for related designs, exact filters, --semantic TEXT, or --similar ID [--frame N]. See assethub tags list.')
-    search.add_argument('--image',type=Path,help='Local JPEG/PNG/WebP up to 16 MiB. Cache misses send a stripped preview to Bailian.')
+    search.add_argument('--image',type=Path,help='Local JPEG/PNG/WebP up to 16 MiB. Use --allow-external for uncached embedding in auto mode.')
     for k in FILTERS:
         search.add_argument('--'+k,choices=['image','video','other'] if k=='type' else None)
+    search.add_argument('--mode',choices=['auto','exact','registered','legacy'],default='auto')
+    for key in ('min-score','sku','asset-id','category-gid','cursor'):
+        search.add_argument('--'+key)
+    for key in ('strict','allow-external','descendants'):
+        search.add_argument('--'+key,action='store_true',default=None)
+    for key in ('attributes','prefer'):
+        search.add_argument('--'+key,action='append')
     search.add_argument('--wear',action='append',help='Additional garment, repeat e.g. --wear item=衬衫,color=白色')
     search.add_argument('--limit',type=int,default=limit)
     search.add_argument('--offset',type=int,default=0)
@@ -253,7 +266,10 @@ def request(args):
     elif cmd=='health':
         url='/health'
     elif cmd=='tags':
-        url='/api/v1/tags'
+        url='/api/v1/tags'+('/summary' if args.operation=='summary' else '')
+    elif cmd in ('categories','attributes','observed'):
+        url=('/api/v1/tags/' if cmd=='observed' else '/api/v1/taxonomy/')+cmd+'?'+urlencode({
+            k:v for k,v in vars(args).items() if k not in ('command','json') and v is not None})
     elif cmd in ('path','open','reveal'):
         ids=args.ids if cmd=='path' else [args.id]
         if not 1<=len(ids)<=100 or not all(0<i<=2147483647 for i in ids):raise ValueError('Expected 1 to 100 positive IDs')

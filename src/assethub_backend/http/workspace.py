@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,io,zipfile
-from fastapi import Request,HTTPException,UploadFile,Depends
+from fastapi import Query,Request,HTTPException,UploadFile,Depends
 from fastapi.responses import FileResponse,HTMLResponse,Response,RedirectResponse
 from starlette.concurrency import run_in_threadpool
 from assethub_backend.catalog import native
@@ -103,7 +103,7 @@ def decorate(data):
         i=a['id']
         ready=a['state']=='ready'
         for shot in a['shots']:
-            for product in shot.get('products') or []:
+            for product in media_contract.searchable_products(shot.get('products') or []):
                 product['style_family']=search_index.style_family(product)
         a.update(thumb=f'/catalog?image={i}&edge=384',detail=f'/catalog?image={i}&edge=768',
             ext=a['ext'].upper(),edit=True,deletable=a['state'] not in ('queued','processing'),
@@ -121,6 +121,36 @@ def web_items(ids):
 
 
 def register(api,history):
+    from assethub_backend.taxonomy import resolve
+
+    @api.get('/api/v1/tags/summary')
+    def summary():
+        from assethub_backend.taxonomy.normalize import stamp
+        return dict(taxonomy=resolve.summary(),schema=stamp(),filters=media_contract.CLOTH|media_contract.PRODUCT|media_contract.FRAME,
+                    scopes=['any','product','outfit'],modes=['auto','exact','registered'])
+
+    def page(fn,*args):
+        try:return fn(*args)
+        except ValueError as e:raise HTTPException(422,str(e)) from None
+
+    @api.get('/api/v1/taxonomy/categories')
+    def categories(q:str=Query('',max_length=100),parent_gid:str|None=None,limit:int=8,cursor:int=0,version:str|None=None):
+        return page(resolve.lookup,q,parent_gid,limit,cursor,version)
+
+    @api.get('/api/v1/taxonomy/attributes')
+    def attributes(category_gid:str,limit:int=8,cursor:int=0,version:str|None=None):
+        return page(resolve.attributes,category_gid,limit,cursor,version)
+
+    @api.get('/api/v1/tags/observed')
+    def observed(label:str='',limit:int=Query(8,ge=1,le=50),cursor:int=Query(0,ge=0)):
+        sql='''SELECT DISTINCT t.scope,t.label,t.val FROM asset_tag t JOIN asset a ON a.id=t.asset_id
+               WHERE t.scope IN ('observed','product') AND a.deleted IS NULL AND a.state='ready' '''
+        with native.read_db() as c:
+            c.execute(sql+(' AND t.label=%s' if label else '')+' ORDER BY t.scope,t.label,t.val LIMIT %s OFFSET %s',
+                      ([label] if label else [])+[limit+1,cursor])
+            rows=c.fetchall()
+        return dict(items=rows[:limit],truncated=len(rows)>limit,next_cursor=cursor+limit if len(rows)>limit else None)
+
     @api.get('/settings')
     @api.get('/directories')
     def preferences():
@@ -179,7 +209,7 @@ def register(api,history):
         return operations.batch_request(payload)
     @api.get('/library')
     def library():
-        page=(STATIC/'library.html').read_text()
+        page=(STATIC/'library.html').read_text(encoding='utf8')
         return HTMLResponse(page.replace('@@DICT@@',native.dump(media_contract.dictionary()).replace('<',r'\u003c')))
     @api.get('/catalog')
     def browse(offset:int=0,events:int=0,image:int=0,clip:int=0,edge:int=384,frame:int|None=None):

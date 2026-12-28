@@ -17,7 +17,8 @@ ROOT=s.ROOT
 socket='/run/assethub-broker/redis.sock'
 if os.name == 'nt':
     password = (ROOT / 'redis-password').read_text().strip()
-    broker_url = f'redis://:{password}@127.0.0.1:16379/0'
+    port = int(os.getenv('AH_REDIS_PORT','16379'))
+    broker_url = f'redis://:{password}@127.0.0.1:{port}/0'
 else:
     broker_url = 'redis+socket://' + socket + '?virtual_host=0'
 app=Celery('assethub',broker=broker_url)

@@ -2,7 +2,8 @@ param(
     [string]$SkillsRoot,
     [string]$Adapter,
     [switch]$WorkBuddy,
-    [switch]$Upgrade
+    [switch]$Upgrade,
+    [switch]$UpgradeRules
 )
 $ErrorActionPreference='Stop'
 $shared=Join-Path $env:USERPROFILE '.assethub\skills\assethub'
@@ -27,6 +28,17 @@ if ($Adapter) {
 $common=Join-Path $shared 'COMMON.md'
 $modules=Join-Path $shared 'references'
 [IO.Directory]::CreateDirectory($modules) | Out-Null
+if ($UpgradeRules) {
+    # Explicit opt-in only. Retain a backup of each customized rule before replacement.
+    foreach ($file in @('COMMON.md') + @(Get-ChildItem (Join-Path $PSScriptRoot 'references') -Filter '*.md' | ForEach-Object { 'references/'+$_.Name })) {
+        $target=Join-Path $shared $file
+        $source=Join-Path $PSScriptRoot $file
+        if ((Test-Path -LiteralPath $target) -and (Get-FileHash -LiteralPath $target).Hash -ne (Get-FileHash -LiteralPath $source).Hash) {
+            [IO.File]::Copy($target,($target+'.'+[guid]::NewGuid().ToString('N')+'.bak'))
+            [IO.File]::Copy($source,$target,$true)
+        }
+    }
+}
 foreach ($name in 'search','outfit','similar','same-style','delivery','video','diagnostics'){
     $target=Join-Path $modules "$name.md"
     if (!(Test-Path -LiteralPath $target -PathType Leaf)){

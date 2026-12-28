@@ -20,7 +20,7 @@ h1{font-size:26px;margin:8px 0}h2{font-size:17px;margin:0}small,label,.muted{col
 <button id="preview" disabled>扫描预检</button>
 <button class="primary" id="start" disabled>开始入库</button></form>
 <div class="muted">快速增量检查所选目录下的新批次，并接着处理上次的待办。旧批次有新增或替换时，请选中该子目录并使用逐文件核对。扫描预检按逐文件核对查重，独立于入库进度。</div>
-<div class="muted" id="hint">预检只读取文件、计算哈希，不调用模型。完成后可点击开始入库。</div></section>
+<div class="muted" id="hint">预检查重并试生成图片预览、视频首帧和缩略图，不调用模型。完成后可点击开始入库。</div></section>
 <section id="live" hidden>
 <div class="row"><h2>实时队列</h2><span id="scheduler" class="tag"></span><span id="rate" class="muted grow"></span><a href="/settings">调整并发 →</a></div>
 <div class="scroll"><table><thead><tr><th>处理阶段</th><th>等待</th><th>执行中 / 上限</th><th>等候重试</th><th>近 1 分钟完成</th></tr></thead><tbody id="queues"></tbody></table></div>
@@ -107,7 +107,7 @@ async function setup(){
   const selected=new URLSearchParams(location.search).get('storage');
   for(const d of active)$('storage').add(new Option(d.path,d.id,false,String(d.id)===selected));
   if(!active.length)txt('error','请先在素材目录中添加或启用目录。');
-  txt('hint',(cloud?'百炼分析 · 正式入库会发送预览及关键帧并计费。':'本地分析 · 未经单品审核的新图片暂不入库。')+'扫描预检只查重复。正式入库排除尺码表、穿搭和多商品图，允许少量陪衬。');
+  txt('hint',(cloud?'百炼分析 · 正式入库会发送预览及关键帧并计费。':'本地分析 · 未经单品审核的新图片暂不入库。')+'扫描预检在本机查重并试生成图片预览、视频首帧和缩略图，不调用模型。失败原因见任务记录。正式入库时，两件套按一件保存组件属性，同款双色分别标注，边缘小件陪衬只标主商品。尺码表、穿搭、其他两件独立主展及三件以上商品不入库。');
   await refresh();
 }
 $('create').onsubmit=e=>{

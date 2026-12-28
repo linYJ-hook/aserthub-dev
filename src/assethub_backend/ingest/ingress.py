@@ -1,11 +1,12 @@
 """Local web uploads only. No directory discovery or user-controlled paths."""
 from assethub_backend.storage import runtime_paths as runtime
-import json,hashlib,subprocess,os,tempfile,shutil,re
+import errno,json,hashlib,subprocess,os,tempfile,shutil,re
 from pathlib import Path
 from PIL import Image
 from fastapi import HTTPException
 from assethub_backend.catalog import native
 from assethub_backend.media import media_contract as mc
+from assethub_backend.taxonomy import normalize as norm
 from contextlib import contextmanager
 from filelock import FileLock, Timeout
 import logging
@@ -20,9 +21,14 @@ def prepare_video(path,base):
     command=[runtime.FFPROBE,'-v','error','-protocol_whitelist','file','-f','mov','-select_streams','v:0',
         '-show_entries','stream=width,height:format=duration','-of','json',str(path)]
     probe=json.loads(subprocess.check_output(command,stderr=subprocess.DEVNULL,timeout=15))
+    if not probe.get('streams'):
+        raise mc.PreviewError('未找到视频画面轨道')
     duration=float(probe['format']['duration'])
     stream=probe['streams'][0]
-    if not 0<duration<=14400 or not 0<stream['width']*stream['height']<=40000000:raise ValueError()
+    if not 0<duration<=14400:
+        raise mc.PreviewError('视频时长无效或超过 4 小时')
+    if not 0<stream['width']*stream['height']<=40000000:
+        raise mc.PreviewError('视频分辨率无效或超过 4000 万像素')
     subprocess.run([runtime.FFMPEG,'-v','error','-nostdin','-protocol_whitelist','file','-threads','2','-f','mov','-i',str(path),
         '-map','0:v:0','-frames:v','1','-vf','scale=768:768:force_original_aspect_ratio=decrease','-threads','1','-q:v','3',str(base/'preview.jpg')],
         stderr=subprocess.DEVNULL,check=True,timeout=25)
@@ -68,7 +74,11 @@ def check_existing(doc):
         if '尺码表' in purpose:check_admission(dict(reason='size_chart'))
         if (set(purpose)&{'穿搭展示','上脚展示'} or set(fields.get('展示方式',[]))&{'上身','上脚'}
             or '试穿' in fields.get('拍摄类型',[])):check_admission(dict(reason='outfit'))
-        if len(products)>1 or any(p.get('quantity') in ('多件','多双') for p in products):
+        variants=False
+        if fields.get('商品构成')==['同款双色']:
+            from assethub_backend.analysis.merch import color_variants
+            variants=color_variants(products)
+        if (len(products)>1 and not variants) or any(p.get('quantity') in ('多件','多双') for p in products):
             check_admission(dict(reason='multiple_products'))
 
 
@@ -127,6 +137,63 @@ def existing(c,kind,key):
     return c.fetchone()
 
 
+def prepare_payload(file,base,ext,shared):
+    video=ext in VIDEO
+    path=base/('original.'+ext)
+    sha=hashlib.sha256()
+    with path.open('xb') as out:
+        while block:=file.read(1024*1024):
+            if out.tell()+len(block)>(LIMIT if video else 64*1024**2):raise HTTPException(413,'文件过大')
+            out.write(block)
+            sha.update(block)
+    digest=sha.hexdigest()
+    if shared:
+        shared['digest']=digest
+        if 'mtime_ns' in shared:
+            info=os.fstat(file.fileno())
+            if path.stat().st_size!=shared['size'] or info.st_mtime_ns!=shared['mtime_ns']:
+                raise HTTPException(409,'Source changed')
+    try:
+        visual=None;duration=None;raw=None
+        if video:duration=prepare_video(path,base)
+        else:
+            raw=mc.canonical(path.read_bytes(),upload=True)
+            visual=hashlib.sha256(raw).hexdigest()
+            (base/'preview.jpg').write_bytes(raw)
+        with Image.open(base/'preview.jpg') as img:
+            img.thumbnail((384,384))
+            img.convert('RGB').save(base/'thumb.jpg',quality=82)
+    except mc.PreviewError as exc:
+        reason=str(exc)
+    except subprocess.TimeoutExpired as exc:
+        reason=f'视频处理超时（{exc.timeout} 秒）'
+    except subprocess.CalledProcessError as exc:
+        reason='无法读取视频信息' if exc.cmd[0]==runtime.FFPROBE else '视频首帧解码失败'
+    except FileNotFoundError as exc:
+        if exc.filename in (runtime.FFMPEG,runtime.FFPROBE,runtime.CONVERT):
+            reason='找不到 '+Path(exc.filename).name
+        else:
+            reason='未生成预览文件，请检查视频首帧' if video else '找不到临时图片文件'
+    except PermissionError:
+        reason='没有读写临时预览文件的权限'
+    except Image.UnidentifiedImageError:
+        reason='无法读取生成的 JPEG 预览'
+    except OSError as exc:
+        reason='本机磁盘空间不足' if exc.errno==errno.ENOSPC else '预览文件读写失败'
+    except (TypeError,IndexError,ValueError,KeyError):
+        reason='无法解析视频时长或分辨率' if video else '无法识别图片格式，请检查文件头'
+    else:
+        return path,digest,visual,duration,raw
+    raise HTTPException(422,'无法生成素材预览：'+reason)
+
+
+def preflight(file,ext,size,mtime_ns):
+    # Reuse the local staging pipeline without admission, publication or catalog writes.
+    with tempfile.TemporaryDirectory(dir=native.MEDIA) as tmp:
+        _,digest,_,_,_=prepare_payload(file,Path(tmp),ext,dict(size=size,mtime_ns=mtime_ns))
+        return digest
+
+
 def upload(file,admit,shared=None):
     name=Path(file.filename.replace(chr(92),'/')).name
     ext=Path(name).suffix.lstrip('.').lower()
@@ -138,32 +205,7 @@ def upload(file,admit,shared=None):
     with tempfile.TemporaryDirectory(dir=native.MEDIA) as tmp:
         base=Path(tmp)/"payload"
         base.mkdir()
-        path=base/('original.'+ext)
-        sha=hashlib.sha256()
-        with path.open('xb') as out:
-            while block:=file.file.read(1024*1024):
-                if out.tell()+len(block)>(LIMIT if video else 64*1024**2):raise HTTPException(413,'文件过大')
-                out.write(block)
-                sha.update(block)
-        digest=sha.hexdigest()
-        if shared:
-            shared['digest']=digest
-            if 'mtime_ns' in shared:
-                info=os.fstat(file.file.fileno())
-                if path.stat().st_size!=shared['size'] or info.st_mtime_ns!=shared['mtime_ns']:
-                    raise HTTPException(409,'Source changed')
-        try:
-            visual=None;duration=None
-            if video:duration=prepare_video(path,base)
-            else:
-                raw=mc.canonical(path.read_bytes(),upload=True)
-                visual=hashlib.sha256(raw).hexdigest()
-                (base/'preview.jpg').write_bytes(raw)
-            with Image.open(base/'preview.jpg') as img:
-                img.thumbnail((384,384))
-                img.convert('RGB').save(base/'thumb.jpg',quality=82)
-        except (TypeError,IndexError,ValueError,KeyError,OSError,subprocess.SubprocessError):
-            raise HTTPException(422,'无法生成素材预览')
+        path,digest,visual,duration,raw=prepare_payload(file.file,base,ext,shared)
         if shared and shared.get('expected') and shared['expected']!=(visual or digest):
             raise HTTPException(409,'Source changed')
         key=visual or digest
@@ -172,9 +214,12 @@ def upload(file,admit,shared=None):
             with native.db() as c:
                 match=existing(c,kind,key)
             if not match:
+                snapshot=norm.stamp()
                 if not video:
                     result=admit(raw)
                     check_admission(result)
+                    norm.check_version(result)
+                    norm.check_version(snapshot)
                 if video and shared:
                     tmp=base/'proxy.mp4'
                     subprocess.run([runtime.FFMPEG,'-v','error','-nostdin','-threads','2','-protocol_whitelist','file','-f','mov','-i',str(path),
@@ -210,7 +255,9 @@ def upload(file,admit,shared=None):
                 c.execute("""INSERT INTO asset(kind,ext,revision,digest,visual,doc,duration,state)
                           VALUES(%s,%s,%s,%s,%s,%s,%s,'queued')""",(kind,ext,digest,digest,visual,native.dump(doc),duration))
                 ref=c.lastrowid
-                job=dict(ref=ref,stored=digest,revision=digest,fields=[1,8])
+                job=dict(ref=ref,stored=digest,revision=digest,fields=[1,8],**snapshot)
+                if not video and result.get('dictionary_version'):
+                    job['admission']=result
                 if shared:
                     from assethub_backend.index.writeback import live_key
                     attach(c,ref,digest,shared,digest,size,doc)

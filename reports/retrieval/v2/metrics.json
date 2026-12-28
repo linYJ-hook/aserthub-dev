@@ -1,0 +1,8506 @@
+{
+ "baseline": {
+  "summary": {
+   "model_calls": 0,
+   "strict_recall50": 0.6458333333333334,
+   "precision10": 1.0,
+   "missing_to_reference": 0,
+   "serial_means": {
+    "catalog": 2.595,
+    "vector": 0,
+    "catalog_calls": 1,
+    "vector_calls": 0
+   },
+   "1": {
+    "p50": 2.82,
+    "p95": 3.875,
+    "qps": 320.2
+   },
+   "4": {
+    "p50": 5.49,
+    "p95": 32.381,
+    "qps": 493.5
+   },
+   "8": {
+    "p50": 9.63,
+    "p95": 44.822,
+    "qps": 497.9
+   }
+  },
+  "cases": [
+   {
+    "query": [
+     "衬衫",
+     "黑色"
+    ],
+    "gold": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "exact": [
+     2,
+     1
+    ],
+    "reference": [],
+    "ms": 3.703,
+    "sources": {
+     "2": [
+      "mysql"
+     ],
+     "1": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.254,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "衬衫",
+     "白色"
+    ],
+    "gold": [
+     11,
+     12,
+     13,
+     15
+    ],
+    "exact": [
+     12,
+     11
+    ],
+    "reference": [],
+    "ms": 4.905,
+    "sources": {
+     "12": [
+      "mysql"
+     ],
+     "11": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.293,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "衬衫",
+     "蓝色"
+    ],
+    "gold": [
+     21,
+     22,
+     23,
+     25
+    ],
+    "exact": [
+     22,
+     21
+    ],
+    "reference": [],
+    "ms": 3.299,
+    "sources": {
+     "22": [
+      "mysql"
+     ],
+     "21": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.947,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "衬衫",
+     "红色"
+    ],
+    "gold": [
+     31,
+     32,
+     33,
+     35
+    ],
+    "exact": [
+     32,
+     31
+    ],
+    "reference": [],
+    "ms": 3.062,
+    "sources": {
+     "32": [
+      "mysql"
+     ],
+     "31": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.707,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "衬衫",
+     "黄色"
+    ],
+    "gold": [
+     41,
+     42,
+     43,
+     45
+    ],
+    "exact": [
+     42,
+     41
+    ],
+    "reference": [],
+    "ms": 3.751,
+    "sources": {
+     "42": [
+      "mysql"
+     ],
+     "41": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.357,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "黑色"
+    ],
+    "gold": [
+     51,
+     52,
+     53,
+     55
+    ],
+    "exact": [
+     52,
+     51
+    ],
+    "reference": [],
+    "ms": 2.589,
+    "sources": {
+     "52": [
+      "mysql"
+     ],
+     "51": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.227,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "白色"
+    ],
+    "gold": [
+     61,
+     62,
+     63,
+     65
+    ],
+    "exact": [
+     62,
+     61
+    ],
+    "reference": [],
+    "ms": 2.747,
+    "sources": {
+     "62": [
+      "mysql"
+     ],
+     "61": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.389,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "蓝色"
+    ],
+    "gold": [
+     71,
+     72,
+     73,
+     75
+    ],
+    "exact": [
+     72,
+     71
+    ],
+    "reference": [],
+    "ms": 4.718,
+    "sources": {
+     "72": [
+      "mysql"
+     ],
+     "71": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.306,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "红色"
+    ],
+    "gold": [
+     81,
+     82,
+     83,
+     85
+    ],
+    "exact": [
+     82,
+     81
+    ],
+    "reference": [],
+    "ms": 4.006,
+    "sources": {
+     "82": [
+      "mysql"
+     ],
+     "81": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.607,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "黄色"
+    ],
+    "gold": [
+     91,
+     92,
+     93,
+     95
+    ],
+    "exact": [
+     92,
+     91
+    ],
+    "reference": [],
+    "ms": 5.684,
+    "sources": {
+     "92": [
+      "mysql"
+     ],
+     "91": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.983,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "黑色"
+    ],
+    "gold": [
+     101,
+     102,
+     103,
+     105
+    ],
+    "exact": [
+     105,
+     102,
+     101
+    ],
+    "reference": [],
+    "ms": 3.673,
+    "sources": {
+     "105": [
+      "mysql"
+     ],
+     "102": [
+      "mysql"
+     ],
+     "101": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.284,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "白色"
+    ],
+    "gold": [
+     111,
+     112,
+     113,
+     115
+    ],
+    "exact": [
+     115,
+     112,
+     111
+    ],
+    "reference": [],
+    "ms": 3.487,
+    "sources": {
+     "115": [
+      "mysql"
+     ],
+     "112": [
+      "mysql"
+     ],
+     "111": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.06,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "蓝色"
+    ],
+    "gold": [
+     121,
+     122,
+     123,
+     125
+    ],
+    "exact": [
+     125,
+     122,
+     121
+    ],
+    "reference": [],
+    "ms": 5.274,
+    "sources": {
+     "125": [
+      "mysql"
+     ],
+     "122": [
+      "mysql"
+     ],
+     "121": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.648,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "红色"
+    ],
+    "gold": [
+     131,
+     132,
+     133,
+     135
+    ],
+    "exact": [
+     135,
+     132,
+     131
+    ],
+    "reference": [],
+    "ms": 3.286,
+    "sources": {
+     "135": [
+      "mysql"
+     ],
+     "132": [
+      "mysql"
+     ],
+     "131": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.911,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "黄色"
+    ],
+    "gold": [
+     141,
+     142,
+     143,
+     145
+    ],
+    "exact": [
+     145,
+     142,
+     141
+    ],
+    "reference": [],
+    "ms": 4.094,
+    "sources": {
+     "145": [
+      "mysql"
+     ],
+     "142": [
+      "mysql"
+     ],
+     "141": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.675,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "黑色"
+    ],
+    "gold": [
+     151,
+     152,
+     153,
+     155
+    ],
+    "exact": [
+     155,
+     152,
+     151
+    ],
+    "reference": [],
+    "ms": 3.624,
+    "sources": {
+     "155": [
+      "mysql"
+     ],
+     "152": [
+      "mysql"
+     ],
+     "151": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.17,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "白色"
+    ],
+    "gold": [
+     161,
+     162,
+     163,
+     165
+    ],
+    "exact": [
+     165,
+     162,
+     161
+    ],
+    "reference": [],
+    "ms": 5.379,
+    "sources": {
+     "165": [
+      "mysql"
+     ],
+     "162": [
+      "mysql"
+     ],
+     "161": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.935,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "蓝色"
+    ],
+    "gold": [
+     171,
+     172,
+     173,
+     175
+    ],
+    "exact": [
+     175,
+     172,
+     171
+    ],
+    "reference": [],
+    "ms": 5.105,
+    "sources": {
+     "175": [
+      "mysql"
+     ],
+     "172": [
+      "mysql"
+     ],
+     "171": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.6,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "红色"
+    ],
+    "gold": [
+     181,
+     182,
+     183,
+     185
+    ],
+    "exact": [
+     185,
+     182,
+     181
+    ],
+    "reference": [],
+    "ms": 5.098,
+    "sources": {
+     "185": [
+      "mysql"
+     ],
+     "182": [
+      "mysql"
+     ],
+     "181": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.643,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "黄色"
+    ],
+    "gold": [
+     191,
+     192,
+     193,
+     195
+    ],
+    "exact": [
+     195,
+     192,
+     191
+    ],
+    "reference": [],
+    "ms": 2.925,
+    "sources": {
+     "195": [
+      "mysql"
+     ],
+     "192": [
+      "mysql"
+     ],
+     "191": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.509,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "黑色"
+    ],
+    "gold": [
+     201,
+     202,
+     203,
+     205
+    ],
+    "exact": [
+     202,
+     201
+    ],
+    "reference": [],
+    "ms": 2.891,
+    "sources": {
+     "202": [
+      "mysql"
+     ],
+     "201": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.5,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "白色"
+    ],
+    "gold": [
+     211,
+     212,
+     213,
+     215
+    ],
+    "exact": [
+     212,
+     211
+    ],
+    "reference": [],
+    "ms": 4.717,
+    "sources": {
+     "212": [
+      "mysql"
+     ],
+     "211": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.324,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "蓝色"
+    ],
+    "gold": [
+     221,
+     222,
+     223,
+     225
+    ],
+    "exact": [
+     222,
+     221
+    ],
+    "reference": [],
+    "ms": 2.861,
+    "sources": {
+     "222": [
+      "mysql"
+     ],
+     "221": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.455,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "红色"
+    ],
+    "gold": [
+     231,
+     232,
+     233,
+     235
+    ],
+    "exact": [
+     232,
+     231
+    ],
+    "reference": [],
+    "ms": 3.438,
+    "sources": {
+     "232": [
+      "mysql"
+     ],
+     "231": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.057,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "黄色"
+    ],
+    "gold": [
+     241,
+     242,
+     243,
+     245
+    ],
+    "exact": [
+     242,
+     241
+    ],
+    "reference": [],
+    "ms": 4.178,
+    "sources": {
+     "242": [
+      "mysql"
+     ],
+     "241": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.783,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "黑色"
+    ],
+    "gold": [
+     251,
+     252,
+     253,
+     255
+    ],
+    "exact": [
+     255,
+     252,
+     251
+    ],
+    "reference": [],
+    "ms": 2.957,
+    "sources": {
+     "255": [
+      "mysql"
+     ],
+     "252": [
+      "mysql"
+     ],
+     "251": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.554,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "白色"
+    ],
+    "gold": [
+     261,
+     262,
+     263,
+     265
+    ],
+    "exact": [
+     265,
+     262,
+     261
+    ],
+    "reference": [],
+    "ms": 5.398,
+    "sources": {
+     "265": [
+      "mysql"
+     ],
+     "262": [
+      "mysql"
+     ],
+     "261": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.976,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "蓝色"
+    ],
+    "gold": [
+     271,
+     272,
+     273,
+     275
+    ],
+    "exact": [
+     275,
+     272,
+     271
+    ],
+    "reference": [],
+    "ms": 2.986,
+    "sources": {
+     "275": [
+      "mysql"
+     ],
+     "272": [
+      "mysql"
+     ],
+     "271": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.561,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "红色"
+    ],
+    "gold": [
+     281,
+     282,
+     283,
+     285
+    ],
+    "exact": [
+     285,
+     282,
+     281
+    ],
+    "reference": [],
+    "ms": 3.372,
+    "sources": {
+     "285": [
+      "mysql"
+     ],
+     "282": [
+      "mysql"
+     ],
+     "281": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.979,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "黄色"
+    ],
+    "gold": [
+     291,
+     292,
+     293,
+     295
+    ],
+    "exact": [
+     295,
+     292,
+     291
+    ],
+    "reference": [],
+    "ms": 4.153,
+    "sources": {
+     "295": [
+      "mysql"
+     ],
+     "292": [
+      "mysql"
+     ],
+     "291": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.679,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "黑色"
+    ],
+    "gold": [
+     301,
+     302,
+     303,
+     305
+    ],
+    "exact": [
+     302,
+     301
+    ],
+    "reference": [],
+    "ms": 2.836,
+    "sources": {
+     "302": [
+      "mysql"
+     ],
+     "301": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.445,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "白色"
+    ],
+    "gold": [
+     311,
+     312,
+     313,
+     315
+    ],
+    "exact": [
+     312,
+     311
+    ],
+    "reference": [],
+    "ms": 3.362,
+    "sources": {
+     "312": [
+      "mysql"
+     ],
+     "311": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.948,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "蓝色"
+    ],
+    "gold": [
+     321,
+     322,
+     323,
+     325
+    ],
+    "exact": [
+     322,
+     321
+    ],
+    "reference": [],
+    "ms": 4.658,
+    "sources": {
+     "322": [
+      "mysql"
+     ],
+     "321": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.155,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "红色"
+    ],
+    "gold": [
+     331,
+     332,
+     333,
+     335
+    ],
+    "exact": [
+     332,
+     331
+    ],
+    "reference": [],
+    "ms": 2.636,
+    "sources": {
+     "332": [
+      "mysql"
+     ],
+     "331": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.264,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "黄色"
+    ],
+    "gold": [
+     341,
+     342,
+     343,
+     345
+    ],
+    "exact": [
+     342,
+     341
+    ],
+    "reference": [],
+    "ms": 4.661,
+    "sources": {
+     "342": [
+      "mysql"
+     ],
+     "341": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.231,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "黑色"
+    ],
+    "gold": [
+     351,
+     352,
+     353,
+     355
+    ],
+    "exact": [
+     355,
+     352,
+     351
+    ],
+    "reference": [],
+    "ms": 3.446,
+    "sources": {
+     "355": [
+      "mysql"
+     ],
+     "352": [
+      "mysql"
+     ],
+     "351": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.978,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "白色"
+    ],
+    "gold": [
+     361,
+     362,
+     363,
+     365
+    ],
+    "exact": [
+     365,
+     362,
+     361
+    ],
+    "reference": [],
+    "ms": 3.323,
+    "sources": {
+     "365": [
+      "mysql"
+     ],
+     "362": [
+      "mysql"
+     ],
+     "361": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.915,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "蓝色"
+    ],
+    "gold": [
+     371,
+     372,
+     373,
+     375
+    ],
+    "exact": [
+     375,
+     372,
+     371
+    ],
+    "reference": [],
+    "ms": 5.128,
+    "sources": {
+     "375": [
+      "mysql"
+     ],
+     "372": [
+      "mysql"
+     ],
+     "371": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.619,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "红色"
+    ],
+    "gold": [
+     381,
+     382,
+     383,
+     385
+    ],
+    "exact": [
+     385,
+     382,
+     381
+    ],
+    "reference": [],
+    "ms": 3.089,
+    "sources": {
+     "385": [
+      "mysql"
+     ],
+     "382": [
+      "mysql"
+     ],
+     "381": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.424,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "黄色"
+    ],
+    "gold": [
+     391,
+     392,
+     393,
+     395
+    ],
+    "exact": [
+     395,
+     392,
+     391
+    ],
+    "reference": [],
+    "ms": 3.365,
+    "sources": {
+     "395": [
+      "mysql"
+     ],
+     "392": [
+      "mysql"
+     ],
+     "391": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.875,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "黑色"
+    ],
+    "gold": [
+     401,
+     402,
+     403,
+     405
+    ],
+    "exact": [
+     402,
+     401
+    ],
+    "reference": [],
+    "ms": 3.965,
+    "sources": {
+     "402": [
+      "mysql"
+     ],
+     "401": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.358,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "白色"
+    ],
+    "gold": [
+     411,
+     412,
+     413,
+     415
+    ],
+    "exact": [
+     412,
+     411
+    ],
+    "reference": [],
+    "ms": 2.613,
+    "sources": {
+     "412": [
+      "mysql"
+     ],
+     "411": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.264,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "蓝色"
+    ],
+    "gold": [
+     421,
+     422,
+     423,
+     425
+    ],
+    "exact": [
+     422,
+     421
+    ],
+    "reference": [],
+    "ms": 2.587,
+    "sources": {
+     "422": [
+      "mysql"
+     ],
+     "421": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.251,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "红色"
+    ],
+    "gold": [
+     431,
+     432,
+     433,
+     435
+    ],
+    "exact": [
+     432,
+     431
+    ],
+    "reference": [],
+    "ms": 3.652,
+    "sources": {
+     "432": [
+      "mysql"
+     ],
+     "431": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.196,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "黄色"
+    ],
+    "gold": [
+     441,
+     442,
+     443,
+     445
+    ],
+    "exact": [
+     442,
+     441
+    ],
+    "reference": [],
+    "ms": 2.432,
+    "sources": {
+     "442": [
+      "mysql"
+     ],
+     "441": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.033,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "黑色"
+    ],
+    "gold": [
+     451,
+     452,
+     453,
+     455
+    ],
+    "exact": [
+     455,
+     452,
+     451
+    ],
+    "reference": [],
+    "ms": 2.461,
+    "sources": {
+     "455": [
+      "mysql"
+     ],
+     "452": [
+      "mysql"
+     ],
+     "451": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.13,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "白色"
+    ],
+    "gold": [
+     461,
+     462,
+     463,
+     465
+    ],
+    "exact": [
+     465,
+     462,
+     461
+    ],
+    "reference": [],
+    "ms": 3.286,
+    "sources": {
+     "465": [
+      "mysql"
+     ],
+     "462": [
+      "mysql"
+     ],
+     "461": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.812,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "蓝色"
+    ],
+    "gold": [
+     471,
+     472,
+     473,
+     475
+    ],
+    "exact": [
+     475,
+     472,
+     471
+    ],
+    "reference": [],
+    "ms": 3.505,
+    "sources": {
+     "475": [
+      "mysql"
+     ],
+     "472": [
+      "mysql"
+     ],
+     "471": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.046,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "红色"
+    ],
+    "gold": [
+     481,
+     482,
+     483,
+     485
+    ],
+    "exact": [
+     485,
+     482,
+     481
+    ],
+    "reference": [],
+    "ms": 3.632,
+    "sources": {
+     "485": [
+      "mysql"
+     ],
+     "482": [
+      "mysql"
+     ],
+     "481": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.099,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "黄色"
+    ],
+    "gold": [
+     491,
+     492,
+     493,
+     495
+    ],
+    "exact": [
+     495,
+     492,
+     491
+    ],
+    "reference": [],
+    "ms": 3.951,
+    "sources": {
+     "495": [
+      "mysql"
+     ],
+     "492": [
+      "mysql"
+     ],
+     "491": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.403,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "黑色"
+    ],
+    "gold": [
+     501,
+     502,
+     503,
+     505
+    ],
+    "exact": [
+     505,
+     502,
+     501
+    ],
+    "reference": [],
+    "ms": 3.475,
+    "sources": {
+     "505": [
+      "mysql"
+     ],
+     "502": [
+      "mysql"
+     ],
+     "501": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.047,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "白色"
+    ],
+    "gold": [
+     511,
+     512,
+     513,
+     515
+    ],
+    "exact": [
+     515,
+     512,
+     511
+    ],
+    "reference": [],
+    "ms": 3.688,
+    "sources": {
+     "515": [
+      "mysql"
+     ],
+     "512": [
+      "mysql"
+     ],
+     "511": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.225,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "蓝色"
+    ],
+    "gold": [
+     521,
+     522,
+     523,
+     525
+    ],
+    "exact": [
+     525,
+     522,
+     521
+    ],
+    "reference": [],
+    "ms": 4.224,
+    "sources": {
+     "525": [
+      "mysql"
+     ],
+     "522": [
+      "mysql"
+     ],
+     "521": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.555,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "红色"
+    ],
+    "gold": [
+     531,
+     532,
+     533,
+     535
+    ],
+    "exact": [
+     535,
+     532,
+     531
+    ],
+    "reference": [],
+    "ms": 3.395,
+    "sources": {
+     "535": [
+      "mysql"
+     ],
+     "532": [
+      "mysql"
+     ],
+     "531": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.869,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "黄色"
+    ],
+    "gold": [
+     541,
+     542,
+     543,
+     545
+    ],
+    "exact": [
+     545,
+     542,
+     541
+    ],
+    "reference": [],
+    "ms": 4.053,
+    "sources": {
+     "545": [
+      "mysql"
+     ],
+     "542": [
+      "mysql"
+     ],
+     "541": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.606,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "黑色"
+    ],
+    "gold": [
+     551,
+     552,
+     553,
+     555
+    ],
+    "exact": [
+     555,
+     552,
+     551
+    ],
+    "reference": [],
+    "ms": 2.855,
+    "sources": {
+     "555": [
+      "mysql"
+     ],
+     "552": [
+      "mysql"
+     ],
+     "551": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.419,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "白色"
+    ],
+    "gold": [
+     561,
+     562,
+     563,
+     565
+    ],
+    "exact": [
+     565,
+     562,
+     561
+    ],
+    "reference": [],
+    "ms": 3.078,
+    "sources": {
+     "565": [
+      "mysql"
+     ],
+     "562": [
+      "mysql"
+     ],
+     "561": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.61,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "蓝色"
+    ],
+    "gold": [
+     571,
+     572,
+     573,
+     575
+    ],
+    "exact": [
+     575,
+     572,
+     571
+    ],
+    "reference": [],
+    "ms": 3.978,
+    "sources": {
+     "575": [
+      "mysql"
+     ],
+     "572": [
+      "mysql"
+     ],
+     "571": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.556,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "红色"
+    ],
+    "gold": [
+     581,
+     582,
+     583,
+     585
+    ],
+    "exact": [
+     585,
+     582,
+     581
+    ],
+    "reference": [],
+    "ms": 2.888,
+    "sources": {
+     "585": [
+      "mysql"
+     ],
+     "582": [
+      "mysql"
+     ],
+     "581": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.508,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "黄色"
+    ],
+    "gold": [
+     591,
+     592,
+     593,
+     595
+    ],
+    "exact": [
+     595,
+     592,
+     591
+    ],
+    "reference": [],
+    "ms": 2.788,
+    "sources": {
+     "595": [
+      "mysql"
+     ],
+     "592": [
+      "mysql"
+     ],
+     "591": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.379,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   }
+  ]
+ },
+ "labels": {
+  "summary": {
+   "model_calls": 0,
+   "strict_recall50": 0.75,
+   "precision10": 1.0,
+   "missing_to_reference": 0,
+   "serial_means": {
+    "catalog": 3.479,
+    "vector": 0,
+    "catalog_calls": 1,
+    "vector_calls": 0
+   },
+   "1": {
+    "p50": 4.02,
+    "p95": 5.629,
+    "qps": 244.3
+   },
+   "4": {
+    "p50": 5.33,
+    "p95": 36.13,
+    "qps": 488.2
+   },
+   "8": {
+    "p50": 9.19,
+    "p95": 55.278,
+    "qps": 535.1
+   }
+  },
+  "cases": [
+   {
+    "query": [
+     "衬衫",
+     "黑色"
+    ],
+    "gold": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "exact": [
+     5,
+     2,
+     1
+    ],
+    "reference": [],
+    "ms": 4.444,
+    "sources": {
+     "5": [
+      "mysql"
+     ],
+     "2": [
+      "mysql"
+     ],
+     "1": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.022,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "衬衫",
+     "白色"
+    ],
+    "gold": [
+     11,
+     12,
+     13,
+     15
+    ],
+    "exact": [
+     15,
+     12,
+     11
+    ],
+    "reference": [],
+    "ms": 3.02,
+    "sources": {
+     "15": [
+      "mysql"
+     ],
+     "12": [
+      "mysql"
+     ],
+     "11": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.659,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "衬衫",
+     "蓝色"
+    ],
+    "gold": [
+     21,
+     22,
+     23,
+     25
+    ],
+    "exact": [
+     25,
+     22,
+     21
+    ],
+    "reference": [],
+    "ms": 3.264,
+    "sources": {
+     "25": [
+      "mysql"
+     ],
+     "22": [
+      "mysql"
+     ],
+     "21": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.9,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "衬衫",
+     "红色"
+    ],
+    "gold": [
+     31,
+     32,
+     33,
+     35
+    ],
+    "exact": [
+     35,
+     32,
+     31
+    ],
+    "reference": [],
+    "ms": 3.965,
+    "sources": {
+     "35": [
+      "mysql"
+     ],
+     "32": [
+      "mysql"
+     ],
+     "31": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.241,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "衬衫",
+     "黄色"
+    ],
+    "gold": [
+     41,
+     42,
+     43,
+     45
+    ],
+    "exact": [
+     45,
+     42,
+     41
+    ],
+    "reference": [],
+    "ms": 2.917,
+    "sources": {
+     "45": [
+      "mysql"
+     ],
+     "42": [
+      "mysql"
+     ],
+     "41": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.539,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "黑色"
+    ],
+    "gold": [
+     51,
+     52,
+     53,
+     55
+    ],
+    "exact": [
+     55,
+     52,
+     51
+    ],
+    "reference": [],
+    "ms": 3.029,
+    "sources": {
+     "55": [
+      "mysql"
+     ],
+     "52": [
+      "mysql"
+     ],
+     "51": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.692,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "白色"
+    ],
+    "gold": [
+     61,
+     62,
+     63,
+     65
+    ],
+    "exact": [
+     65,
+     62,
+     61
+    ],
+    "reference": [],
+    "ms": 4.356,
+    "sources": {
+     "65": [
+      "mysql"
+     ],
+     "62": [
+      "mysql"
+     ],
+     "61": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.608,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "蓝色"
+    ],
+    "gold": [
+     71,
+     72,
+     73,
+     75
+    ],
+    "exact": [
+     75,
+     72,
+     71
+    ],
+    "reference": [],
+    "ms": 3.309,
+    "sources": {
+     "75": [
+      "mysql"
+     ],
+     "72": [
+      "mysql"
+     ],
+     "71": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.639,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "红色"
+    ],
+    "gold": [
+     81,
+     82,
+     83,
+     85
+    ],
+    "exact": [
+     85,
+     82,
+     81
+    ],
+    "reference": [],
+    "ms": 3.628,
+    "sources": {
+     "85": [
+      "mysql"
+     ],
+     "82": [
+      "mysql"
+     ],
+     "81": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.243,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "黄色"
+    ],
+    "gold": [
+     91,
+     92,
+     93,
+     95
+    ],
+    "exact": [
+     95,
+     92,
+     91
+    ],
+    "reference": [],
+    "ms": 3.695,
+    "sources": {
+     "95": [
+      "mysql"
+     ],
+     "92": [
+      "mysql"
+     ],
+     "91": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.196,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "黑色"
+    ],
+    "gold": [
+     101,
+     102,
+     103,
+     105
+    ],
+    "exact": [
+     105,
+     102,
+     101
+    ],
+    "reference": [],
+    "ms": 2.738,
+    "sources": {
+     "105": [
+      "mysql"
+     ],
+     "102": [
+      "mysql"
+     ],
+     "101": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.407,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "白色"
+    ],
+    "gold": [
+     111,
+     112,
+     113,
+     115
+    ],
+    "exact": [
+     115,
+     112,
+     111
+    ],
+    "reference": [],
+    "ms": 4.922,
+    "sources": {
+     "115": [
+      "mysql"
+     ],
+     "112": [
+      "mysql"
+     ],
+     "111": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.601,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "蓝色"
+    ],
+    "gold": [
+     121,
+     122,
+     123,
+     125
+    ],
+    "exact": [
+     125,
+     122,
+     121
+    ],
+    "reference": [],
+    "ms": 3.185,
+    "sources": {
+     "125": [
+      "mysql"
+     ],
+     "122": [
+      "mysql"
+     ],
+     "121": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.827,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "红色"
+    ],
+    "gold": [
+     131,
+     132,
+     133,
+     135
+    ],
+    "exact": [
+     135,
+     132,
+     131
+    ],
+    "reference": [],
+    "ms": 2.899,
+    "sources": {
+     "135": [
+      "mysql"
+     ],
+     "132": [
+      "mysql"
+     ],
+     "131": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.562,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "黄色"
+    ],
+    "gold": [
+     141,
+     142,
+     143,
+     145
+    ],
+    "exact": [
+     145,
+     142,
+     141
+    ],
+    "reference": [],
+    "ms": 3.936,
+    "sources": {
+     "145": [
+      "mysql"
+     ],
+     "142": [
+      "mysql"
+     ],
+     "141": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.531,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "黑色"
+    ],
+    "gold": [
+     151,
+     152,
+     153,
+     155
+    ],
+    "exact": [
+     155,
+     152,
+     151
+    ],
+    "reference": [],
+    "ms": 2.88,
+    "sources": {
+     "155": [
+      "mysql"
+     ],
+     "152": [
+      "mysql"
+     ],
+     "151": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.53,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "白色"
+    ],
+    "gold": [
+     161,
+     162,
+     163,
+     165
+    ],
+    "exact": [
+     165,
+     162,
+     161
+    ],
+    "reference": [],
+    "ms": 2.924,
+    "sources": {
+     "165": [
+      "mysql"
+     ],
+     "162": [
+      "mysql"
+     ],
+     "161": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.594,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "蓝色"
+    ],
+    "gold": [
+     171,
+     172,
+     173,
+     175
+    ],
+    "exact": [
+     175,
+     172,
+     171
+    ],
+    "reference": [],
+    "ms": 4.296,
+    "sources": {
+     "175": [
+      "mysql"
+     ],
+     "172": [
+      "mysql"
+     ],
+     "171": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.925,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "红色"
+    ],
+    "gold": [
+     181,
+     182,
+     183,
+     185
+    ],
+    "exact": [
+     185,
+     182,
+     181
+    ],
+    "reference": [],
+    "ms": 2.763,
+    "sources": {
+     "185": [
+      "mysql"
+     ],
+     "182": [
+      "mysql"
+     ],
+     "181": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.436,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "黄色"
+    ],
+    "gold": [
+     191,
+     192,
+     193,
+     195
+    ],
+    "exact": [
+     195,
+     192,
+     191
+    ],
+    "reference": [],
+    "ms": 2.701,
+    "sources": {
+     "195": [
+      "mysql"
+     ],
+     "192": [
+      "mysql"
+     ],
+     "191": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.387,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "黑色"
+    ],
+    "gold": [
+     201,
+     202,
+     203,
+     205
+    ],
+    "exact": [
+     205,
+     202,
+     201
+    ],
+    "reference": [],
+    "ms": 3.985,
+    "sources": {
+     "205": [
+      "mysql"
+     ],
+     "202": [
+      "mysql"
+     ],
+     "201": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.634,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "白色"
+    ],
+    "gold": [
+     211,
+     212,
+     213,
+     215
+    ],
+    "exact": [
+     215,
+     212,
+     211
+    ],
+    "reference": [],
+    "ms": 2.804,
+    "sources": {
+     "215": [
+      "mysql"
+     ],
+     "212": [
+      "mysql"
+     ],
+     "211": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.456,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "蓝色"
+    ],
+    "gold": [
+     221,
+     222,
+     223,
+     225
+    ],
+    "exact": [
+     225,
+     222,
+     221
+    ],
+    "reference": [],
+    "ms": 2.53,
+    "sources": {
+     "225": [
+      "mysql"
+     ],
+     "222": [
+      "mysql"
+     ],
+     "221": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.215,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "红色"
+    ],
+    "gold": [
+     231,
+     232,
+     233,
+     235
+    ],
+    "exact": [
+     235,
+     232,
+     231
+    ],
+    "reference": [],
+    "ms": 3.982,
+    "sources": {
+     "235": [
+      "mysql"
+     ],
+     "232": [
+      "mysql"
+     ],
+     "231": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.651,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "黄色"
+    ],
+    "gold": [
+     241,
+     242,
+     243,
+     245
+    ],
+    "exact": [
+     245,
+     242,
+     241
+    ],
+    "reference": [],
+    "ms": 2.717,
+    "sources": {
+     "245": [
+      "mysql"
+     ],
+     "242": [
+      "mysql"
+     ],
+     "241": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.361,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "黑色"
+    ],
+    "gold": [
+     251,
+     252,
+     253,
+     255
+    ],
+    "exact": [
+     255,
+     252,
+     251
+    ],
+    "reference": [],
+    "ms": 2.649,
+    "sources": {
+     "255": [
+      "mysql"
+     ],
+     "252": [
+      "mysql"
+     ],
+     "251": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.32,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "白色"
+    ],
+    "gold": [
+     261,
+     262,
+     263,
+     265
+    ],
+    "exact": [
+     265,
+     262,
+     261
+    ],
+    "reference": [],
+    "ms": 4.782,
+    "sources": {
+     "265": [
+      "mysql"
+     ],
+     "262": [
+      "mysql"
+     ],
+     "261": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.362,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "蓝色"
+    ],
+    "gold": [
+     271,
+     272,
+     273,
+     275
+    ],
+    "exact": [
+     275,
+     272,
+     271
+    ],
+    "reference": [],
+    "ms": 2.76,
+    "sources": {
+     "275": [
+      "mysql"
+     ],
+     "272": [
+      "mysql"
+     ],
+     "271": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.357,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "红色"
+    ],
+    "gold": [
+     281,
+     282,
+     283,
+     285
+    ],
+    "exact": [
+     285,
+     282,
+     281
+    ],
+    "reference": [],
+    "ms": 2.597,
+    "sources": {
+     "285": [
+      "mysql"
+     ],
+     "282": [
+      "mysql"
+     ],
+     "281": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.242,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "黄色"
+    ],
+    "gold": [
+     291,
+     292,
+     293,
+     295
+    ],
+    "exact": [
+     295,
+     292,
+     291
+    ],
+    "reference": [],
+    "ms": 3.471,
+    "sources": {
+     "295": [
+      "mysql"
+     ],
+     "292": [
+      "mysql"
+     ],
+     "291": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.129,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "黑色"
+    ],
+    "gold": [
+     301,
+     302,
+     303,
+     305
+    ],
+    "exact": [
+     305,
+     302,
+     301
+    ],
+    "reference": [],
+    "ms": 3.454,
+    "sources": {
+     "305": [
+      "mysql"
+     ],
+     "302": [
+      "mysql"
+     ],
+     "301": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.937,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "白色"
+    ],
+    "gold": [
+     311,
+     312,
+     313,
+     315
+    ],
+    "exact": [
+     315,
+     312,
+     311
+    ],
+    "reference": [],
+    "ms": 2.52,
+    "sources": {
+     "315": [
+      "mysql"
+     ],
+     "312": [
+      "mysql"
+     ],
+     "311": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.193,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "蓝色"
+    ],
+    "gold": [
+     321,
+     322,
+     323,
+     325
+    ],
+    "exact": [
+     325,
+     322,
+     321
+    ],
+    "reference": [],
+    "ms": 3.154,
+    "sources": {
+     "325": [
+      "mysql"
+     ],
+     "322": [
+      "mysql"
+     ],
+     "321": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.756,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "红色"
+    ],
+    "gold": [
+     331,
+     332,
+     333,
+     335
+    ],
+    "exact": [
+     335,
+     332,
+     331
+    ],
+    "reference": [],
+    "ms": 3.237,
+    "sources": {
+     "335": [
+      "mysql"
+     ],
+     "332": [
+      "mysql"
+     ],
+     "331": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.756,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "黄色"
+    ],
+    "gold": [
+     341,
+     342,
+     343,
+     345
+    ],
+    "exact": [
+     345,
+     342,
+     341
+    ],
+    "reference": [],
+    "ms": 2.996,
+    "sources": {
+     "345": [
+      "mysql"
+     ],
+     "342": [
+      "mysql"
+     ],
+     "341": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.643,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "黑色"
+    ],
+    "gold": [
+     351,
+     352,
+     353,
+     355
+    ],
+    "exact": [
+     355,
+     352,
+     351
+    ],
+    "reference": [],
+    "ms": 3.576,
+    "sources": {
+     "355": [
+      "mysql"
+     ],
+     "352": [
+      "mysql"
+     ],
+     "351": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.042,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "白色"
+    ],
+    "gold": [
+     361,
+     362,
+     363,
+     365
+    ],
+    "exact": [
+     365,
+     362,
+     361
+    ],
+    "reference": [],
+    "ms": 3.503,
+    "sources": {
+     "365": [
+      "mysql"
+     ],
+     "362": [
+      "mysql"
+     ],
+     "361": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.941,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "蓝色"
+    ],
+    "gold": [
+     371,
+     372,
+     373,
+     375
+    ],
+    "exact": [
+     375,
+     372,
+     371
+    ],
+    "reference": [],
+    "ms": 2.994,
+    "sources": {
+     "375": [
+      "mysql"
+     ],
+     "372": [
+      "mysql"
+     ],
+     "371": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.663,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "红色"
+    ],
+    "gold": [
+     381,
+     382,
+     383,
+     385
+    ],
+    "exact": [
+     385,
+     382,
+     381
+    ],
+    "reference": [],
+    "ms": 3.068,
+    "sources": {
+     "385": [
+      "mysql"
+     ],
+     "382": [
+      "mysql"
+     ],
+     "381": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.632,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "黄色"
+    ],
+    "gold": [
+     391,
+     392,
+     393,
+     395
+    ],
+    "exact": [
+     395,
+     392,
+     391
+    ],
+    "reference": [],
+    "ms": 4.82,
+    "sources": {
+     "395": [
+      "mysql"
+     ],
+     "392": [
+      "mysql"
+     ],
+     "391": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.079,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "黑色"
+    ],
+    "gold": [
+     401,
+     402,
+     403,
+     405
+    ],
+    "exact": [
+     405,
+     402,
+     401
+    ],
+    "reference": [],
+    "ms": 3.148,
+    "sources": {
+     "405": [
+      "mysql"
+     ],
+     "402": [
+      "mysql"
+     ],
+     "401": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.694,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "白色"
+    ],
+    "gold": [
+     411,
+     412,
+     413,
+     415
+    ],
+    "exact": [
+     415,
+     412,
+     411
+    ],
+    "reference": [],
+    "ms": 4.98,
+    "sources": {
+     "415": [
+      "mysql"
+     ],
+     "412": [
+      "mysql"
+     ],
+     "411": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.557,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "蓝色"
+    ],
+    "gold": [
+     421,
+     422,
+     423,
+     425
+    ],
+    "exact": [
+     425,
+     422,
+     421
+    ],
+    "reference": [],
+    "ms": 2.877,
+    "sources": {
+     "425": [
+      "mysql"
+     ],
+     "422": [
+      "mysql"
+     ],
+     "421": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.482,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "红色"
+    ],
+    "gold": [
+     431,
+     432,
+     433,
+     435
+    ],
+    "exact": [
+     435,
+     432,
+     431
+    ],
+    "reference": [],
+    "ms": 3.739,
+    "sources": {
+     "435": [
+      "mysql"
+     ],
+     "432": [
+      "mysql"
+     ],
+     "431": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.037,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "黄色"
+    ],
+    "gold": [
+     441,
+     442,
+     443,
+     445
+    ],
+    "exact": [
+     445,
+     442,
+     441
+    ],
+    "reference": [],
+    "ms": 3.792,
+    "sources": {
+     "445": [
+      "mysql"
+     ],
+     "442": [
+      "mysql"
+     ],
+     "441": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.141,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "黑色"
+    ],
+    "gold": [
+     451,
+     452,
+     453,
+     455
+    ],
+    "exact": [
+     455,
+     452,
+     451
+    ],
+    "reference": [],
+    "ms": 2.574,
+    "sources": {
+     "455": [
+      "mysql"
+     ],
+     "452": [
+      "mysql"
+     ],
+     "451": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.25,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "白色"
+    ],
+    "gold": [
+     461,
+     462,
+     463,
+     465
+    ],
+    "exact": [
+     465,
+     462,
+     461
+    ],
+    "reference": [],
+    "ms": 3.155,
+    "sources": {
+     "465": [
+      "mysql"
+     ],
+     "462": [
+      "mysql"
+     ],
+     "461": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.752,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "蓝色"
+    ],
+    "gold": [
+     471,
+     472,
+     473,
+     475
+    ],
+    "exact": [
+     475,
+     472,
+     471
+    ],
+    "reference": [],
+    "ms": 4.022,
+    "sources": {
+     "475": [
+      "mysql"
+     ],
+     "472": [
+      "mysql"
+     ],
+     "471": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.396,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "红色"
+    ],
+    "gold": [
+     481,
+     482,
+     483,
+     485
+    ],
+    "exact": [
+     485,
+     482,
+     481
+    ],
+    "reference": [],
+    "ms": 4.033,
+    "sources": {
+     "485": [
+      "mysql"
+     ],
+     "482": [
+      "mysql"
+     ],
+     "481": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.518,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "黄色"
+    ],
+    "gold": [
+     491,
+     492,
+     493,
+     495
+    ],
+    "exact": [
+     495,
+     492,
+     491
+    ],
+    "reference": [],
+    "ms": 4.385,
+    "sources": {
+     "495": [
+      "mysql"
+     ],
+     "492": [
+      "mysql"
+     ],
+     "491": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.83,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "黑色"
+    ],
+    "gold": [
+     501,
+     502,
+     503,
+     505
+    ],
+    "exact": [
+     505,
+     502,
+     501
+    ],
+    "reference": [],
+    "ms": 2.557,
+    "sources": {
+     "505": [
+      "mysql"
+     ],
+     "502": [
+      "mysql"
+     ],
+     "501": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.212,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "白色"
+    ],
+    "gold": [
+     511,
+     512,
+     513,
+     515
+    ],
+    "exact": [
+     515,
+     512,
+     511
+    ],
+    "reference": [],
+    "ms": 2.769,
+    "sources": {
+     "515": [
+      "mysql"
+     ],
+     "512": [
+      "mysql"
+     ],
+     "511": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.452,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "蓝色"
+    ],
+    "gold": [
+     521,
+     522,
+     523,
+     525
+    ],
+    "exact": [
+     525,
+     522,
+     521
+    ],
+    "reference": [],
+    "ms": 3.632,
+    "sources": {
+     "525": [
+      "mysql"
+     ],
+     "522": [
+      "mysql"
+     ],
+     "521": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.123,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "红色"
+    ],
+    "gold": [
+     531,
+     532,
+     533,
+     535
+    ],
+    "exact": [
+     535,
+     532,
+     531
+    ],
+    "reference": [],
+    "ms": 2.791,
+    "sources": {
+     "535": [
+      "mysql"
+     ],
+     "532": [
+      "mysql"
+     ],
+     "531": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.395,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "黄色"
+    ],
+    "gold": [
+     541,
+     542,
+     543,
+     545
+    ],
+    "exact": [
+     545,
+     542,
+     541
+    ],
+    "reference": [],
+    "ms": 2.855,
+    "sources": {
+     "545": [
+      "mysql"
+     ],
+     "542": [
+      "mysql"
+     ],
+     "541": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.496,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "黑色"
+    ],
+    "gold": [
+     551,
+     552,
+     553,
+     555
+    ],
+    "exact": [
+     555,
+     552,
+     551
+    ],
+    "reference": [],
+    "ms": 3.371,
+    "sources": {
+     "555": [
+      "mysql"
+     ],
+     "552": [
+      "mysql"
+     ],
+     "551": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.97,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "白色"
+    ],
+    "gold": [
+     561,
+     562,
+     563,
+     565
+    ],
+    "exact": [
+     565,
+     562,
+     561
+    ],
+    "reference": [],
+    "ms": 3.4,
+    "sources": {
+     "565": [
+      "mysql"
+     ],
+     "562": [
+      "mysql"
+     ],
+     "561": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.982,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "蓝色"
+    ],
+    "gold": [
+     571,
+     572,
+     573,
+     575
+    ],
+    "exact": [
+     575,
+     572,
+     571
+    ],
+    "reference": [],
+    "ms": 2.661,
+    "sources": {
+     "575": [
+      "mysql"
+     ],
+     "572": [
+      "mysql"
+     ],
+     "571": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.335,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "红色"
+    ],
+    "gold": [
+     581,
+     582,
+     583,
+     585
+    ],
+    "exact": [
+     585,
+     582,
+     581
+    ],
+    "reference": [],
+    "ms": 2.865,
+    "sources": {
+     "585": [
+      "mysql"
+     ],
+     "582": [
+      "mysql"
+     ],
+     "581": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.388,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "黄色"
+    ],
+    "gold": [
+     591,
+     592,
+     593,
+     595
+    ],
+    "exact": [
+     595,
+     592,
+     591
+    ],
+    "reference": [],
+    "ms": 3.699,
+    "sources": {
+     "595": [
+      "mysql"
+     ],
+     "592": [
+      "mysql"
+     ],
+     "591": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.117,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   }
+  ]
+ },
+ "dual": {
+  "summary": {
+   "model_calls": 0,
+   "strict_recall50": 0.75,
+   "precision10": 1.0,
+   "missing_to_reference": 60,
+   "serial_means": {
+    "catalog": 4.298,
+    "vector": 2.812,
+    "catalog_calls": 3,
+    "vector_calls": 1
+   },
+   "1": {
+    "p50": 7.91,
+    "p95": 12.431,
+    "qps": 119.5
+   },
+   "4": {
+    "p50": 20.75,
+    "p95": 50.631,
+    "qps": 170.4
+   },
+   "8": {
+    "p50": 44.02,
+    "p95": 82.917,
+    "qps": 157.2
+   }
+  },
+  "cases": [
+   {
+    "query": [
+     "衬衫",
+     "黑色"
+    ],
+    "gold": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "exact": [
+     1,
+     5,
+     2
+    ],
+    "reference": [
+     3
+    ],
+    "ms": 25.904,
+    "sources": {
+     "1": [
+      "mysql",
+      "vector"
+     ],
+     "5": [
+      "mysql",
+      "vector"
+     ],
+     "2": [
+      "mysql"
+     ],
+     "3": [
+      "vector"
+     ]
+    },
+    "vector": 5.906,
+    "catalog": 10.58,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "衬衫",
+     "白色"
+    ],
+    "gold": [
+     11,
+     12,
+     13,
+     15
+    ],
+    "exact": [
+     11,
+     15,
+     12
+    ],
+    "reference": [
+     13
+    ],
+    "ms": 10.367,
+    "sources": {
+     "11": [
+      "mysql",
+      "vector"
+     ],
+     "15": [
+      "mysql",
+      "vector"
+     ],
+     "12": [
+      "mysql"
+     ],
+     "13": [
+      "vector"
+     ]
+    },
+    "vector": 3.784,
+    "catalog": 4.94,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "衬衫",
+     "蓝色"
+    ],
+    "gold": [
+     21,
+     22,
+     23,
+     25
+    ],
+    "exact": [
+     21,
+     25,
+     22
+    ],
+    "reference": [
+     23
+    ],
+    "ms": 8.542,
+    "sources": {
+     "21": [
+      "mysql",
+      "vector"
+     ],
+     "25": [
+      "mysql",
+      "vector"
+     ],
+     "22": [
+      "mysql"
+     ],
+     "23": [
+      "vector"
+     ]
+    },
+    "vector": 2.932,
+    "catalog": 4.462,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "衬衫",
+     "红色"
+    ],
+    "gold": [
+     31,
+     32,
+     33,
+     35
+    ],
+    "exact": [
+     31,
+     35,
+     32
+    ],
+    "reference": [
+     33
+    ],
+    "ms": 7.951,
+    "sources": {
+     "31": [
+      "mysql",
+      "vector"
+     ],
+     "35": [
+      "mysql",
+      "vector"
+     ],
+     "32": [
+      "mysql"
+     ],
+     "33": [
+      "vector"
+     ]
+    },
+    "vector": 2.731,
+    "catalog": 4.15,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "衬衫",
+     "黄色"
+    ],
+    "gold": [
+     41,
+     42,
+     43,
+     45
+    ],
+    "exact": [
+     41,
+     45,
+     42
+    ],
+    "reference": [
+     43
+    ],
+    "ms": 6.934,
+    "sources": {
+     "41": [
+      "mysql",
+      "vector"
+     ],
+     "45": [
+      "mysql",
+      "vector"
+     ],
+     "42": [
+      "mysql"
+     ],
+     "43": [
+      "vector"
+     ]
+    },
+    "vector": 2.357,
+    "catalog": 3.412,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "黑色"
+    ],
+    "gold": [
+     51,
+     52,
+     53,
+     55
+    ],
+    "exact": [
+     51,
+     55,
+     52
+    ],
+    "reference": [
+     53
+    ],
+    "ms": 7.475,
+    "sources": {
+     "51": [
+      "mysql",
+      "vector"
+     ],
+     "55": [
+      "mysql",
+      "vector"
+     ],
+     "52": [
+      "mysql"
+     ],
+     "53": [
+      "vector"
+     ]
+    },
+    "vector": 3.233,
+    "catalog": 3.323,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "白色"
+    ],
+    "gold": [
+     61,
+     62,
+     63,
+     65
+    ],
+    "exact": [
+     61,
+     65,
+     62
+    ],
+    "reference": [
+     63
+    ],
+    "ms": 7.573,
+    "sources": {
+     "61": [
+      "mysql",
+      "vector"
+     ],
+     "65": [
+      "mysql",
+      "vector"
+     ],
+     "62": [
+      "mysql"
+     ],
+     "63": [
+      "vector"
+     ]
+    },
+    "vector": 2.938,
+    "catalog": 3.602,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "蓝色"
+    ],
+    "gold": [
+     71,
+     72,
+     73,
+     75
+    ],
+    "exact": [
+     71,
+     75,
+     72
+    ],
+    "reference": [
+     73
+    ],
+    "ms": 7.169,
+    "sources": {
+     "71": [
+      "mysql",
+      "vector"
+     ],
+     "75": [
+      "mysql",
+      "vector"
+     ],
+     "72": [
+      "mysql"
+     ],
+     "73": [
+      "vector"
+     ]
+    },
+    "vector": 2.383,
+    "catalog": 3.838,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "红色"
+    ],
+    "gold": [
+     81,
+     82,
+     83,
+     85
+    ],
+    "exact": [
+     81,
+     85,
+     82
+    ],
+    "reference": [
+     83
+    ],
+    "ms": 6.687,
+    "sources": {
+     "81": [
+      "mysql",
+      "vector"
+     ],
+     "85": [
+      "mysql",
+      "vector"
+     ],
+     "82": [
+      "mysql"
+     ],
+     "83": [
+      "vector"
+     ]
+    },
+    "vector": 2.439,
+    "catalog": 3.275,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "黄色"
+    ],
+    "gold": [
+     91,
+     92,
+     93,
+     95
+    ],
+    "exact": [
+     91,
+     95,
+     92
+    ],
+    "reference": [
+     93
+    ],
+    "ms": 7.279,
+    "sources": {
+     "91": [
+      "mysql",
+      "vector"
+     ],
+     "95": [
+      "mysql",
+      "vector"
+     ],
+     "92": [
+      "mysql"
+     ],
+     "93": [
+      "vector"
+     ]
+    },
+    "vector": 3.048,
+    "catalog": 3.297,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "背心",
+     "黑色"
+    ],
+    "gold": [
+     101,
+     102,
+     103,
+     105
+    ],
+    "exact": [
+     101,
+     105,
+     102
+    ],
+    "reference": [
+     103
+    ],
+    "ms": 7.709,
+    "sources": {
+     "101": [
+      "mysql",
+      "vector"
+     ],
+     "105": [
+      "mysql",
+      "vector"
+     ],
+     "102": [
+      "mysql"
+     ],
+     "103": [
+      "vector"
+     ]
+    },
+    "vector": 2.382,
+    "catalog": 4.416,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "背心",
+     "白色"
+    ],
+    "gold": [
+     111,
+     112,
+     113,
+     115
+    ],
+    "exact": [
+     111,
+     115,
+     112
+    ],
+    "reference": [
+     113
+    ],
+    "ms": 6.481,
+    "sources": {
+     "111": [
+      "mysql",
+      "vector"
+     ],
+     "115": [
+      "mysql",
+      "vector"
+     ],
+     "112": [
+      "mysql"
+     ],
+     "113": [
+      "vector"
+     ]
+    },
+    "vector": 2.353,
+    "catalog": 3.135,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "背心",
+     "蓝色"
+    ],
+    "gold": [
+     121,
+     122,
+     123,
+     125
+    ],
+    "exact": [
+     121,
+     125,
+     122
+    ],
+    "reference": [
+     123
+    ],
+    "ms": 7.699,
+    "sources": {
+     "121": [
+      "mysql",
+      "vector"
+     ],
+     "125": [
+      "mysql",
+      "vector"
+     ],
+     "122": [
+      "mysql"
+     ],
+     "123": [
+      "vector"
+     ]
+    },
+    "vector": 2.532,
+    "catalog": 3.716,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "背心",
+     "红色"
+    ],
+    "gold": [
+     131,
+     132,
+     133,
+     135
+    ],
+    "exact": [
+     131,
+     135,
+     132
+    ],
+    "reference": [
+     133
+    ],
+    "ms": 8.33,
+    "sources": {
+     "131": [
+      "mysql",
+      "vector"
+     ],
+     "135": [
+      "mysql",
+      "vector"
+     ],
+     "132": [
+      "mysql"
+     ],
+     "133": [
+      "vector"
+     ]
+    },
+    "vector": 3.611,
+    "catalog": 3.628,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "背心",
+     "黄色"
+    ],
+    "gold": [
+     141,
+     142,
+     143,
+     145
+    ],
+    "exact": [
+     141,
+     145,
+     142
+    ],
+    "reference": [
+     143
+    ],
+    "ms": 9.156,
+    "sources": {
+     "141": [
+      "mysql",
+      "vector"
+     ],
+     "145": [
+      "mysql",
+      "vector"
+     ],
+     "142": [
+      "mysql"
+     ],
+     "143": [
+      "vector"
+     ]
+    },
+    "vector": 2.679,
+    "catalog": 5.467,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "西装",
+     "黑色"
+    ],
+    "gold": [
+     151,
+     152,
+     153,
+     155
+    ],
+    "exact": [
+     151,
+     155,
+     152
+    ],
+    "reference": [
+     153
+    ],
+    "ms": 7.806,
+    "sources": {
+     "151": [
+      "mysql",
+      "vector"
+     ],
+     "155": [
+      "mysql",
+      "vector"
+     ],
+     "152": [
+      "mysql"
+     ],
+     "153": [
+      "vector"
+     ]
+    },
+    "vector": 2.535,
+    "catalog": 4.357,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "西装",
+     "白色"
+    ],
+    "gold": [
+     161,
+     162,
+     163,
+     165
+    ],
+    "exact": [
+     161,
+     165,
+     162
+    ],
+    "reference": [
+     163
+    ],
+    "ms": 8.215,
+    "sources": {
+     "161": [
+      "mysql",
+      "vector"
+     ],
+     "165": [
+      "mysql",
+      "vector"
+     ],
+     "162": [
+      "mysql"
+     ],
+     "163": [
+      "vector"
+     ]
+    },
+    "vector": 2.33,
+    "catalog": 4.721,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "西装",
+     "蓝色"
+    ],
+    "gold": [
+     171,
+     172,
+     173,
+     175
+    ],
+    "exact": [
+     171,
+     175,
+     172
+    ],
+    "reference": [
+     173
+    ],
+    "ms": 7.002,
+    "sources": {
+     "171": [
+      "mysql",
+      "vector"
+     ],
+     "175": [
+      "mysql",
+      "vector"
+     ],
+     "172": [
+      "mysql"
+     ],
+     "173": [
+      "vector"
+     ]
+    },
+    "vector": 2.417,
+    "catalog": 3.506,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "西装",
+     "红色"
+    ],
+    "gold": [
+     181,
+     182,
+     183,
+     185
+    ],
+    "exact": [
+     181,
+     185,
+     182
+    ],
+    "reference": [
+     183
+    ],
+    "ms": 7.475,
+    "sources": {
+     "181": [
+      "mysql",
+      "vector"
+     ],
+     "185": [
+      "mysql",
+      "vector"
+     ],
+     "182": [
+      "mysql"
+     ],
+     "183": [
+      "vector"
+     ]
+    },
+    "vector": 3.213,
+    "catalog": 3.322,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "西装",
+     "黄色"
+    ],
+    "gold": [
+     191,
+     192,
+     193,
+     195
+    ],
+    "exact": [
+     191,
+     195,
+     192
+    ],
+    "reference": [
+     193
+    ],
+    "ms": 7.466,
+    "sources": {
+     "191": [
+      "mysql",
+      "vector"
+     ],
+     "195": [
+      "mysql",
+      "vector"
+     ],
+     "192": [
+      "mysql"
+     ],
+     "193": [
+      "vector"
+     ]
+    },
+    "vector": 2.45,
+    "catalog": 4.102,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "卫衣",
+     "黑色"
+    ],
+    "gold": [
+     201,
+     202,
+     203,
+     205
+    ],
+    "exact": [
+     201,
+     205,
+     202
+    ],
+    "reference": [
+     203
+    ],
+    "ms": 6.526,
+    "sources": {
+     "201": [
+      "mysql",
+      "vector"
+     ],
+     "205": [
+      "mysql",
+      "vector"
+     ],
+     "202": [
+      "mysql"
+     ],
+     "203": [
+      "vector"
+     ]
+    },
+    "vector": 2.311,
+    "catalog": 3.286,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "卫衣",
+     "白色"
+    ],
+    "gold": [
+     211,
+     212,
+     213,
+     215
+    ],
+    "exact": [
+     211,
+     215,
+     212
+    ],
+    "reference": [
+     213
+    ],
+    "ms": 7.768,
+    "sources": {
+     "211": [
+      "mysql",
+      "vector"
+     ],
+     "215": [
+      "mysql",
+      "vector"
+     ],
+     "212": [
+      "mysql"
+     ],
+     "213": [
+      "vector"
+     ]
+    },
+    "vector": 2.416,
+    "catalog": 4.103,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "卫衣",
+     "蓝色"
+    ],
+    "gold": [
+     221,
+     222,
+     223,
+     225
+    ],
+    "exact": [
+     221,
+     225,
+     222
+    ],
+    "reference": [
+     223
+    ],
+    "ms": 8.427,
+    "sources": {
+     "221": [
+      "mysql",
+      "vector"
+     ],
+     "225": [
+      "mysql",
+      "vector"
+     ],
+     "222": [
+      "mysql"
+     ],
+     "223": [
+      "vector"
+     ]
+    },
+    "vector": 3.419,
+    "catalog": 3.79,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "卫衣",
+     "红色"
+    ],
+    "gold": [
+     231,
+     232,
+     233,
+     235
+    ],
+    "exact": [
+     231,
+     235,
+     232
+    ],
+    "reference": [
+     233
+    ],
+    "ms": 8.128,
+    "sources": {
+     "231": [
+      "mysql",
+      "vector"
+     ],
+     "235": [
+      "mysql",
+      "vector"
+     ],
+     "232": [
+      "mysql"
+     ],
+     "233": [
+      "vector"
+     ]
+    },
+    "vector": 2.688,
+    "catalog": 4.384,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "卫衣",
+     "黄色"
+    ],
+    "gold": [
+     241,
+     242,
+     243,
+     245
+    ],
+    "exact": [
+     241,
+     245,
+     242
+    ],
+    "reference": [
+     243
+    ],
+    "ms": 7.314,
+    "sources": {
+     "241": [
+      "mysql",
+      "vector"
+     ],
+     "245": [
+      "mysql",
+      "vector"
+     ],
+     "242": [
+      "mysql"
+     ],
+     "243": [
+      "vector"
+     ]
+    },
+    "vector": 2.424,
+    "catalog": 4.007,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "短裤",
+     "黑色"
+    ],
+    "gold": [
+     251,
+     252,
+     253,
+     255
+    ],
+    "exact": [
+     251,
+     255,
+     252
+    ],
+    "reference": [
+     253
+    ],
+    "ms": 6.303,
+    "sources": {
+     "251": [
+      "mysql",
+      "vector"
+     ],
+     "255": [
+      "mysql",
+      "vector"
+     ],
+     "252": [
+      "mysql"
+     ],
+     "253": [
+      "vector"
+     ]
+    },
+    "vector": 2.363,
+    "catalog": 3.029,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "短裤",
+     "白色"
+    ],
+    "gold": [
+     261,
+     262,
+     263,
+     265
+    ],
+    "exact": [
+     261,
+     265,
+     262
+    ],
+    "reference": [
+     263
+    ],
+    "ms": 7.189,
+    "sources": {
+     "261": [
+      "mysql",
+      "vector"
+     ],
+     "265": [
+      "mysql",
+      "vector"
+     ],
+     "262": [
+      "mysql"
+     ],
+     "263": [
+      "vector"
+     ]
+    },
+    "vector": 3.155,
+    "catalog": 3.144,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "短裤",
+     "蓝色"
+    ],
+    "gold": [
+     271,
+     272,
+     273,
+     275
+    ],
+    "exact": [
+     271,
+     275,
+     272
+    ],
+    "reference": [
+     273
+    ],
+    "ms": 7.904,
+    "sources": {
+     "271": [
+      "mysql",
+      "vector"
+     ],
+     "275": [
+      "mysql",
+      "vector"
+     ],
+     "272": [
+      "mysql"
+     ],
+     "273": [
+      "vector"
+     ]
+    },
+    "vector": 2.82,
+    "catalog": 4.167,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "短裤",
+     "红色"
+    ],
+    "gold": [
+     281,
+     282,
+     283,
+     285
+    ],
+    "exact": [
+     281,
+     285,
+     282
+    ],
+    "reference": [
+     283
+    ],
+    "ms": 6.302,
+    "sources": {
+     "281": [
+      "mysql",
+      "vector"
+     ],
+     "285": [
+      "mysql",
+      "vector"
+     ],
+     "282": [
+      "mysql"
+     ],
+     "283": [
+      "vector"
+     ]
+    },
+    "vector": 2.309,
+    "catalog": 3.052,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "短裤",
+     "黄色"
+    ],
+    "gold": [
+     291,
+     292,
+     293,
+     295
+    ],
+    "exact": [
+     291,
+     295,
+     292
+    ],
+    "reference": [
+     293
+    ],
+    "ms": 7.44,
+    "sources": {
+     "291": [
+      "mysql",
+      "vector"
+     ],
+     "295": [
+      "mysql",
+      "vector"
+     ],
+     "292": [
+      "mysql"
+     ],
+     "293": [
+      "vector"
+     ]
+    },
+    "vector": 2.612,
+    "catalog": 3.769,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "运动鞋",
+     "黑色"
+    ],
+    "gold": [
+     301,
+     302,
+     303,
+     305
+    ],
+    "exact": [
+     301,
+     305,
+     302
+    ],
+    "reference": [
+     303
+    ],
+    "ms": 7.614,
+    "sources": {
+     "301": [
+      "mysql",
+      "vector"
+     ],
+     "305": [
+      "mysql",
+      "vector"
+     ],
+     "302": [
+      "mysql"
+     ],
+     "303": [
+      "vector"
+     ]
+    },
+    "vector": 3.01,
+    "catalog": 3.706,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "运动鞋",
+     "白色"
+    ],
+    "gold": [
+     311,
+     312,
+     313,
+     315
+    ],
+    "exact": [
+     311,
+     315,
+     312
+    ],
+    "reference": [
+     313
+    ],
+    "ms": 8.349,
+    "sources": {
+     "311": [
+      "mysql",
+      "vector"
+     ],
+     "315": [
+      "mysql",
+      "vector"
+     ],
+     "312": [
+      "mysql"
+     ],
+     "313": [
+      "vector"
+     ]
+    },
+    "vector": 2.746,
+    "catalog": 4.49,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "运动鞋",
+     "蓝色"
+    ],
+    "gold": [
+     321,
+     322,
+     323,
+     325
+    ],
+    "exact": [
+     321,
+     325,
+     322
+    ],
+    "reference": [
+     323
+    ],
+    "ms": 6.744,
+    "sources": {
+     "321": [
+      "mysql",
+      "vector"
+     ],
+     "325": [
+      "mysql",
+      "vector"
+     ],
+     "322": [
+      "mysql"
+     ],
+     "323": [
+      "vector"
+     ]
+    },
+    "vector": 2.714,
+    "catalog": 3.126,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "运动鞋",
+     "红色"
+    ],
+    "gold": [
+     331,
+     332,
+     333,
+     335
+    ],
+    "exact": [
+     331,
+     335,
+     332
+    ],
+    "reference": [
+     333
+    ],
+    "ms": 8.026,
+    "sources": {
+     "331": [
+      "mysql",
+      "vector"
+     ],
+     "335": [
+      "mysql",
+      "vector"
+     ],
+     "332": [
+      "mysql"
+     ],
+     "333": [
+      "vector"
+     ]
+    },
+    "vector": 2.465,
+    "catalog": 4.308,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "运动鞋",
+     "黄色"
+    ],
+    "gold": [
+     341,
+     342,
+     343,
+     345
+    ],
+    "exact": [
+     341,
+     345,
+     342
+    ],
+    "reference": [
+     343
+    ],
+    "ms": 6.951,
+    "sources": {
+     "341": [
+      "mysql",
+      "vector"
+     ],
+     "345": [
+      "mysql",
+      "vector"
+     ],
+     "342": [
+      "mysql"
+     ],
+     "343": [
+      "vector"
+     ]
+    },
+    "vector": 2.822,
+    "catalog": 3.186,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "连衣裙",
+     "黑色"
+    ],
+    "gold": [
+     351,
+     352,
+     353,
+     355
+    ],
+    "exact": [
+     351,
+     355,
+     352
+    ],
+    "reference": [
+     353
+    ],
+    "ms": 7.715,
+    "sources": {
+     "351": [
+      "mysql",
+      "vector"
+     ],
+     "355": [
+      "mysql",
+      "vector"
+     ],
+     "352": [
+      "mysql"
+     ],
+     "353": [
+      "vector"
+     ]
+    },
+    "vector": 2.298,
+    "catalog": 4.486,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "连衣裙",
+     "白色"
+    ],
+    "gold": [
+     361,
+     362,
+     363,
+     365
+    ],
+    "exact": [
+     361,
+     365,
+     362
+    ],
+    "reference": [
+     363
+    ],
+    "ms": 6.652,
+    "sources": {
+     "361": [
+      "mysql",
+      "vector"
+     ],
+     "365": [
+      "mysql",
+      "vector"
+     ],
+     "362": [
+      "mysql"
+     ],
+     "363": [
+      "vector"
+     ]
+    },
+    "vector": 2.402,
+    "catalog": 3.282,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "连衣裙",
+     "蓝色"
+    ],
+    "gold": [
+     371,
+     372,
+     373,
+     375
+    ],
+    "exact": [
+     371,
+     375,
+     372
+    ],
+    "reference": [
+     373
+    ],
+    "ms": 8.001,
+    "sources": {
+     "371": [
+      "mysql",
+      "vector"
+     ],
+     "375": [
+      "mysql",
+      "vector"
+     ],
+     "372": [
+      "mysql"
+     ],
+     "373": [
+      "vector"
+     ]
+    },
+    "vector": 2.452,
+    "catalog": 4.432,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "连衣裙",
+     "红色"
+    ],
+    "gold": [
+     381,
+     382,
+     383,
+     385
+    ],
+    "exact": [
+     381,
+     385,
+     382
+    ],
+    "reference": [
+     383
+    ],
+    "ms": 7.411,
+    "sources": {
+     "381": [
+      "mysql",
+      "vector"
+     ],
+     "385": [
+      "mysql",
+      "vector"
+     ],
+     "382": [
+      "mysql"
+     ],
+     "383": [
+      "vector"
+     ]
+    },
+    "vector": 3.118,
+    "catalog": 3.212,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "连衣裙",
+     "黄色"
+    ],
+    "gold": [
+     391,
+     392,
+     393,
+     395
+    ],
+    "exact": [
+     391,
+     395,
+     392
+    ],
+    "reference": [
+     393
+    ],
+    "ms": 8.002,
+    "sources": {
+     "391": [
+      "mysql",
+      "vector"
+     ],
+     "395": [
+      "mysql",
+      "vector"
+     ],
+     "392": [
+      "mysql"
+     ],
+     "393": [
+      "vector"
+     ]
+    },
+    "vector": 2.473,
+    "catalog": 4.567,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "夹克",
+     "黑色"
+    ],
+    "gold": [
+     401,
+     402,
+     403,
+     405
+    ],
+    "exact": [
+     401,
+     405,
+     402
+    ],
+    "reference": [
+     403
+    ],
+    "ms": 7.062,
+    "sources": {
+     "401": [
+      "mysql",
+      "vector"
+     ],
+     "405": [
+      "mysql",
+      "vector"
+     ],
+     "402": [
+      "mysql"
+     ],
+     "403": [
+      "vector"
+     ]
+    },
+    "vector": 2.533,
+    "catalog": 3.387,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "夹克",
+     "白色"
+    ],
+    "gold": [
+     411,
+     412,
+     413,
+     415
+    ],
+    "exact": [
+     411,
+     415,
+     412
+    ],
+    "reference": [
+     413
+    ],
+    "ms": 7.457,
+    "sources": {
+     "411": [
+      "mysql",
+      "vector"
+     ],
+     "415": [
+      "mysql",
+      "vector"
+     ],
+     "412": [
+      "mysql"
+     ],
+     "413": [
+      "vector"
+     ]
+    },
+    "vector": 2.445,
+    "catalog": 3.714,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "夹克",
+     "蓝色"
+    ],
+    "gold": [
+     421,
+     422,
+     423,
+     425
+    ],
+    "exact": [
+     421,
+     425,
+     422
+    ],
+    "reference": [
+     423
+    ],
+    "ms": 7.15,
+    "sources": {
+     "421": [
+      "mysql",
+      "vector"
+     ],
+     "425": [
+      "mysql",
+      "vector"
+     ],
+     "422": [
+      "mysql"
+     ],
+     "423": [
+      "vector"
+     ]
+    },
+    "vector": 2.99,
+    "catalog": 3.172,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "夹克",
+     "红色"
+    ],
+    "gold": [
+     431,
+     432,
+     433,
+     435
+    ],
+    "exact": [
+     431,
+     435,
+     432
+    ],
+    "reference": [
+     433
+    ],
+    "ms": 8.442,
+    "sources": {
+     "431": [
+      "mysql",
+      "vector"
+     ],
+     "435": [
+      "mysql",
+      "vector"
+     ],
+     "432": [
+      "mysql"
+     ],
+     "433": [
+      "vector"
+     ]
+    },
+    "vector": 2.563,
+    "catalog": 4.805,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "夹克",
+     "黄色"
+    ],
+    "gold": [
+     441,
+     442,
+     443,
+     445
+    ],
+    "exact": [
+     441,
+     445,
+     442
+    ],
+    "reference": [
+     443
+    ],
+    "ms": 8.564,
+    "sources": {
+     "441": [
+      "mysql",
+      "vector"
+     ],
+     "445": [
+      "mysql",
+      "vector"
+     ],
+     "442": [
+      "mysql"
+     ],
+     "443": [
+      "vector"
+     ]
+    },
+    "vector": 2.531,
+    "catalog": 4.995,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "毛衣",
+     "黑色"
+    ],
+    "gold": [
+     451,
+     452,
+     453,
+     455
+    ],
+    "exact": [
+     451,
+     455,
+     452
+    ],
+    "reference": [
+     453
+    ],
+    "ms": 8.571,
+    "sources": {
+     "451": [
+      "mysql",
+      "vector"
+     ],
+     "455": [
+      "mysql",
+      "vector"
+     ],
+     "452": [
+      "mysql"
+     ],
+     "453": [
+      "vector"
+     ]
+    },
+    "vector": 2.392,
+    "catalog": 4.969,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "毛衣",
+     "白色"
+    ],
+    "gold": [
+     461,
+     462,
+     463,
+     465
+    ],
+    "exact": [
+     461,
+     465,
+     462
+    ],
+    "reference": [
+     463
+    ],
+    "ms": 7.887,
+    "sources": {
+     "461": [
+      "mysql",
+      "vector"
+     ],
+     "465": [
+      "mysql",
+      "vector"
+     ],
+     "462": [
+      "mysql"
+     ],
+     "463": [
+      "vector"
+     ]
+    },
+    "vector": 2.537,
+    "catalog": 3.904,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "毛衣",
+     "蓝色"
+    ],
+    "gold": [
+     471,
+     472,
+     473,
+     475
+    ],
+    "exact": [
+     471,
+     475,
+     472
+    ],
+    "reference": [
+     473
+    ],
+    "ms": 8.627,
+    "sources": {
+     "471": [
+      "mysql",
+      "vector"
+     ],
+     "475": [
+      "mysql",
+      "vector"
+     ],
+     "472": [
+      "mysql"
+     ],
+     "473": [
+      "vector"
+     ]
+    },
+    "vector": 3.518,
+    "catalog": 3.755,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "毛衣",
+     "红色"
+    ],
+    "gold": [
+     481,
+     482,
+     483,
+     485
+    ],
+    "exact": [
+     481,
+     485,
+     482
+    ],
+    "reference": [
+     483
+    ],
+    "ms": 8.018,
+    "sources": {
+     "481": [
+      "mysql",
+      "vector"
+     ],
+     "485": [
+      "mysql",
+      "vector"
+     ],
+     "482": [
+      "mysql"
+     ],
+     "483": [
+      "vector"
+     ]
+    },
+    "vector": 3.075,
+    "catalog": 3.713,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "毛衣",
+     "黄色"
+    ],
+    "gold": [
+     491,
+     492,
+     493,
+     495
+    ],
+    "exact": [
+     491,
+     495,
+     492
+    ],
+    "reference": [
+     493
+    ],
+    "ms": 8.064,
+    "sources": {
+     "491": [
+      "mysql",
+      "vector"
+     ],
+     "495": [
+      "mysql",
+      "vector"
+     ],
+     "492": [
+      "mysql"
+     ],
+     "493": [
+      "vector"
+     ]
+    },
+    "vector": 2.778,
+    "catalog": 4.327,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "帽子",
+     "黑色"
+    ],
+    "gold": [
+     501,
+     502,
+     503,
+     505
+    ],
+    "exact": [
+     501,
+     505,
+     502
+    ],
+    "reference": [
+     503
+    ],
+    "ms": 7.74,
+    "sources": {
+     "501": [
+      "mysql",
+      "vector"
+     ],
+     "505": [
+      "mysql",
+      "vector"
+     ],
+     "502": [
+      "mysql"
+     ],
+     "503": [
+      "vector"
+     ]
+    },
+    "vector": 2.435,
+    "catalog": 4.336,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "帽子",
+     "白色"
+    ],
+    "gold": [
+     511,
+     512,
+     513,
+     515
+    ],
+    "exact": [
+     511,
+     515,
+     512
+    ],
+    "reference": [
+     513
+    ],
+    "ms": 9.558,
+    "sources": {
+     "511": [
+      "mysql",
+      "vector"
+     ],
+     "515": [
+      "mysql",
+      "vector"
+     ],
+     "512": [
+      "mysql"
+     ],
+     "513": [
+      "vector"
+     ]
+    },
+    "vector": 3.208,
+    "catalog": 4.999,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "帽子",
+     "蓝色"
+    ],
+    "gold": [
+     521,
+     522,
+     523,
+     525
+    ],
+    "exact": [
+     521,
+     525,
+     522
+    ],
+    "reference": [
+     523
+    ],
+    "ms": 8.504,
+    "sources": {
+     "521": [
+      "mysql",
+      "vector"
+     ],
+     "525": [
+      "mysql",
+      "vector"
+     ],
+     "522": [
+      "mysql"
+     ],
+     "523": [
+      "vector"
+     ]
+    },
+    "vector": 2.545,
+    "catalog": 4.499,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "帽子",
+     "红色"
+    ],
+    "gold": [
+     531,
+     532,
+     533,
+     535
+    ],
+    "exact": [
+     531,
+     535,
+     532
+    ],
+    "reference": [
+     533
+    ],
+    "ms": 7.296,
+    "sources": {
+     "531": [
+      "mysql",
+      "vector"
+     ],
+     "535": [
+      "mysql",
+      "vector"
+     ],
+     "532": [
+      "mysql"
+     ],
+     "533": [
+      "vector"
+     ]
+    },
+    "vector": 2.353,
+    "catalog": 3.862,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "帽子",
+     "黄色"
+    ],
+    "gold": [
+     541,
+     542,
+     543,
+     545
+    ],
+    "exact": [
+     541,
+     545,
+     542
+    ],
+    "reference": [
+     543
+    ],
+    "ms": 6.805,
+    "sources": {
+     "541": [
+      "mysql",
+      "vector"
+     ],
+     "545": [
+      "mysql",
+      "vector"
+     ],
+     "542": [
+      "mysql"
+     ],
+     "543": [
+      "vector"
+     ]
+    },
+    "vector": 2.743,
+    "catalog": 3.135,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "半身裙",
+     "黑色"
+    ],
+    "gold": [
+     551,
+     552,
+     553,
+     555
+    ],
+    "exact": [
+     551,
+     555,
+     552
+    ],
+    "reference": [
+     553
+    ],
+    "ms": 7.851,
+    "sources": {
+     "551": [
+      "mysql",
+      "vector"
+     ],
+     "555": [
+      "mysql",
+      "vector"
+     ],
+     "552": [
+      "mysql"
+     ],
+     "553": [
+      "vector"
+     ]
+    },
+    "vector": 2.347,
+    "catalog": 4.445,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "半身裙",
+     "白色"
+    ],
+    "gold": [
+     561,
+     562,
+     563,
+     565
+    ],
+    "exact": [
+     561,
+     565,
+     562
+    ],
+    "reference": [
+     563
+    ],
+    "ms": 6.358,
+    "sources": {
+     "561": [
+      "mysql",
+      "vector"
+     ],
+     "565": [
+      "mysql",
+      "vector"
+     ],
+     "562": [
+      "mysql"
+     ],
+     "563": [
+      "vector"
+     ]
+    },
+    "vector": 2.362,
+    "catalog": 3.062,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "半身裙",
+     "蓝色"
+    ],
+    "gold": [
+     571,
+     572,
+     573,
+     575
+    ],
+    "exact": [
+     571,
+     575,
+     572
+    ],
+    "reference": [
+     573
+    ],
+    "ms": 7.639,
+    "sources": {
+     "571": [
+      "mysql",
+      "vector"
+     ],
+     "575": [
+      "mysql",
+      "vector"
+     ],
+     "572": [
+      "mysql"
+     ],
+     "573": [
+      "vector"
+     ]
+    },
+    "vector": 3.207,
+    "catalog": 3.414,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "半身裙",
+     "红色"
+    ],
+    "gold": [
+     581,
+     582,
+     583,
+     585
+    ],
+    "exact": [
+     581,
+     585,
+     582
+    ],
+    "reference": [
+     583
+    ],
+    "ms": 7.546,
+    "sources": {
+     "581": [
+      "mysql",
+      "vector"
+     ],
+     "585": [
+      "mysql",
+      "vector"
+     ],
+     "582": [
+      "mysql"
+     ],
+     "583": [
+      "vector"
+     ]
+    },
+    "vector": 2.422,
+    "catalog": 4.15,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   },
+   {
+    "query": [
+     "半身裙",
+     "黄色"
+    ],
+    "gold": [
+     591,
+     592,
+     593,
+     595
+    ],
+    "exact": [
+     591,
+     595,
+     592
+    ],
+    "reference": [
+     593
+    ],
+    "ms": 8.135,
+    "sources": {
+     "591": [
+      "mysql",
+      "vector"
+     ],
+     "595": [
+      "mysql",
+      "vector"
+     ],
+     "592": [
+      "mysql"
+     ],
+     "593": [
+      "vector"
+     ]
+    },
+    "vector": 2.52,
+    "catalog": 4.546,
+    "vector_calls": 1,
+    "catalog_calls": 3
+   }
+  ]
+ },
+ "rollback": {
+  "summary": {
+   "model_calls": 0,
+   "strict_recall50": 0.6458333333333334,
+   "precision10": 1.0,
+   "missing_to_reference": 0,
+   "serial_means": {
+    "catalog": 4.288,
+    "vector": 0,
+    "catalog_calls": 1,
+    "vector_calls": 0
+   },
+   "1": {
+    "p50": 4.75,
+    "p95": 6.053,
+    "qps": 202.5
+   },
+   "4": {
+    "p50": 6.4,
+    "p95": 32.502,
+    "qps": 465.8
+   },
+   "8": {
+    "p50": 10.6,
+    "p95": 58.009,
+    "qps": 480.7
+   }
+  },
+  "cases": [
+   {
+    "query": [
+     "衬衫",
+     "黑色"
+    ],
+    "gold": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "exact": [
+     2,
+     1
+    ],
+    "reference": [],
+    "ms": 5.15,
+    "sources": {
+     "2": [
+      "mysql"
+     ],
+     "1": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.552,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "衬衫",
+     "白色"
+    ],
+    "gold": [
+     11,
+     12,
+     13,
+     15
+    ],
+    "exact": [
+     12,
+     11
+    ],
+    "reference": [],
+    "ms": 4.892,
+    "sources": {
+     "12": [
+      "mysql"
+     ],
+     "11": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.248,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "衬衫",
+     "蓝色"
+    ],
+    "gold": [
+     21,
+     22,
+     23,
+     25
+    ],
+    "exact": [
+     22,
+     21
+    ],
+    "reference": [],
+    "ms": 6.136,
+    "sources": {
+     "22": [
+      "mysql"
+     ],
+     "21": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.43,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "衬衫",
+     "红色"
+    ],
+    "gold": [
+     31,
+     32,
+     33,
+     35
+    ],
+    "exact": [
+     32,
+     31
+    ],
+    "reference": [],
+    "ms": 5.317,
+    "sources": {
+     "32": [
+      "mysql"
+     ],
+     "31": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.822,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "衬衫",
+     "黄色"
+    ],
+    "gold": [
+     41,
+     42,
+     43,
+     45
+    ],
+    "exact": [
+     42,
+     41
+    ],
+    "reference": [],
+    "ms": 5.716,
+    "sources": {
+     "42": [
+      "mysql"
+     ],
+     "41": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.266,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "黑色"
+    ],
+    "gold": [
+     51,
+     52,
+     53,
+     55
+    ],
+    "exact": [
+     52,
+     51
+    ],
+    "reference": [],
+    "ms": 3.701,
+    "sources": {
+     "52": [
+      "mysql"
+     ],
+     "51": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.272,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "白色"
+    ],
+    "gold": [
+     61,
+     62,
+     63,
+     65
+    ],
+    "exact": [
+     62,
+     61
+    ],
+    "reference": [],
+    "ms": 5.982,
+    "sources": {
+     "62": [
+      "mysql"
+     ],
+     "61": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.551,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "蓝色"
+    ],
+    "gold": [
+     71,
+     72,
+     73,
+     75
+    ],
+    "exact": [
+     72,
+     71
+    ],
+    "reference": [],
+    "ms": 3.534,
+    "sources": {
+     "72": [
+      "mysql"
+     ],
+     "71": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.127,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "红色"
+    ],
+    "gold": [
+     81,
+     82,
+     83,
+     85
+    ],
+    "exact": [
+     82,
+     81
+    ],
+    "reference": [],
+    "ms": 5.675,
+    "sources": {
+     "82": [
+      "mysql"
+     ],
+     "81": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.297,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "牛仔裤",
+     "黄色"
+    ],
+    "gold": [
+     91,
+     92,
+     93,
+     95
+    ],
+    "exact": [
+     92,
+     91
+    ],
+    "reference": [],
+    "ms": 4.461,
+    "sources": {
+     "92": [
+      "mysql"
+     ],
+     "91": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.05,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "黑色"
+    ],
+    "gold": [
+     101,
+     102,
+     103,
+     105
+    ],
+    "exact": [
+     105,
+     102,
+     101
+    ],
+    "reference": [],
+    "ms": 5.508,
+    "sources": {
+     "105": [
+      "mysql"
+     ],
+     "102": [
+      "mysql"
+     ],
+     "101": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.021,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "白色"
+    ],
+    "gold": [
+     111,
+     112,
+     113,
+     115
+    ],
+    "exact": [
+     115,
+     112,
+     111
+    ],
+    "reference": [],
+    "ms": 3.604,
+    "sources": {
+     "115": [
+      "mysql"
+     ],
+     "112": [
+      "mysql"
+     ],
+     "111": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.166,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "蓝色"
+    ],
+    "gold": [
+     121,
+     122,
+     123,
+     125
+    ],
+    "exact": [
+     125,
+     122,
+     121
+    ],
+    "reference": [],
+    "ms": 4.541,
+    "sources": {
+     "125": [
+      "mysql"
+     ],
+     "122": [
+      "mysql"
+     ],
+     "121": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.051,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "红色"
+    ],
+    "gold": [
+     131,
+     132,
+     133,
+     135
+    ],
+    "exact": [
+     135,
+     132,
+     131
+    ],
+    "reference": [],
+    "ms": 4.171,
+    "sources": {
+     "135": [
+      "mysql"
+     ],
+     "132": [
+      "mysql"
+     ],
+     "131": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.619,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "背心",
+     "黄色"
+    ],
+    "gold": [
+     141,
+     142,
+     143,
+     145
+    ],
+    "exact": [
+     145,
+     142,
+     141
+    ],
+    "reference": [],
+    "ms": 3.784,
+    "sources": {
+     "145": [
+      "mysql"
+     ],
+     "142": [
+      "mysql"
+     ],
+     "141": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.331,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "黑色"
+    ],
+    "gold": [
+     151,
+     152,
+     153,
+     155
+    ],
+    "exact": [
+     155,
+     152,
+     151
+    ],
+    "reference": [],
+    "ms": 4.805,
+    "sources": {
+     "155": [
+      "mysql"
+     ],
+     "152": [
+      "mysql"
+     ],
+     "151": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.279,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "白色"
+    ],
+    "gold": [
+     161,
+     162,
+     163,
+     165
+    ],
+    "exact": [
+     165,
+     162,
+     161
+    ],
+    "reference": [],
+    "ms": 3.627,
+    "sources": {
+     "165": [
+      "mysql"
+     ],
+     "162": [
+      "mysql"
+     ],
+     "161": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.22,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "蓝色"
+    ],
+    "gold": [
+     171,
+     172,
+     173,
+     175
+    ],
+    "exact": [
+     175,
+     172,
+     171
+    ],
+    "reference": [],
+    "ms": 5.857,
+    "sources": {
+     "175": [
+      "mysql"
+     ],
+     "172": [
+      "mysql"
+     ],
+     "171": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.392,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "红色"
+    ],
+    "gold": [
+     181,
+     182,
+     183,
+     185
+    ],
+    "exact": [
+     185,
+     182,
+     181
+    ],
+    "reference": [],
+    "ms": 3.935,
+    "sources": {
+     "185": [
+      "mysql"
+     ],
+     "182": [
+      "mysql"
+     ],
+     "181": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.519,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "西装",
+     "黄色"
+    ],
+    "gold": [
+     191,
+     192,
+     193,
+     195
+    ],
+    "exact": [
+     195,
+     192,
+     191
+    ],
+    "reference": [],
+    "ms": 5.004,
+    "sources": {
+     "195": [
+      "mysql"
+     ],
+     "192": [
+      "mysql"
+     ],
+     "191": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.533,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "黑色"
+    ],
+    "gold": [
+     201,
+     202,
+     203,
+     205
+    ],
+    "exact": [
+     202,
+     201
+    ],
+    "reference": [],
+    "ms": 3.59,
+    "sources": {
+     "202": [
+      "mysql"
+     ],
+     "201": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.178,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "白色"
+    ],
+    "gold": [
+     211,
+     212,
+     213,
+     215
+    ],
+    "exact": [
+     212,
+     211
+    ],
+    "reference": [],
+    "ms": 4.087,
+    "sources": {
+     "212": [
+      "mysql"
+     ],
+     "211": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.572,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "蓝色"
+    ],
+    "gold": [
+     221,
+     222,
+     223,
+     225
+    ],
+    "exact": [
+     222,
+     221
+    ],
+    "reference": [],
+    "ms": 4.587,
+    "sources": {
+     "222": [
+      "mysql"
+     ],
+     "221": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.907,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "红色"
+    ],
+    "gold": [
+     231,
+     232,
+     233,
+     235
+    ],
+    "exact": [
+     232,
+     231
+    ],
+    "reference": [],
+    "ms": 4.062,
+    "sources": {
+     "232": [
+      "mysql"
+     ],
+     "231": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.616,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "卫衣",
+     "黄色"
+    ],
+    "gold": [
+     241,
+     242,
+     243,
+     245
+    ],
+    "exact": [
+     242,
+     241
+    ],
+    "reference": [],
+    "ms": 4.638,
+    "sources": {
+     "242": [
+      "mysql"
+     ],
+     "241": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.15,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "黑色"
+    ],
+    "gold": [
+     251,
+     252,
+     253,
+     255
+    ],
+    "exact": [
+     255,
+     252,
+     251
+    ],
+    "reference": [],
+    "ms": 3.485,
+    "sources": {
+     "255": [
+      "mysql"
+     ],
+     "252": [
+      "mysql"
+     ],
+     "251": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 2.998,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "白色"
+    ],
+    "gold": [
+     261,
+     262,
+     263,
+     265
+    ],
+    "exact": [
+     265,
+     262,
+     261
+    ],
+    "reference": [],
+    "ms": 5.215,
+    "sources": {
+     "265": [
+      "mysql"
+     ],
+     "262": [
+      "mysql"
+     ],
+     "261": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.681,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "蓝色"
+    ],
+    "gold": [
+     271,
+     272,
+     273,
+     275
+    ],
+    "exact": [
+     275,
+     272,
+     271
+    ],
+    "reference": [],
+    "ms": 3.911,
+    "sources": {
+     "275": [
+      "mysql"
+     ],
+     "272": [
+      "mysql"
+     ],
+     "271": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.472,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "红色"
+    ],
+    "gold": [
+     281,
+     282,
+     283,
+     285
+    ],
+    "exact": [
+     285,
+     282,
+     281
+    ],
+    "reference": [],
+    "ms": 6.458,
+    "sources": {
+     "285": [
+      "mysql"
+     ],
+     "282": [
+      "mysql"
+     ],
+     "281": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.967,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "短裤",
+     "黄色"
+    ],
+    "gold": [
+     291,
+     292,
+     293,
+     295
+    ],
+    "exact": [
+     295,
+     292,
+     291
+    ],
+    "reference": [],
+    "ms": 10.933,
+    "sources": {
+     "295": [
+      "mysql"
+     ],
+     "292": [
+      "mysql"
+     ],
+     "291": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 10.41,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "黑色"
+    ],
+    "gold": [
+     301,
+     302,
+     303,
+     305
+    ],
+    "exact": [
+     302,
+     301
+    ],
+    "reference": [],
+    "ms": 7.473,
+    "sources": {
+     "302": [
+      "mysql"
+     ],
+     "301": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 6.796,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "白色"
+    ],
+    "gold": [
+     311,
+     312,
+     313,
+     315
+    ],
+    "exact": [
+     312,
+     311
+    ],
+    "reference": [],
+    "ms": 5.53,
+    "sources": {
+     "312": [
+      "mysql"
+     ],
+     "311": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.957,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "蓝色"
+    ],
+    "gold": [
+     321,
+     322,
+     323,
+     325
+    ],
+    "exact": [
+     322,
+     321
+    ],
+    "reference": [],
+    "ms": 5.817,
+    "sources": {
+     "322": [
+      "mysql"
+     ],
+     "321": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.356,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "红色"
+    ],
+    "gold": [
+     331,
+     332,
+     333,
+     335
+    ],
+    "exact": [
+     332,
+     331
+    ],
+    "reference": [],
+    "ms": 4.871,
+    "sources": {
+     "332": [
+      "mysql"
+     ],
+     "331": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.324,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "运动鞋",
+     "黄色"
+    ],
+    "gold": [
+     341,
+     342,
+     343,
+     345
+    ],
+    "exact": [
+     342,
+     341
+    ],
+    "reference": [],
+    "ms": 7.029,
+    "sources": {
+     "342": [
+      "mysql"
+     ],
+     "341": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 6.366,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "黑色"
+    ],
+    "gold": [
+     351,
+     352,
+     353,
+     355
+    ],
+    "exact": [
+     355,
+     352,
+     351
+    ],
+    "reference": [],
+    "ms": 7.326,
+    "sources": {
+     "355": [
+      "mysql"
+     ],
+     "352": [
+      "mysql"
+     ],
+     "351": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 6.774,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "白色"
+    ],
+    "gold": [
+     361,
+     362,
+     363,
+     365
+    ],
+    "exact": [
+     365,
+     362,
+     361
+    ],
+    "reference": [],
+    "ms": 4.835,
+    "sources": {
+     "365": [
+      "mysql"
+     ],
+     "362": [
+      "mysql"
+     ],
+     "361": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.255,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "蓝色"
+    ],
+    "gold": [
+     371,
+     372,
+     373,
+     375
+    ],
+    "exact": [
+     375,
+     372,
+     371
+    ],
+    "reference": [],
+    "ms": 6.448,
+    "sources": {
+     "375": [
+      "mysql"
+     ],
+     "372": [
+      "mysql"
+     ],
+     "371": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.847,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "红色"
+    ],
+    "gold": [
+     381,
+     382,
+     383,
+     385
+    ],
+    "exact": [
+     385,
+     382,
+     381
+    ],
+    "reference": [],
+    "ms": 6.634,
+    "sources": {
+     "385": [
+      "mysql"
+     ],
+     "382": [
+      "mysql"
+     ],
+     "381": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.898,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "连衣裙",
+     "黄色"
+    ],
+    "gold": [
+     391,
+     392,
+     393,
+     395
+    ],
+    "exact": [
+     395,
+     392,
+     391
+    ],
+    "reference": [],
+    "ms": 4.807,
+    "sources": {
+     "395": [
+      "mysql"
+     ],
+     "392": [
+      "mysql"
+     ],
+     "391": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.221,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "黑色"
+    ],
+    "gold": [
+     401,
+     402,
+     403,
+     405
+    ],
+    "exact": [
+     402,
+     401
+    ],
+    "reference": [],
+    "ms": 4.829,
+    "sources": {
+     "402": [
+      "mysql"
+     ],
+     "401": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.273,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "白色"
+    ],
+    "gold": [
+     411,
+     412,
+     413,
+     415
+    ],
+    "exact": [
+     412,
+     411
+    ],
+    "reference": [],
+    "ms": 4.864,
+    "sources": {
+     "412": [
+      "mysql"
+     ],
+     "411": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.245,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "蓝色"
+    ],
+    "gold": [
+     421,
+     422,
+     423,
+     425
+    ],
+    "exact": [
+     422,
+     421
+    ],
+    "reference": [],
+    "ms": 4.145,
+    "sources": {
+     "422": [
+      "mysql"
+     ],
+     "421": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.359,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "红色"
+    ],
+    "gold": [
+     431,
+     432,
+     433,
+     435
+    ],
+    "exact": [
+     432,
+     431
+    ],
+    "reference": [],
+    "ms": 5.025,
+    "sources": {
+     "432": [
+      "mysql"
+     ],
+     "431": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.213,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "夹克",
+     "黄色"
+    ],
+    "gold": [
+     441,
+     442,
+     443,
+     445
+    ],
+    "exact": [
+     442,
+     441
+    ],
+    "reference": [],
+    "ms": 5.557,
+    "sources": {
+     "442": [
+      "mysql"
+     ],
+     "441": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.064,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "黑色"
+    ],
+    "gold": [
+     451,
+     452,
+     453,
+     455
+    ],
+    "exact": [
+     455,
+     452,
+     451
+    ],
+    "reference": [],
+    "ms": 5.865,
+    "sources": {
+     "455": [
+      "mysql"
+     ],
+     "452": [
+      "mysql"
+     ],
+     "451": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.194,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "白色"
+    ],
+    "gold": [
+     461,
+     462,
+     463,
+     465
+    ],
+    "exact": [
+     465,
+     462,
+     461
+    ],
+    "reference": [],
+    "ms": 6.08,
+    "sources": {
+     "465": [
+      "mysql"
+     ],
+     "462": [
+      "mysql"
+     ],
+     "461": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.638,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "蓝色"
+    ],
+    "gold": [
+     471,
+     472,
+     473,
+     475
+    ],
+    "exact": [
+     475,
+     472,
+     471
+    ],
+    "reference": [],
+    "ms": 5.474,
+    "sources": {
+     "475": [
+      "mysql"
+     ],
+     "472": [
+      "mysql"
+     ],
+     "471": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.0,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "红色"
+    ],
+    "gold": [
+     481,
+     482,
+     483,
+     485
+    ],
+    "exact": [
+     485,
+     482,
+     481
+    ],
+    "reference": [],
+    "ms": 5.479,
+    "sources": {
+     "485": [
+      "mysql"
+     ],
+     "482": [
+      "mysql"
+     ],
+     "481": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.844,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "毛衣",
+     "黄色"
+    ],
+    "gold": [
+     491,
+     492,
+     493,
+     495
+    ],
+    "exact": [
+     495,
+     492,
+     491
+    ],
+    "reference": [],
+    "ms": 5.185,
+    "sources": {
+     "495": [
+      "mysql"
+     ],
+     "492": [
+      "mysql"
+     ],
+     "491": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 4.705,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "黑色"
+    ],
+    "gold": [
+     501,
+     502,
+     503,
+     505
+    ],
+    "exact": [
+     505,
+     502,
+     501
+    ],
+    "reference": [],
+    "ms": 5.995,
+    "sources": {
+     "505": [
+      "mysql"
+     ],
+     "502": [
+      "mysql"
+     ],
+     "501": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.066,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "白色"
+    ],
+    "gold": [
+     511,
+     512,
+     513,
+     515
+    ],
+    "exact": [
+     515,
+     512,
+     511
+    ],
+    "reference": [],
+    "ms": 6.1,
+    "sources": {
+     "515": [
+      "mysql"
+     ],
+     "512": [
+      "mysql"
+     ],
+     "511": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.582,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "蓝色"
+    ],
+    "gold": [
+     521,
+     522,
+     523,
+     525
+    ],
+    "exact": [
+     525,
+     522,
+     521
+    ],
+    "reference": [],
+    "ms": 4.508,
+    "sources": {
+     "525": [
+      "mysql"
+     ],
+     "522": [
+      "mysql"
+     ],
+     "521": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.969,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "红色"
+    ],
+    "gold": [
+     531,
+     532,
+     533,
+     535
+    ],
+    "exact": [
+     535,
+     532,
+     531
+    ],
+    "reference": [],
+    "ms": 6.177,
+    "sources": {
+     "535": [
+      "mysql"
+     ],
+     "532": [
+      "mysql"
+     ],
+     "531": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.741,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "帽子",
+     "黄色"
+    ],
+    "gold": [
+     541,
+     542,
+     543,
+     545
+    ],
+    "exact": [
+     545,
+     542,
+     541
+    ],
+    "reference": [],
+    "ms": 4.19,
+    "sources": {
+     "545": [
+      "mysql"
+     ],
+     "542": [
+      "mysql"
+     ],
+     "541": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.666,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "黑色"
+    ],
+    "gold": [
+     551,
+     552,
+     553,
+     555
+    ],
+    "exact": [
+     555,
+     552,
+     551
+    ],
+    "reference": [],
+    "ms": 5.694,
+    "sources": {
+     "555": [
+      "mysql"
+     ],
+     "552": [
+      "mysql"
+     ],
+     "551": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.184,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "白色"
+    ],
+    "gold": [
+     561,
+     562,
+     563,
+     565
+    ],
+    "exact": [
+     565,
+     562,
+     561
+    ],
+    "reference": [],
+    "ms": 4.067,
+    "sources": {
+     "565": [
+      "mysql"
+     ],
+     "562": [
+      "mysql"
+     ],
+     "561": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.621,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "蓝色"
+    ],
+    "gold": [
+     571,
+     572,
+     573,
+     575
+    ],
+    "exact": [
+     575,
+     572,
+     571
+    ],
+    "reference": [],
+    "ms": 6.042,
+    "sources": {
+     "575": [
+      "mysql"
+     ],
+     "572": [
+      "mysql"
+     ],
+     "571": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.553,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "红色"
+    ],
+    "gold": [
+     581,
+     582,
+     583,
+     585
+    ],
+    "exact": [
+     585,
+     582,
+     581
+    ],
+    "reference": [],
+    "ms": 3.752,
+    "sources": {
+     "585": [
+      "mysql"
+     ],
+     "582": [
+      "mysql"
+     ],
+     "581": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 3.242,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   },
+   {
+    "query": [
+     "半身裙",
+     "黄色"
+    ],
+    "gold": [
+     591,
+     592,
+     593,
+     595
+    ],
+    "exact": [
+     595,
+     592,
+     591
+    ],
+    "reference": [],
+    "ms": 6.368,
+    "sources": {
+     "595": [
+      "mysql"
+     ],
+     "592": [
+      "mysql"
+     ],
+     "591": [
+      "mysql"
+     ]
+    },
+    "vector": 0,
+    "catalog": 5.89,
+    "vector_calls": 0,
+    "catalog_calls": 1
+   }
+  ]
+ }
+}

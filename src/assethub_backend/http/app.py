@@ -24,7 +24,7 @@ from assethub_backend.http.operations import rank_vectors
 STORE=native.MEDIA
 api = FastAPI(title='AssetHub', version='1.0', docs_url=None, redoc_url=None)
 api.include_router(operations.router)
-from assethub_backend.media.media_contract import CLOTH, PRODUCT, FRAME, dictionary, normalize, describe, canonical, payload_filter
+from assethub_backend.media.media_contract import CLOTH, PRODUCT, FRAME, searchable_products, dictionary, normalize, describe, canonical, payload_filter
 
 @api.middleware('http')
 async def local(request: Request, call_next):
@@ -69,6 +69,17 @@ def live_pairs(assets):
 from assethub_backend.search.selection import paginate,parse_ids,original_link
 
 class Search(BaseModel):
+    mode:Literal['legacy','auto','exact','registered']='legacy'
+    allow_external:bool=False
+    strict:bool=False
+    min_score:float|None=Field(default=None,ge=0,le=1)
+    cursor:str=''
+    prefer:list[str]=Field(default_factory=list,max_length=12)
+    asset_id:int|None=Field(default=None,gt=0,le=2147483647)
+    category_gid:str=''
+    descendants:bool=False
+    attributes:list[str]=Field(default_factory=list,max_length=12)
+    sku:str=''
     exclude:str=Field(default="",max_length=1099)
     distinct:Literal["file","product","style"]|None=None
     model_config=ConfigDict(extra='forbid',str_max_length=200,str_strip_whitespace=True)
@@ -86,6 +97,7 @@ class Search(BaseModel):
     live_photo:Literal['paired','photo','motion']|None=None
     live_pair:int|None=Field(default=None,gt=0)
     label_brand:str=''
+    model_number:str=''
     accent:str=''
     palette:str=''
     shoe_type:str=''
@@ -154,9 +166,14 @@ class Search(BaseModel):
 def clauses(q,tax):
     rows=[{k:getattr(q,k) for k in CLOTH if getattr(q,k)}]
     product={k:getattr(q,k) for k in PRODUCT if getattr(q,k)}
-    if (q.wear and (q.scope=='product' or product)) or (product and q.scope=='outfit'):
+    if (q.wear and (q.scope=='product' or product)) or (product and q.scope=='outfit' and q.mode=='legacy'):
         raise HTTPException(422,'Product filters cannot be combined with outfit constraints')
     if 'label_brand' in product:product['label_brand']=normalize(tax,'单品品牌',product['label_brand'])
+    if 'model_number' in product:
+        from assethub_backend.taxonomy.normalize import model_number
+        code=model_number(product['model_number'])
+        if not code:raise HTTPException(422,'Invalid product model number')
+        product['model_number']=code
     if 'print_text' in product:product['print_text']=' '.join(product['print_text'].split()).upper()
     rows[0].update(product)
     for expr in q.wear:
@@ -189,7 +206,7 @@ def match(asset,q,tax,rows):
     if (q.type and asset['type']!=q.type) or (q.orientation and asset['orientation']!=q.orientation):
         return []
     text=' '.join([str(asset['id']),'#'+str(asset['id']),asset['title'],*asset['tags'],
-                   *(v for f in asset['frames'] for item in f['outfit']+f.get('products',[]) for v in item.values() if isinstance(v,str))]).lower()
+                   *(v for f in asset['frames'] for item in f['outfit']+searchable_products(f.get('products',[])) for v in item.values() if isinstance(v,str))]).lower()
     if not all(w.lower() in text for w in q.query.split()):
         return []
     hits=[]
@@ -201,7 +218,7 @@ def match(asset,q,tax,rows):
         for item in f['outfit']:
             people[item['person']].append(item)
         products=f.get('products',[])
-        matched=[p for p in products if not rows or (len(rows)==1 and dress([p],rows))]
+        matched=[p for p in products if not rows or (len(rows)==1 and dress(searchable_products([p]),rows))]
         product_hit=bool(matched) and q.scope!='outfit' and not q.wear
         person_hit=q.scope!='product' and any(dress(items,rows) for items in people.values())
         if (rows or q.scope!='any') and not (product_hit or person_hit):continue
@@ -236,7 +253,7 @@ _inflight={}
 
 @api.get('/api/v1/assets')
 def search(q:Annotated[Search,Query()]):
-    if q.board or q.semantic:return render(q)
+    if q.board or (q.semantic and q.mode=='legacy'):return render(q)
     key=q.model_dump_json()
     with _search_lock:
         pending=_inflight.get(key)
@@ -256,6 +273,13 @@ def search(q:Annotated[Search,Query()]):
     finally:
         with _search_lock:
             del _inflight[key]
+
+@api.post('/api/v1/search')
+def discovery_search(q:Search):
+    if 'mode' not in q.model_fields_set:
+        q=q.model_copy(update={'mode':'auto'})
+    if q.mode=='legacy':raise HTTPException(422,'Use auto, exact or registered')
+    return search(q)
 
 MAX_IMAGE=16*1024*1024
 
@@ -349,6 +373,14 @@ def style_search(q,tax,rows):
 def search_assets(q,image=None):
     tax=dictionary()
     rows=clauses(q,tax)
+    if (q.live_pair or q.live_photo) and q.mode in ('auto','exact') and not (
+            image or q.semantic or q.similar or q.related or q.same_style):
+        q=q.model_copy(update={'mode':'legacy'})
+    if q.mode!='legacy':
+        from assethub_backend.search.discovery import discover
+        return discover(q,image,tax,rows,catalog,rank_vectors)
+    if q.asset_id or q.category_gid or q.descendants or q.attributes or q.sku or q.cursor or q.prefer:
+        raise HTTPException(422,'Use auto or exact mode with discovery filters')
     if (q.semantic and q.similar) or (q.frame!=1 and not q.similar):
         raise HTTPException(422,'Choose semantic text or a similar asset with optional frame')
     ranked=bool(image or q.semantic or q.similar)
@@ -408,6 +440,7 @@ def search_assets(q,image=None):
 
 def ranked_search(q,image,tax,rows):
     request=dict(filter=payload_filter(q,rows,tax),semantic=q.semantic,similar=q.similar,frame=q.frame)
+    if not q.allow_external:request['cache_only']=True
     if image:request['image']=image
     if q.similar:
         ref=catalog(q.similar)
@@ -421,7 +454,8 @@ def ranked_search(q,image,tax,rows):
     cache=None
     # One filtered nearest-neighbour call per page. Read only returned IDs from the catalog.
     while True:
-        response=rank_vectors(dict(request,offset=start,limit=100))
+        try:response=rank_vectors(dict(request,offset=start,limit=100))
+        except PermissionError:raise HTTPException(409,'Embedding not cached. Explicit consent required.') from None
         if not start:cache=response.get('cache_hit')
         points=response['points']
         more=response.get('has_more',len(points)==100)
@@ -558,8 +592,10 @@ def sources(ref:int):
     return data
 
 def compact(a):
-    item={k:a[k] for k in ('id','type','preview_url','score','relation_evidence') if k in a}
-    item['frames']=[dict({k:f[k] for k in ('n','seconds','preview_url','score') if k in f},
+    item={k:a[k] for k in ('id','type','preview_url','score','relation_evidence','group','sources','ranks','missing') if k in a}
+    keys=('n','seconds','preview_url','score')
+    if 'group' in a:keys+=('matched_products','matched_person','matched_wearables','matched_observations')
+    item['frames']=[dict({k:f[k] for k in keys if k in f},
                          composition=f['fields'].get('商品构成',['未确认'])[0]) for f in a['frames']]
     return item
 
@@ -579,7 +615,9 @@ def render(q,image=None):
         matches={a['id']:{f['n'] for f in a['frames']} for a in result['items']}
         assets={a['id']:a for a in catalog(':'.join(map(str,matches)),'boards')}
         return jpeg(0,'board',filmstrip.board,[assets[i] for i in matches if i in assets],matches)
-    if not q.full:result['items']=[compact(a) for a in result['items']]
+    if not q.full:
+        for group_name in ('items','suspected','references'):
+            if group_name in result:result[group_name]=[compact(a) for a in result[group_name]]
     return result
 
 @api.get('/api/v1/assets/{ref}/group')

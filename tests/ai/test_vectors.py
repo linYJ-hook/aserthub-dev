@@ -96,14 +96,20 @@ class VectorTests(unittest.TestCase):
         with patch.object(v,'index',return_value=('ready','v',1)):v.once(s.connect,s.ROOT)
         a=dict(id=999999,revision='v',type='image',tags=['运动鞋'],shots=[dict(n=1,fields={'画面主体':['运动鞋']})])
         with patch.object(v,'catalog',return_value=[a]),patch.object(v,'qdrant') as db,patch.object(v.sf,'embed') as embed:
+            def reply(route,body):
+                if not route:
+                    return [dict(id=999999001,payload=dict(revision='v',projection_hash=v.mc.metadata_digest(v.mc.frame_payloads(a))))]
+            db.side_effect=reply
             v.reconcile(s.connect)
-            v.reconcile(s.connect)
-            db.assert_called_once()
-            self.assertEqual(db.call_args.args[0],'/payload?wait=true')
-            self.assertEqual(db.call_args.args[1]['payload']['subject'],['运动鞋'])
-            a['shots'][0]['fields']['画面主体']=[]
             v.reconcile(s.connect)
             self.assertEqual(db.call_count,2)
+            route,body=db.call_args_list[0].args
+            self.assertEqual(route,'/payload?wait=true')
+            self.assertIn(v.mc.match_term('revision','v'),body['filter']['must'])
+            self.assertEqual(body['payload']['subject'],['运动鞋'])
+            a['shots'][0]['fields']['画面主体']=[]
+            v.reconcile(s.connect)
+            self.assertEqual(db.call_count,4)
             embed.assert_not_called()
     def test_empty_no_cost(self):
         with patch.object(v,'qdrant',return_value={'count':0}),patch.object(v.sf,'embed') as model:

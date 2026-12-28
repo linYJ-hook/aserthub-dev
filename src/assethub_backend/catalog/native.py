@@ -45,31 +45,55 @@ def bindings(c,rows):
     return grouped
 
 def document(row):
-    return dict(json.loads(row['doc']),id=row['id'],revision=row['revision'],type=row['kind'],ext=row['ext'])
+    doc=json.loads(row['doc'])
+    doc.pop('classification_history',None)
+    return dict(doc,id=row['id'],revision=row['revision'],type=row['kind'],ext=row['ext'])
 
 def catalog(ref=0,mode=''):
     if isinstance(mode,tuple):
         from assethub_backend.catalog.search_index import api_page,filtered_documents
+        if mode[0]=='visible':
+            _,q,excluded=mode
+            sql="SELECT 1 FROM asset WHERE deleted IS NULL AND state='ready'"
+            args=[]
+            if q.type:
+                sql+=' AND kind=%s'
+                args.append(q.type)
+            if excluded:
+                sql+=' AND id NOT IN %s'
+                args.append(tuple(excluded))
+            with read_db() as c:
+                c.execute(sql+' LIMIT 1',args)
+                return bool(c.fetchone())
         if mode[0]=='filtered':
             with read_db() as c:
                 return [document(row) for row in filtered_documents(c,*mode[1:])]
         with read_db() as c:
+            if mode[0]=='relations':
+                _,q,rows,seed,keys,excluded=mode
+                mode=(q,rows,excluded,seed,keys)
             total,ids,pairs,*filtered=api_page(c,*mode)
             items=[]
             if ids:
-                c.execute('SELECT id,kind,ext,revision,doc FROM asset WHERE deleted IS NULL AND id IN %s ORDER BY id DESC',(tuple(ids),))
-                items=[document(row) for row in c.fetchall()]
-                for item in items:item.pop('filename',None)
+                if getattr(mode[0],'mode','legacy')!='legacy':
+                    # Discovery hydrates the merged IDs once in visible_batch.
+                    c.execute("SELECT id,revision FROM asset WHERE deleted IS NULL AND state='ready' AND id IN %s ORDER BY id DESC",(tuple(ids),))
+                    items=list(c.fetchall())
+                else:
+                    c.execute('SELECT id,kind,ext,revision,doc FROM asset WHERE deleted IS NULL AND id IN %s ORDER BY id DESC',(tuple(ids),))
+                    items=[document(row) for row in c.fetchall()]
+                    for item in items:item.pop('filename',None)
         for item in items:
-            if item['id'] in pairs:
+            if item['id'] in pairs and 'type' in item:
                 role='photo' if item['type']=='image' else 'motion'
                 item['live_photo']=dict(role=role,peer=pairs[item['id']])
         return dict(total=total,items=items,filtered=filtered[0] if filtered else 0)
     ids=[int(i) for i in str(ref).split(':')] if ref else []
     if len(ids)>100 or any(i<=0 for i in ids):raise ValueError('invalid ids')
-    if not ids and mode in ('batch','boards','paths','sources','download','preview'):raise ValueError('IDs required')
+    if not ids and mode in ('batch','visible_batch','boards','paths','sources','download','preview'):raise ValueError('IDs required')
     with read_db() as c:
         c.execute("SELECT id,kind,ext,revision,doc,digest,duration,state FROM asset WHERE deleted IS NULL"+
+                  (" AND state='ready'" if mode=='visible_batch' else "")+
                   (" AND id IN %s" if ids else "")+" ORDER BY id DESC",(tuple(ids),) if ids else ())
         rows=c.fetchall()
         if not rows:return []
